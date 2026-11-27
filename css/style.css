@@ -62,7 +62,7 @@ p  { margin: 0 0 1em; }
 /* ---------- 3. Page width wrapper ---------- */
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 .section { padding: 72px 0; }
-.section.alt { background: var(--navy-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section.alt { background: rgba(15,33,56,.55); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .center { text-align: center; }
 .center .lead { margin-left: auto; margin-right: auto; }
 
@@ -293,7 +293,7 @@ p  { margin: 0 0 1em; }
 .cta-band .btn-row { justify-content: center; }
 
 /* ---------- 13. Footer ---------- */
-.site-footer { border-top: 1px solid var(--line); padding: 56px 0 28px; margin-top: 72px; background: var(--navy-2); }
+.site-footer { border-top: 1px solid var(--line); padding: 56px 0 28px; margin-top: 72px; background: rgba(15,33,56,.8); }
 .footer-grid { display: grid; gap: 32px; }
 .site-footer h4 { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin: 0 0 12px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
@@ -305,6 +305,32 @@ p  { margin: 0 0 1em; }
 .prose { max-width: 72ch; }
 .prose h2 { font-size: 1.5rem; margin-top: 1.6em; }
 
+/* ---------- 13b. Moving background (glows, grid, linked dots) ----------
+   js/main.js adds <div class="bg-fx"> to every page. It sits behind
+   everything. Turn it off by deleting section 5 in main.js. */
+.bg-fx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg-fx .glow {
+  position: absolute; border-radius: 50%; filter: blur(70px); opacity: .65;
+  will-change: transform;
+}
+.bg-fx .g1 { width: 60vmax; height: 60vmax; left: -20vmax; top: -20vmax; background: radial-gradient(circle, #2F86E8 0%, transparent 65%); animation: drift1 26s ease-in-out infinite alternate; }
+.bg-fx .g2 { width: 50vmax; height: 50vmax; right: -18vmax; top: 20vh;   background: radial-gradient(circle, #6C5CE7 0%, transparent 65%); opacity: .45; animation: drift2 32s ease-in-out infinite alternate; }
+.bg-fx .g3 { width: 40vmax; height: 40vmax; left: 20vw; bottom: -20vmax; background: radial-gradient(circle, #FFC857 0%, transparent 65%); opacity: .18; animation: drift3 38s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(25vw, 30vh) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(-30vw, 25vh) scale(.9); } }
+@keyframes drift3 { to { transform: translate(25vw, -35vh) scale(1.2); } }
+/* Brighter grid that follows the mouse / finger */
+.bg-fx .spot {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(77,163,255,.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77,163,255,.22) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 30%), #000, transparent 70%);
+          mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 30%), #000, transparent 70%);
+}
+.bg-fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
 /* ---------- 14. Gentle fade-in as you scroll ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.visible { opacity: 1; transform: none; }
@@ -312,6 +338,7 @@ p  { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn:hover { transform: none; }
+  .bg-fx .glow { animation: none; }
 }
 
 /* =========================================================
