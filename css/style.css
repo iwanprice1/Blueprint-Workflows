@@ -39,11 +39,8 @@ body {
   line-height: 1.65;
   color: var(--text);
   background-color: var(--navy);
-  /* faint blueprint-paper grid */
-  background-image:
-    linear-gradient(rgba(77,163,255,.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(77,163,255,.05) 1px, transparent 1px);
-  background-size: 32px 32px;
+  position: relative;        /* lets the floating shapes span the whole page */
+  overflow-x: hidden;
 }
 img, svg { max-width: 100%; display: block; }
 a { color: var(--blue); }
@@ -62,7 +59,7 @@ p  { margin: 0 0 1em; }
 /* ---------- 3. Page width wrapper ---------- */
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 .section { padding: 72px 0; }
-.section.alt { background: rgba(15,33,56,.55); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section.alt { background: rgba(15,33,56,.55); }
 .center { text-align: center; }
 .center .lead { margin-left: auto; margin-right: auto; }
 
@@ -305,31 +302,183 @@ p  { margin: 0 0 1em; }
 .prose { max-width: 72ch; }
 .prose h2 { font-size: 1.5rem; margin-top: 1.6em; }
 
-/* ---------- 13b. Moving background (glows, grid, linked dots) ----------
-   js/main.js adds <div class="bg-fx"> to every page. It sits behind
-   everything. Turn it off by deleting section 5 in main.js. */
-.bg-fx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.bg-fx .glow {
-  position: absolute; border-radius: 50%; filter: blur(70px); opacity: .65;
-  will-change: transform;
+/* ---------- 13b. Background effects ----------
+   js/main.js adds two layers to every page:
+   .bg-fx     – fixed behind everything: moving colour mesh, glowing orbs,
+                grid, light particles, soft vignette and film grain.
+   .bg-shapes – thin blueprint shapes spread down the page (parallax).
+   Each section type then gets its own lighting below.
+   To switch it all off, delete section 5 in js/main.js. */
+
+/* Header: frosted glass */
+.site-header { background: rgba(11,26,46,.68); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); border-bottom-color: rgba(77,163,255,.14); }
+
+.bg-fx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--navy); }
+.bg-fx > * { position: absolute; }
+
+/* 1. Slowly flowing colour mesh */
+.bg-fx .mesh {
+  inset: -50%;
+  background:
+    radial-gradient(38% 32% at 28% 30%, rgba(47,134,232,.28), transparent 70%),
+    radial-gradient(32% 30% at 74% 38%, rgba(99,102,241,.20), transparent 70%),
+    radial-gradient(28% 26% at 52% 72%, rgba(56,189,248,.10), transparent 70%),
+    radial-gradient(22% 22% at 82% 84%, rgba(255,200,87,.07), transparent 70%);
+  animation: mesh-flow 46s ease-in-out infinite alternate;
 }
-.bg-fx .g1 { width: 60vmax; height: 60vmax; left: -20vmax; top: -20vmax; background: radial-gradient(circle, #2F86E8 0%, transparent 65%); animation: drift1 26s ease-in-out infinite alternate; }
-.bg-fx .g2 { width: 50vmax; height: 50vmax; right: -18vmax; top: 20vh;   background: radial-gradient(circle, #6C5CE7 0%, transparent 65%); opacity: .45; animation: drift2 32s ease-in-out infinite alternate; }
-.bg-fx .g3 { width: 40vmax; height: 40vmax; left: 20vw; bottom: -20vmax; background: radial-gradient(circle, #FFC857 0%, transparent 65%); opacity: .18; animation: drift3 38s ease-in-out infinite alternate; }
-@keyframes drift1 { to { transform: translate(25vw, 30vh) scale(1.15); } }
-@keyframes drift2 { to { transform: translate(-30vw, 25vh) scale(.9); } }
-@keyframes drift3 { to { transform: translate(25vw, -35vh) scale(1.2); } }
-/* Brighter grid that follows the mouse / finger */
-.bg-fx .spot {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(77,163,255,.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(77,163,255,.22) 1px, transparent 1px);
-  background-size: 32px 32px;
-  -webkit-mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 30%), #000, transparent 70%);
-          mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 30%), #000, transparent 70%);
+@keyframes mesh-flow {
+  0%   { transform: rotate(0deg)  scale(1); }
+  50%  { transform: rotate(10deg) scale(1.1) translate(2%, -2%); }
+  100% { transform: rotate(-8deg) scale(1.04) translate(-3%, 2%); }
 }
-.bg-fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* 2. Glowing orbs (move with scroll and mouse via JS) */
+.bg-fx .orbs { inset: 0; will-change: transform; }
+.bg-fx .orb { position: absolute; border-radius: 50%; will-change: transform; animation: orb-float 32s ease-in-out infinite alternate; }
+.bg-fx .o1 { width: 48vmax; height: 48vmax; left: -14vmax; top: -16vmax; background: radial-gradient(circle at 45% 45%, rgba(77,163,255,.42), rgba(47,134,232,.12) 42%, transparent 68%); }
+.bg-fx .o2 { width: 40vmax; height: 40vmax; right: -12vmax; top: 28vh; background: radial-gradient(circle, rgba(99,102,241,.32), transparent 66%); animation-duration: 38s; animation-delay: -12s; }
+.bg-fx .o3 { width: 26vmax; height: 26vmax; left: 34vw; top: 68vh; background: radial-gradient(circle, rgba(255,200,87,.16), transparent 66%); animation-duration: 44s; animation-delay: -22s; }
+@keyframes orb-float {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  50%  { transform: translate3d(6vw,5vh,0) scale(1.12); }
+  100% { transform: translate3d(-4vw,9vh,0) scale(.94); }
+}
+
+/* 3. Blueprint grid – fades out at the edges, brightens under the cursor */
+.bg-fx .grid-wrap { inset: -64px; will-change: transform; }
+.bg-fx .grid-lines, .bg-fx .grid-spot { position: absolute; inset: 0; background-size: 32px 32px; }
+.bg-fx .grid-lines {
+  background-image: linear-gradient(rgba(77,163,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(77,163,255,.07) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 25%, transparent 80%);
+          mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 25%, transparent 80%);
+}
+.bg-fx .grid-spot {
+  background-image: linear-gradient(rgba(77,163,255,.26) 1px, transparent 1px), linear-gradient(90deg, rgba(77,163,255,.26) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 70%);
+          mask-image: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 70%);
+}
+
+/* 4. Light particles (drawn by JS) */
+.bg-fx canvas { inset: 0; width: 100%; height: 100%; }
+
+/* 5. Vignette for depth + fine grain for a premium finish */
+.bg-fx .vignette { inset: 0; background: radial-gradient(ellipse 120% 90% at 50% 35%, transparent 55%, rgba(4,10,20,.7) 100%); }
+.bg-fx .grain {
+  inset: 0; opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 6. Floating blueprint shapes along the page */
+.bg-shapes { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg-shapes .shape { position: absolute; will-change: transform; }
+.bg-shapes svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgba(77,163,255,.22); stroke-width: 1.2; vector-effect: non-scaling-stroke; animation: shape-spin 60s linear infinite; }
+.bg-shapes .shape:nth-child(even) svg { animation-direction: reverse; animation-duration: 80s; stroke: rgba(140,195,255,.16); }
+.bg-shapes .s-plus svg { stroke: rgba(255,200,87,.28); }
+.bg-shapes .dot { fill: rgba(255,200,87,.5); stroke: none; }
+@keyframes shape-spin { to { transform: rotate(360deg); } }
+.bg-shapes .extra { display: none; }
+
+/* --- Section lighting: each type looks a little different --- */
+main > section { position: relative; isolation: isolate; overflow-x: clip; }
+
+/* Top-of-page heroes: soft light beams from above + a spotlight */
+.hero, .page-hero { overflow: hidden; }
+.hero::before, .page-hero::before {
+  content: ""; position: absolute; z-index: -1; left: -10%; right: -10%; top: -20%; height: 130%;
+  background:
+    linear-gradient(105deg, transparent 36%, rgba(77,163,255,.11) 44%, transparent 52%),
+    linear-gradient(76deg,  transparent 54%, rgba(140,195,255,.08) 60%, transparent 67%),
+    linear-gradient(118deg, transparent 16%, rgba(255,200,87,.05) 21%, transparent 27%);
+  -webkit-mask-image: linear-gradient(#000 25%, transparent 92%);
+          mask-image: linear-gradient(#000 25%, transparent 92%);
+  transform-origin: 50% 0;
+  animation: beams 16s ease-in-out infinite alternate;
+}
+.hero::after, .page-hero::after {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: -35%; width: 130%; height: 90%; transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 0, rgba(77,163,255,.20), transparent 65%);
+}
+@keyframes beams {
+  from { transform: translateX(-3%) skewX(-5deg); opacity: .65; }
+  to   { transform: translateX(3%)  skewX(5deg);  opacity: 1; }
+}
+
+/* Alternate bands: frosted, with edges that melt into the page (no hard lines) */
+.section.alt {
+  background: linear-gradient(180deg, transparent, rgba(15,33,56,.6) 16%, rgba(15,33,56,.6) 84%, transparent);
+  border: 0;
+}
+.section.alt::before {
+  content: ""; position: absolute; z-index: -1; top: 8%; bottom: 8%; left: -12%; width: 60%;
+  background: radial-gradient(closest-side, rgba(77,163,255,.13), transparent);
+}
+main > .section.alt:nth-of-type(even)::before { left: auto; right: -12%; background: radial-gradient(closest-side, rgba(99,102,241,.15), transparent); }
+
+/* Plain sections that follow each other: a glowing hairline between them */
+.section:not(.alt) + .section:not(.alt)::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: min(760px, 82%); height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(77,163,255,.5), rgba(255,200,87,.35), transparent);
+}
+.logo-strip { border-image: linear-gradient(90deg, transparent, var(--line), transparent) 1; }
+
+/* Glass cards */
+.card, .project, .trust div, .contact-list a, .mockup {
+  background: linear-gradient(180deg, rgba(22,44,74,.82), rgba(18,37,63,.7));
+  border-color: rgba(77,163,255,.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 12px 32px rgba(0,0,0,.22);
+}
+.card { overflow: hidden; transition: opacity .6s ease, transform .6s ease, border-color .3s ease, box-shadow .3s ease; }
+/* Light that follows the mouse inside a card */
+.card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(300px circle at var(--cx, 50%) var(--cy, 0%), rgba(77,163,255,.14), transparent 60%);
+  opacity: 0; transition: opacity .3s ease;
+}
+.card:hover { border-color: rgba(77,163,255,.42); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 16px 40px rgba(0,0,0,.3), 0 0 30px rgba(77,163,255,.08); }
+.card:hover::after { opacity: 1; }
+
+/* Hero "screen" drawing: gentle float and a glow behind it */
+.mockup { box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 8px rgba(77,163,255,.06), 0 0 90px rgba(77,163,255,.18); }
+.mockup.visible { animation: hover-float 9s ease-in-out .8s infinite; }
+@keyframes hover-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+/* Call-to-action band: frosted, with light running round the border */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.cta-band {
+  position: relative; isolation: isolate;
+  border-color: rgba(77,163,255,.25);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(77,163,255,.26), transparent 62%),
+    radial-gradient(circle at 100% 100%, rgba(255,200,87,.08), transparent 50%),
+    linear-gradient(180deg, rgba(22,44,74,.86), rgba(18,37,63,.76));
+  box-shadow: 0 20px 60px rgba(0,0,0,.3), 0 0 60px rgba(77,163,255,.1);
+}
+.cta-band::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0 58%, var(--blue) 74%, var(--yellow) 82%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: border-run 7s linear infinite;
+}
+@keyframes border-run { to { --ang: 360deg; } }
+
+/* Footer: deepens to dark with a soft light along the top */
+.site-footer { position: relative; border-top: 0; background: linear-gradient(180deg, rgba(15,33,56,.35), rgba(7,16,30,.96) 40%); }
+.site-footer::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(900px, 90%); height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(77,163,255,.6), transparent);
+  box-shadow: 0 0 24px 2px rgba(77,163,255,.35);
+}
+
+/* Bigger screens: real frosted-glass blur on cards (skipped on phones to keep them fast) */
+@media (min-width: 768px) {
+  .card, .project, .trust div, .cta-band, .mockup {
+    background: linear-gradient(180deg, rgba(22,44,74,.66), rgba(18,37,63,.5));
+    -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%);
+  }
+  .bg-shapes .extra { display: block; }
+}
 
 /* ---------- 14. Gentle fade-in as you scroll ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
@@ -338,7 +487,8 @@ p  { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn:hover { transform: none; }
-  .bg-fx .glow { animation: none; }
+  .bg-fx *, .bg-shapes svg, .hero::before, .page-hero::before,
+  .cta-band::before, .mockup.visible { animation: none !important; }
 }
 
 /* =========================================================
