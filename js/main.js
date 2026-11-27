@@ -105,7 +105,8 @@ document.querySelectorAll(".year").forEach(function (el) {
   fx.innerHTML =
     '<div class="mesh"></div>' +
     '<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>' +
-    '<div class="grid-wrap"><div class="grid-lines"></div><div class="grid-spot"></div></div>' +
+    '<div class="aurora"><div class="band b1"></div><div class="band b2"></div><div class="band b3"></div></div>' +
+    '<div class="halo"></div><div class="cursor-glow"></div>' +
     '<canvas></canvas><div class="vignette"></div><div class="grain"></div>';
   body.prepend(fx);
 
@@ -139,7 +140,9 @@ document.querySelectorAll(".year").forEach(function (el) {
   body.appendChild(shapes);
 
   var orbs = fx.querySelector(".orbs");
-  var grid = fx.querySelector(".grid-wrap");
+  var aurora = fx.querySelector(".aurora");
+  var halo = fx.querySelector(".halo");
+  var glow = fx.querySelector(".cursor-glow");
   var shapeEls = shapes.querySelectorAll(".shape");
 
   // Parallax: things further "back" move less as you scroll
@@ -148,9 +151,9 @@ document.querySelectorAll(".year").forEach(function (el) {
     queued = false;
     curX += (aimX - curX) * 0.08;      // ease towards the mouse, never jump
     curY += (aimY - curY) * 0.08;
-    var gridShift = -((scrollY * 0.25) % 32);
     orbs.style.transform = "translate3d(" + (curX * -30) + "px," + (scrollY * -0.05 + curY * -30) + "px,0)";
-    grid.style.transform = "translate3d(" + (curX * -10) + "px," + (gridShift + curY * -10) + "px,0)";
+    aurora.style.transform = "translate3d(" + (curX * -18) + "px," + (scrollY * -0.03 + curY * -12) + "px,0)";
+    halo.style.transform = "translate3d(" + (curX * 24) + "px," + (scrollY * -0.12 + curY * 24) + "px,0)";
     shapeEls.forEach(function (el) {
       var d = +el.getAttribute("data-depth");
       el.style.transform = "translate3d(" + (curX * -80 * d) + "px," + (scrollY * d) + "px,0)";
@@ -162,11 +165,11 @@ document.querySelectorAll(".year").forEach(function (el) {
   var mouse = { x: -9999, y: -9999 };
   window.addEventListener("pointermove", function (e) {
     mouse.x = e.clientX; mouse.y = e.clientY;
-    fx.style.setProperty("--mx", (e.clientX + 64) + "px");   // +64: grid layer is 64px larger each side
-    fx.style.setProperty("--my", (e.clientY + 64 + ((scrollY * 0.25) % 32)) + "px");
+    glow.style.transform = "translate3d(" + (e.clientX - 300) + "px," + (e.clientY - 300) + "px,0)";
+    glow.style.opacity = "1";
     if (!still) { aimX = e.clientX / window.innerWidth - 0.5; aimY = e.clientY / window.innerHeight - 0.5; queue(); }
   }, { passive: true });
-  document.addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; });
+  document.addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; glow.style.opacity = "0"; });
 
   if (!still) {
     window.addEventListener("scroll", function () { scrollY = window.pageYOffset; queue(); }, { passive: true });
@@ -190,7 +193,8 @@ document.querySelectorAll(".year").forEach(function (el) {
   var saveData = navigator.connection && navigator.connection.saveData;
   if (!ctx || saveData) { canvas.remove(); return; }
 
-  var parts = [], w, h, lastScroll = window.pageYOffset;
+  var parts = [], bokeh = [], stars = [], w, h, lastScroll = window.pageYOffset, nextStar = 0;
+  var bokehCols = ["77,163,255", "99,102,241", "56,189,248", "255,200,87"];
   function makeParticle() {
     return {
       x: Math.random() * w, y: Math.random() * h,
@@ -209,11 +213,68 @@ document.querySelectorAll(".year").forEach(function (el) {
     var count = Math.round(Math.min(70, (w * h) / 17000));
     parts = [];
     for (var i = 0; i < count; i++) parts.push(makeParticle());
+    // Large soft "out of focus" lights
+    bokeh = [];
+    var bc = w < 600 ? 5 : 9;
+    for (var k = 0; k < bc; k++) {
+      bokeh.push({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 50 + 30,
+        vx: (Math.random() - 0.5) * 0.12, vy: (Math.random() - 0.5) * 0.12,
+        a: Math.random() * 0.07 + 0.04, t: Math.random() * 6.28,
+        c: bokehCols[k % bokehCols.length]
+      });
+    }
+  }
+  // Occasional shooting star across the top half of the screen
+  function launchStar() {
+    stars.push({
+      x: Math.random() * w * 0.8, y: Math.random() * h * 0.45,
+      vx: 7 + Math.random() * 5, vy: 2.5 + Math.random() * 2,
+      life: 0, max: 55 + Math.random() * 25
+    });
   }
   function draw() {
     ctx.clearRect(0, 0, w, h);
     var now = window.pageYOffset, dy = now - lastScroll;
     lastScroll = now;
+
+    // Bokeh lights (behind the particles)
+    for (var q = 0; q < bokeh.length; q++) {
+      var o = bokeh[q];
+      if (!still) {
+        o.x += o.vx; o.y += o.vy - dy * 0.06; o.t += 0.008;
+        if (o.x < -o.r) o.x = w + o.r; else if (o.x > w + o.r) o.x = -o.r;
+        if (o.y < -o.r) o.y = h + o.r; else if (o.y > h + o.r) o.y = -o.r;
+      }
+      var ba = o.a * (0.7 + 0.3 * Math.sin(o.t));
+      var g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+      g.addColorStop(0, "rgba(" + o.c + "," + ba + ")");
+      g.addColorStop(0.7, "rgba(" + o.c + "," + ba * 0.6 + ")");
+      g.addColorStop(1, "rgba(" + o.c + ",0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, 6.2832); ctx.fill();
+    }
+
+    // Shooting stars
+    if (!still) {
+      var t = performance.now();
+      if (t > nextStar) { launchStar(); nextStar = t + 3500 + Math.random() * 5000; }
+      for (var st = stars.length - 1; st >= 0; st--) {
+        var s = stars[st];
+        s.x += s.vx; s.y += s.vy; s.life++;
+        var fade = Math.sin(Math.PI * s.life / s.max);
+        var tail = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 14, s.y - s.vy * 14);
+        tail.addColorStop(0, "rgba(220,238,255," + 0.9 * fade + ")");
+        tail.addColorStop(1, "rgba(77,163,255,0)");
+        ctx.strokeStyle = tail; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 14, s.y - s.vy * 14); ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255," + fade + ")";
+        ctx.beginPath(); ctx.arc(s.x, s.y, 1.4, 0, 6.2832); ctx.fill();
+        if (s.life >= s.max) stars.splice(st, 1);
+      }
+    }
+
     var near = [];
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
@@ -245,6 +306,7 @@ document.querySelectorAll(".year").forEach(function (el) {
         var lx = near[a].x - near[b].x, ly = near[a].y - near[b].y, ld = Math.sqrt(lx * lx + ly * ly);
         if (ld < 120) {
           ctx.strokeStyle = "rgba(77,163,255," + 0.35 * (1 - ld / 120) + ")";
+          ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(near[a].x, near[a].y); ctx.lineTo(near[b].x, near[b].y); ctx.stroke();
         }
       }

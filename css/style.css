@@ -335,8 +335,8 @@ p  { margin: 0 0 1em; }
 /* 2. Glowing orbs (move with scroll and mouse via JS) */
 .bg-fx .orbs { inset: 0; will-change: transform; }
 .bg-fx .orb { position: absolute; border-radius: 50%; will-change: transform; animation: orb-float 32s ease-in-out infinite alternate; }
-.bg-fx .o1 { width: 48vmax; height: 48vmax; left: -14vmax; top: -16vmax; background: radial-gradient(circle at 45% 45%, rgba(77,163,255,.42), rgba(47,134,232,.12) 42%, transparent 68%); }
-.bg-fx .o2 { width: 40vmax; height: 40vmax; right: -12vmax; top: 28vh; background: radial-gradient(circle, rgba(99,102,241,.32), transparent 66%); animation-duration: 38s; animation-delay: -12s; }
+.bg-fx .o1 { width: 48vmax; height: 48vmax; left: -14vmax; top: -16vmax; background: radial-gradient(circle at 45% 45%, rgba(77,163,255,.5), rgba(47,134,232,.16) 42%, transparent 68%); }
+.bg-fx .o2 { width: 40vmax; height: 40vmax; right: -12vmax; top: 28vh; background: radial-gradient(circle, rgba(99,102,241,.4), transparent 66%); animation-duration: 38s; animation-delay: -12s; }
 .bg-fx .o3 { width: 26vmax; height: 26vmax; left: 34vw; top: 68vh; background: radial-gradient(circle, rgba(255,200,87,.16), transparent 66%); animation-duration: 44s; animation-delay: -22s; }
 @keyframes orb-float {
   0%   { transform: translate3d(0,0,0) scale(1); }
@@ -344,18 +344,38 @@ p  { margin: 0 0 1em; }
   100% { transform: translate3d(-4vw,9vh,0) scale(.94); }
 }
 
-/* 3. Blueprint grid – fades out at the edges, brightens under the cursor */
-.bg-fx .grid-wrap { inset: -64px; will-change: transform; }
-.bg-fx .grid-lines, .bg-fx .grid-spot { position: absolute; inset: 0; background-size: 32px 32px; }
-.bg-fx .grid-lines {
-  background-image: linear-gradient(rgba(77,163,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(77,163,255,.07) 1px, transparent 1px);
-  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 25%, transparent 80%);
-          mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 25%, transparent 80%);
+/* 3. Aurora – wide ribbons of light that sway slowly */
+.bg-fx .aurora { inset: 0; will-change: transform; }
+.bg-fx .band {
+  position: absolute; left: -25%; width: 150%; height: 34vh; border-radius: 50%;
+  filter: blur(40px); opacity: .55; mix-blend-mode: screen; will-change: transform;
 }
-.bg-fx .grid-spot {
-  background-image: linear-gradient(rgba(77,163,255,.26) 1px, transparent 1px), linear-gradient(90deg, rgba(77,163,255,.26) 1px, transparent 1px);
-  -webkit-mask-image: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 70%);
-          mask-image: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 70%);
+.bg-fx .b1 { top: 4vh;  background: linear-gradient(90deg, transparent 5%, rgba(77,163,255,.55) 30%, rgba(56,189,248,.35) 50%, rgba(99,102,241,.5) 72%, transparent 95%); animation: sway1 22s ease-in-out infinite alternate; }
+.bg-fx .b2 { top: 34vh; height: 26vh; background: linear-gradient(90deg, transparent 8%, rgba(99,102,241,.45) 35%, rgba(77,163,255,.3) 60%, transparent 92%); opacity: .4; animation: sway2 28s ease-in-out infinite alternate; }
+.bg-fx .b3 { top: 70vh; height: 22vh; background: linear-gradient(90deg, transparent 10%, rgba(255,200,87,.25) 40%, rgba(77,163,255,.3) 65%, transparent 90%); opacity: .35; animation: sway3 34s ease-in-out infinite alternate; }
+@keyframes sway1 { 0% { transform: rotate(-8deg) translateX(-6%) scaleY(.8); } 100% { transform: rotate(5deg) translateX(6%) scaleY(1.2); } }
+@keyframes sway2 { 0% { transform: rotate(6deg) translateX(5%); } 100% { transform: rotate(-7deg) translateX(-7%) scaleY(1.3); } }
+@keyframes sway3 { 0% { transform: rotate(-4deg) translateX(-4%); } 100% { transform: rotate(6deg) translateX(5%) scaleY(.8); } }
+
+/* Spinning halo of colour, top right */
+.bg-fx .halo {
+  width: 70vmax; height: 70vmax; right: -25vmax; top: -30vmax; border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle, transparent 28%, #000 45%, transparent 70%);
+          mask-image: radial-gradient(circle, transparent 28%, #000 45%, transparent 70%);
+  filter: blur(30px); will-change: transform;
+}
+.bg-fx .halo::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: conic-gradient(from 0deg, rgba(77,163,255,0), rgba(77,163,255,.3), rgba(99,102,241,.24), rgba(255,200,87,.14), rgba(56,189,248,.24), rgba(77,163,255,0));
+  animation: spin 50s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Soft light that follows the mouse (desktop) */
+.bg-fx .cursor-glow {
+  left: 0; top: 0; width: 600px; height: 600px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgba(77,163,255,.16), rgba(99,102,241,.06) 40%, transparent 68%);
+  transition: opacity .6s ease; will-change: transform;
 }
 
 /* 4. Light particles (drawn by JS) */
@@ -487,7 +507,7 @@ main > .section.alt:nth-of-type(even)::before { left: auto; right: -12%; backgro
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn:hover { transform: none; }
-  .bg-fx *, .bg-shapes svg, .hero::before, .page-hero::before,
+  .bg-fx *, .bg-fx .halo::before, .bg-shapes svg, .hero::before, .page-hero::before,
   .cta-band::before, .mockup.visible { animation: none !important; }
 }
 
