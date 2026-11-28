@@ -53,12 +53,14 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   2. Scroll fade-ins (`.reveal`).
   3. Forms use mailto to open the visitor's email app (`BUSINESS_EMAIL`), because there's no server.
   4. Footer year.
-  5. Background effects.
-- Background effects (CSS section 13b and JS section 5):
-  - Layers: aurora ribbons, spinning halo, glowing orbs, a canvas with particles, bokeh lights and shooting stars, cursor glow, parallax blueprint shapes, vignette and grain.
-  - Glass cards. Each section type has its own lighting.
-  - The grid was removed at the owner's request; they want "more effects, less grid".
-  - It respects `prefers-reduced-motion`.
+  5. Blueprint background.
+- **Blueprint look** (CSS section 13b and JS section 5), chosen by the owner on 28 Nov 2026. It replaced the old aurora, orbs and particles.
+  - **Background:** drawing-sheet border with zone ticks, a few dashed construction lines, and drafting symbols (north arrow, section mark, scale bar, dimension) that drift slightly on scroll. Also a vignette and grain. **No full grid**: the owner doesn't want a "gridded screen".
+  - **Panels:** solid cards with corner registration marks. Dimension-line dividers between sections and under page heroes. Hatched corners on the call-to-action boxes. No glass and no glows.
+  - **Home hero** (`.plan`): a house elevation drawing with dimension lines and a phone showing the "Roofing Co." concept. It draws itself in on load; this is the one authored motion. The title block says "CONCEPT".
+  - Decorative `// labels` above headings were removed. The "Step N" labels on How It Works were kept, because they show the order.
+  - Respects `prefers-reduced-motion`.
+  - Detector exceptions are recorded in `.impeccable/config.json`: grid and stripe gradients are allowed in style.css, because they're the blueprint ticks and hatching.
 
 ## Copywriting brief (apply to each section the owner names)
 - Act as an elite copywriter and CRO strategist. The tone is premium, confident, expert, trustworthy and results-driven, with no jargon. It should never sound amateur or desperate.

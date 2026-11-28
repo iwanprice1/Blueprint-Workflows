@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "css/style.css"
+        ],
+        "createdAt": "2026-11-28T22:07:12.368Z",
+        "reason": "User chose 'Blueprint style' in the 28 Nov 2026 critique: drawing-sheet zone ticks on a blueprint surface"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "css/style.css"
+        ],
+        "createdAt": "2026-11-28T22:07:12.379Z",
+        "reason": "User chose 'Blueprint style' in the 28 Nov 2026 critique: section-cut hatching and sheet ticks"
+      }
+    ]
+  }
+}
