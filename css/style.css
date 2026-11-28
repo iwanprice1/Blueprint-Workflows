@@ -284,7 +284,7 @@ p  { margin: 0 0 1em; }
 .footer-grid { display: grid; gap: 32px; }
 .site-footer h4 { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin: 0 0 12px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
-.site-footer li a { display: flex; align-items: center; min-height: 40px; color: var(--muted); text-decoration: none; }
+.site-footer li a { display: flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
 .site-footer li a:hover { color: var(--text); }
 .footer-bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
 
@@ -650,3 +650,27 @@ main > section { position: relative; isolation: isolate; overflow-x: clip; }
 @media (min-width: 600px) {
   .offer-points { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ---------- 15. Phone call bar ----------
+   Fixed to the bottom of the screen whenever the header's
+   "Book a free call" button is hidden (below 1100px), so a
+   call is always one thumb-tap away. */
+.call-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(8,21,42,.96); border-top: 1px solid rgba(77,163,255,.25);
+  box-shadow: 0 -10px 24px -12px rgba(0,0,0,.7);
+}
+.call-bar .btn { width: 100%; min-height: 50px; padding: 10px 12px; font-size: .98rem; }
+.call-bar svg { width: 18px; height: 18px; flex: none; }
+body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+.menu-open ~ main ~ .call-bar { display: none; }
+@media (min-width: 1100px) {
+  .call-bar { display: none; }
+  body { padding-bottom: 0; }
+}
+
+/* "Rather talk now?" line under the home page buttons */
+.call-line { margin: 18px 0 0; color: var(--muted); font-size: 1rem; }
+.call-line a { color: var(--text); font-weight: 600; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
