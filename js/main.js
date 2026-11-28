@@ -128,7 +128,6 @@ document.querySelectorAll(".year").forEach(function (el) {
     '</svg>' +
     sketch +
     '<div class="tdot h"></div><div class="tdot v"></div><div class="tdot h2"></div>' +
-    '<div class="scan"></div>' +
     '<div class="sheet"></div><div class="vignette"></div><div class="grain"></div>';
   body.prepend(fx);
 
