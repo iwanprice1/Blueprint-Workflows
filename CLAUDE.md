@@ -72,7 +72,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 - None left. All photo boxes were replaced with graphics drawn in code (CSS section 14: `.art`, `.devices`, `.phone`, `.concept`, `.flow`, `.ba`, `.founder`, `.board`, `.agenda`, `.offer`).
 - Home "Concept work" shows 3 made-up sample designs, clearly labelled as not real clients. Swap in real projects once there are some.
 - Removed for now (no clients yet): logo strip, recent work, client spotlight, testimonials, "we come to you" visits.
-- Privacy and terms have starter wording, not legal advice. Defaults the owner should confirm: fee due before build, retainer billed monthly in advance from launch, no part-month refunds, client owns the design once paid and the domain is registered for them, enquiries deleted after 12 months, client records kept 6 years, England and Wales law.
+- Privacy and terms have starter wording, not legal advice. Defaults the owner confirmed on 28 Nov 2026: fee due before build, retainer billed monthly in advance from launch, no part-month refunds, client owns the design once paid and the domain is registered for them, enquiries deleted after 12 months, client records kept 6 years, England and Wales law.
 
 ## Log
 - **26–27 Nov 2026:**
@@ -90,6 +90,6 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 
 ## Next up
 - Owner to check the new pages and push. Tweak any headline they don't like (offer 3–4 options).
-- Owner to confirm the terms defaults listed under Placeholders, and what the CRM includes (the wording is generic and doesn't name a CRM tool).
+- Owner to confirm what the CRM includes (the wording is generic and doesn't name a CRM tool).
 - Once real clients exist: add testimonials and case studies, and replace the concept designs.
 - Later: buy the domain, connect it (Netlify or GitHub Pages, A/CNAME records only and never touch MX), set up Google Search Console and a Google Business Profile.
