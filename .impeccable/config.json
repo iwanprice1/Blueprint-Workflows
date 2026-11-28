@@ -56,6 +56,24 @@
         ],
         "createdAt": "2026-11-28T22:44:26.943Z",
         "reason": "Private layout-preview file: text inside scaled-down phone mockups is intentionally miniature, not live UI"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "notes/style-previews.html"
+        ],
+        "createdAt": "2026-11-28T22:47:55.975Z",
+        "reason": "Private preview: option 1 deliberately shows the current site fonts for comparison"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "notes/style-previews.html"
+        ],
+        "createdAt": "2026-11-28T22:47:55.984Z",
+        "reason": "Private preview swatch file; large headline text at 4.1:1 passes the 3:1 large-text rule; not live UI"
       }
     ]
   }
