@@ -55,6 +55,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   4. Footer year.
   5. Blueprint background.
 - **Blueprint look** (CSS section 13b and JS section 5), chosen by the owner on 28 Nov 2026. It replaced the old aurora, orbs and particles.
+  - **Background motion (28 Nov 2026, owner asked for more):** a slowly drifting blue light, marching dashed construction lines, small yellow dots travelling along them, a faint scan line sweeping down, and sketches (floor plan, roof, stair, dimension, compass) that draw in and fade at the screen edges. It's lighter on phones and all of it is off for reduced motion.
   - **Background:** drawing-sheet border with zone ticks, a few dashed construction lines, and drafting symbols (north arrow, section mark, scale bar, dimension) that drift slightly on scroll. Also a vignette and grain. **No full grid**: the owner doesn't want a "gridded screen".
   - **Panels:** solid cards with corner registration marks. Dimension-line dividers between sections and under page heroes. Hatched corners on the call-to-action boxes. No glass and no glows.
   - **Home hero** (`.plan`): a house elevation drawing with dimension lines and a phone showing the "Roofing Co." concept. It draws itself in on load; this is the one authored motion. The title block says "CONCEPT".

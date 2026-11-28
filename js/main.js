@@ -102,12 +102,33 @@ document.querySelectorAll(".year").forEach(function (el) {
   var fx = document.createElement("div");
   fx.className = "bg-fx";
   fx.setAttribute("aria-hidden", "true");
+  // Sketches that draw themselves in at the screen edges, then fade (CSS loops them)
+  var sketch =
+    '<svg class="sketch" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">' +
+      // floor plan with a door swing, top left
+      '<g class="sk" style="--d:0s"><path pathLength="1" d="M70 110H300V270H70Z"/><path pathLength="1" d="M190 110V200M70 200H140"/><path pathLength="1" d="M140 200A50 50 0 0 1 190 150"/><text x="185" y="294">PLAN · GF</text></g>' +
+      // roof elevation, right
+      '<g class="sk" style="--d:4.5s"><path pathLength="1" d="M1170 330L1285 250L1400 330"/><path pathLength="1" d="M1190 330V440H1380V330"/><path pathLength="1" d="M1265 440V385H1305V440"/><text x="1285" y="468">ELEVATION A</text></g>' +
+      // dimension line, bottom left
+      '<g class="sk" style="--d:9s"><path pathLength="1" d="M90 780H420M90 768V792M420 768V792"/><text x="255" y="770">4 800</text></g>' +
+      // compass circle, bottom right
+      '<g class="sk" style="--d:13.5s"><path pathLength="1" d="M1250 650A70 70 0 1 1 1249.9 650"/><path pathLength="1" d="M1250 630V860M1150 720H1350"/><text x="1250" y="884">DATUM</text></g>' +
+      // stair section, left middle
+      '<g class="sk" style="--d:6.75s"><path pathLength="1" d="M40 600H90V560H140V520H190V480H240V440"/><text x="140" y="628">STAIR S1</text></g>' +
+    '</svg>';
+
   fx.innerHTML =
+    '<div class="light"></div>' +
     '<svg class="construct" viewBox="0 0 100 100" preserveAspectRatio="none">' +
       '<line x1="0" y1="34" x2="100" y2="34"/>' +
       '<line x1="71" y1="0" x2="71" y2="100"/>' +
+      '<line x1="0" y1="78" x2="100" y2="78" class="faint"/>' +
+      '<line x1="18" y1="0" x2="18" y2="100" class="faint"/>' +
       '<line x1="0" y1="92" x2="100" y2="10" class="faint"/>' +
     '</svg>' +
+    sketch +
+    '<div class="tdot h"></div><div class="tdot v"></div><div class="tdot h2"></div>' +
+    '<div class="scan"></div>' +
     '<div class="sheet"></div><div class="vignette"></div><div class="grain"></div>';
   body.prepend(fx);
 
