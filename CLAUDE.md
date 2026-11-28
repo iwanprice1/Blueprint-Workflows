@@ -11,7 +11,11 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 ## Who and what
 - The owner is a beginner. Explain in plain English with short, simple replies (they like "caveman" style). Code can stay normal.
 - Use UK spelling throughout.
-- Blueprint Workflows is a new UK website agency, run from the owner's Mac. It sells **websites only**: design, build, SEO basics, hosting and ongoing care. It does not offer ads or social media. Ask before adding any new service.
+- Blueprint Workflows is a new UK website agency, run by **Iwan** (founder) from his Mac. It sells two services: **Website Build & Care** and **CRM & Automation** (added at the owner's request on 28 Nov 2026). It does not offer ads or social media. Ask before adding any new service.
+- Prices (from the owner): Website £250 one-off build + £175/month retainer (covers domain, hosting, SSL, publishing and running costs; no page limit). CRM & Automation £450 set-up + £275/month.
+- No fixed contract: cancel any time. Founding offer: first 5 clients get the build/set-up fee waived in return for an honest review.
+- Area exclusivity: works UK-wide, but only one business per trade per area.
+- Don't show the owner's location; contact is phone and email only. No in-person visits.
 - The owner has no clients, photos or reviews yet. The plan is to do free or trial work (e.g. on Upwork) to build case studies.
 - This site is the trial run of the process the owner will use for clients.
 
@@ -64,12 +68,11 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 - Frame the copy around websites that win customers. Don't claim marketing services we don't offer.
 - The owner likes to **pick from 3–4 options**, so offer choices before changing headline-type copy.
 
-## Placeholders still to fill (need real info from the owner)
-- `index.html`: [CLIENT LOGO] ×6, [CLIENT TESTIMONIAL] ×3, [STAR RATING] ×3, [PROJECT SCREENSHOT] ×3, [RESULT] ×2.
-- `pricing.html`: [PRICE] ×2, [X] pages, [MINIMUM TERM / NOTICE PERIOD].
-- `services.html`: [X] pages.
-- `about.html`: [FOUNDER NAME].
-- `privacy.html` and `terms.html`: placeholder text. They need proper legal wording before real launch, plus [BUSINESS ADDRESS], [RETENTION PERIOD] and [DATE].
+## Placeholders
+- None left. All photo boxes were replaced with graphics drawn in code (CSS section 14: `.art`, `.devices`, `.phone`, `.concept`, `.flow`, `.ba`, `.founder`, `.board`, `.agenda`, `.offer`).
+- Home "Concept work" shows 3 made-up sample designs, clearly labelled as not real clients. Swap in real projects once there are some.
+- Removed for now (no clients yet): logo strip, recent work, client spotlight, testimonials, "we come to you" visits.
+- Privacy and terms have starter wording, not legal advice. Defaults the owner should confirm: fee due before build, retainer billed monthly in advance from launch, no part-month refunds, client owns the design once paid and the domain is registered for them, enquiries deleted after 12 months, client records kept 6 years, England and Wales law.
 
 ## Log
 - **26–27 Nov 2026:**
@@ -82,9 +85,11 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - Created this handover file.
   - Renamed the folder to "Blueprint Workflows".
   - Saved the private chat history in `notes/`.
-  - New chat: reviewed where we left off. No site changes yet. Waiting for the owner to name the next section to rewrite.
+  - New chat: reviewed where we left off.
+  - Full "founding client" rewrite of all 8 pages: filled every placeholder, added CRM & Automation, real prices, founding offer, area exclusivity, community angle, Iwan's story, concept designs, FAQ, and proper starter privacy policy and terms.
 
 ## Next up
-- Rewrite the rest of the site's copy to the brief, one section at a time as the owner names them.
-- Idea, not yet agreed: a "founding client" redesign. It would drop the empty logo, testimonial and result boxes and add the owner's story and concept work, which suits having no clients yet.
+- Owner to check the new pages and push. Tweak any headline they don't like (offer 3–4 options).
+- Owner to confirm the terms defaults listed under Placeholders, and what the CRM includes (the wording is generic and doesn't name a CRM tool).
+- Once real clients exist: add testimonials and case studies, and replace the concept designs.
 - Later: buy the domain, connect it (Netlify or GitHub Pages, A/CNAME records only and never touch MX), set up Google Search Console and a Google Business Profile.

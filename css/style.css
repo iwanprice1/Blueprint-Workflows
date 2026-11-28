@@ -559,3 +559,148 @@ main > .section.alt:nth-of-type(even)::before { left: auto; right: -12%; backgro
   .menu-btn, .mobile-menu, .menu-open .mobile-menu { display: none; }
 }
 .logo, .nav-call { white-space: nowrap; flex-shrink: 0; }
+
+/* ---------- 14. Drawn graphics (used instead of photos) ----------
+   Everything here is built in code, so no images are needed.
+   .art        – a framed panel that holds a graphic
+   .devices    – laptop + phone drawing
+   .phone      – phone frame (review page, phone views)
+   .concept    – sample website designs (clearly labelled as concepts)
+   .flow       – step-by-step diagram (CRM and automation)
+   .ba         – before / after comparison
+   .founder    – founder card with monogram
+   .board      – project progress board
+   .agenda     – discovery call card
+   .offer      – founding client offer band */
+.art {
+  position: relative; border-radius: 22px; padding: 28px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(77,163,255,.18), transparent 55%),
+    radial-gradient(circle at 90% 90%, rgba(255,200,87,.10), transparent 50%),
+    var(--card);
+  overflow: hidden;
+}
+.art-label {
+  display: inline-block; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--yellow); margin-bottom: 14px;
+}
+
+/* Laptop + phone */
+.devices { position: relative; padding-bottom: 28px; }
+.devices .mockup { margin-right: 22%; }
+.devices .phone { position: absolute; right: 0; bottom: 0; width: 30%; }
+.phone {
+  border: 2px solid var(--line); border-radius: 26px; padding: 18px 10px 14px;
+  background: var(--navy); box-shadow: 0 20px 40px rgba(0,0,0,.35);
+  display: grid; gap: 8px;
+}
+.phone::before { content: ""; width: 34%; height: 5px; border-radius: 9px; background: var(--line); justify-self: center; margin-bottom: 4px; }
+.phone .mk { height: 9px; }
+.phone .mk.big { height: 18px; width: 90%; }
+.phone .mk.btn-mk { height: 24px; width: 70%; }
+
+/* Review page on a phone */
+.phone.review { width: min(260px, 80%); margin: 0 auto; padding: 22px 18px 20px; text-align: center; gap: 12px; }
+.phone.review .r-logo { width: 46px; height: 46px; border-radius: 12px; background: var(--blue); justify-self: center; }
+.phone.review .r-title { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; }
+.phone.review .r-stars { color: var(--yellow); font-size: 1.6rem; letter-spacing: 4px; }
+.phone.review .r-btn { padding: 12px; border-radius: 999px; background: var(--blue); color: #06111F; font-weight: 600; font-size: .9rem; }
+.phone.review .r-note { font-size: .78rem; color: var(--muted); }
+
+/* Concept designs */
+.concept { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.concept-screen { --c1: #4DA3FF; --c2: #0B1A2E; --c3: #EEF3FA; background: var(--c2); padding: 0 0 18px; min-height: 230px; }
+.concept-screen .cs-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.concept-screen .cs-logo { font-family: var(--font-head); font-weight: 700; font-size: .85rem; color: var(--c3); }
+.concept-screen .cs-nav { display: flex; gap: 6px; }
+.concept-screen .cs-nav i { width: 22px; height: 6px; border-radius: 4px; background: rgba(255,255,255,.2); }
+.concept-screen .cs-hero { padding: 22px 16px 0; }
+.concept-screen .cs-h { font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; line-height: 1.2; color: var(--c3); margin: 0 0 10px; }
+.concept-screen .cs-p { height: 7px; width: 80%; border-radius: 4px; background: rgba(255,255,255,.18); margin-bottom: 6px; }
+.concept-screen .cs-p.short { width: 55%; }
+.concept-screen .cs-btn { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 999px; background: var(--c1); color: var(--c2); font-size: .72rem; font-weight: 700; }
+.concept-screen .cs-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 18px 16px 0; }
+.concept-screen .cs-tiles i { height: 46px; border-radius: 8px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); }
+.concept-screen.trade  { --c1: #FF8A3D; --c2: #16191F; --c3: #F5F5F5; }
+.concept-screen.cafe   { --c1: #C8814B; --c2: #2A1E17; --c3: #F6EBDD; }
+.concept-screen.salon  { --c1: #E7A4B8; --c2: #22172A; --c3: #FBEFF3; }
+.concept-body { padding: 18px 20px; }
+.concept-body h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.concept-body p { font-size: .92rem; color: var(--muted); margin: 0; }
+.concept-note { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); text-align: center; margin-top: 18px; }
+
+/* Flow diagram */
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.flow li {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+  border: 1px solid var(--line); border-radius: 12px; background: rgba(11,26,46,.6); position: relative;
+}
+.flow li + li::before {
+  content: ""; position: absolute; left: 33px; top: -13px; width: 2px; height: 12px; background: var(--blue);
+}
+.flow b {
+  flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(77,163,255,.15); color: var(--blue); font-family: var(--font-mono); font-size: .8rem;
+}
+.flow span { font-size: .95rem; }
+.flow small { display: block; color: var(--muted); font-size: .82rem; }
+
+/* Before / after */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ba-side { border-radius: 12px; padding: 14px; display: grid; gap: 8px; align-content: start; min-height: 220px; }
+.ba-side .art-label { margin-bottom: 4px; }
+.ba-before { background: #1a1f27; border: 1px dashed #3a4350; }
+.ba-before .mk { background: #3a4350; }
+.ba-before .mk.cram { height: 6px; }
+.ba-after { background: var(--navy); border: 1px solid var(--blue); }
+.ba-after .mk.big { width: 85%; }
+
+/* Founder card */
+.founder { text-align: center; }
+.founder .mono {
+  width: 120px; height: 120px; margin: 8px auto 18px; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; font-size: 3.4rem;
+  color: var(--navy); background: linear-gradient(135deg, var(--blue), var(--yellow));
+  box-shadow: 0 0 0 8px rgba(77,163,255,.12);
+}
+.founder h3 { margin: 0; }
+.founder .role { color: var(--muted); font-size: .95rem; margin: 4px 0 20px; }
+.founder .ticks { text-align: left; max-width: 300px; margin: 0 auto; }
+
+/* Progress board */
+.board { display: grid; gap: 10px; }
+.board-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: rgba(11,26,46,.6); font-size: .92rem; }
+.board-row .dot { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); }
+.board-row.done .dot { background: var(--blue); border-color: var(--blue); }
+.board-row.now { border-color: var(--yellow); }
+.board-row.now .dot { border-color: var(--yellow); background: rgba(255,200,87,.3); }
+.board-row .state { margin-left: auto; font-family: var(--font-mono); font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.board-row.now .state { color: var(--yellow); }
+.board-bar { height: 8px; border-radius: 9px; background: var(--line); overflow: hidden; margin-top: 6px; }
+.board-bar i { display: block; height: 100%; width: 60%; background: linear-gradient(90deg, var(--blue), var(--yellow)); }
+
+/* Discovery call card */
+.agenda h3 { margin: 0 0 4px; }
+.agenda .when { color: var(--muted); font-size: .92rem; margin: 0 0 18px; }
+.agenda ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: ag; }
+.agenda li { counter-increment: ag; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 10px; background: rgba(11,26,46,.6); border: 1px solid var(--line); font-size: .95rem; }
+.agenda li::before { content: counter(ag, decimal-leading-zero); font-family: var(--font-mono); color: var(--blue); font-size: .8rem; }
+
+/* Founding client offer */
+.offer { border-color: var(--yellow); background: radial-gradient(circle at 50% 0%, rgba(255,200,87,.16), transparent 60%), var(--card); }
+.offer .eyebrow { color: var(--yellow); }
+.offer-points { display: grid; gap: 12px; margin: 28px auto 0; max-width: 820px; text-align: left; }
+.offer-points div { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(11,26,46,.5); }
+.offer-points strong { display: block; font-family: var(--font-head); }
+.offer-points span { color: var(--muted); font-size: .92rem; }
+
+/* Price notes */
+.price-sub { font-family: var(--font-head); font-size: 1.4rem; font-weight: 700; margin: 2px 0 0; }
+.price-sub small { font-size: .95rem; color: var(--muted); font-weight: 500; }
+.includes-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.includes-strip span { font-family: var(--font-mono); font-size: .72rem; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+
+@media (min-width: 600px) {
+  .offer-points { grid-template-columns: repeat(3, 1fr); }
+}
