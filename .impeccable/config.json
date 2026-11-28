@@ -38,6 +38,24 @@
         ],
         "createdAt": "2026-11-28T22:29:28.887Z",
         "reason": "User asked for more eye-catching animations (28 Nov 2026); trades strip pauses on hover and stops for reduced motion"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "notes/layout-previews.html"
+        ],
+        "createdAt": "2026-11-28T22:44:23.280Z",
+        "reason": "Private layout-preview file: text inside scaled-down phone mockups is intentionally miniature"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "notes/layout-previews.html"
+        ],
+        "createdAt": "2026-11-28T22:44:26.943Z",
+        "reason": "Private layout-preview file: text inside scaled-down phone mockups is intentionally miniature, not live UI"
       }
     ]
   }
