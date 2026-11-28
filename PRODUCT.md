@@ -10,26 +10,34 @@ web
 Owners of UK trades businesses: roofers, plumbers, builders, electricians and similar. They are busy, usually working on site and away from a desk. Many are looking at the site on a phone, between jobs. Their job is to win more good-quality local enquiries without having to learn or manage a website themselves. Customers can be anywhere in the UK, and everything is handled remotely by phone and email.
 
 ## Product Purpose
-Blueprint Workflows designs, builds, hosts and looks after websites for trades businesses. The goal is to turn their local search traffic into calls and enquiries. Success for a client is more enquiries and less hassle. Success for the site is a visitor booking a free consultation or calling.
+Blueprint Workflows, run by founder Iwan, designs, builds, hosts and looks after websites for trades businesses. It also offers CRM & Automation. The goal is to turn their local search traffic into calls and enquiries. Success for a client is more enquiries and less hassle. Success for the site is a visitor booking a free consultation or calling.
 
 ## Positioning
-- **Fully done for you.** It's a monthly plan covering the build, hosting, updates and care, so the client never has to touch the website.
+- **Fully done for you.** It's a monthly retainer covering the build, hosting, updates and care, so the client never has to touch the website.
 - **Built to win enquiries,** not just to look nice. Click-to-call, clear calls to action, trust signals and local SEO basics.
 - **Personal service.** Clients deal directly with the person doing the work, not a faceless team.
 - **Quick to launch** with little effort from the client.
 
-The site speaks as an agency ("we"). It doesn't tell a personal founder story.
+The site mostly speaks as an agency ("we"). The about page includes Iwan's story.
+- **One business per trade, per area.** Clients work with us UK-wide, and we take only one business per trade in each area.
 
 ## Operating Context
 - Enquiries come in by phone (07375 796136), by email (hello@blueprintworkflows.co.uk; the domain isn't connected yet), and through a contact form that opens the visitor's email app. There's no server.
 - Clients are expected to evaluate the business on mobile.
 
 ## Capabilities and Constraints
-- Services are **websites only**: design, build, SEO basics, hosting, ongoing care and an optional growth add-on. There's no advertising, social media or wider marketing. New services need the owner's approval.
-- There are two packages: "Professional Website" and "Website + Growth".
-- **Founding client offer:** early clients get a **free website build** in return for a review or case study.
-  - **Undecided:** how many founding places there are, and whether the monthly plan is still paid during the offer.
-- **Undecided:** prices, set-up fee, number of pages, minimum term, notice period, business address and founder name.
+- There are two services, both confirmed by the owner on 28 Nov 2026:
+  - **Website Build & Care:** £250 one-off build plus £175/month. The monthly fee covers the domain, hosting, SSL, updates and running costs, with no page limit.
+  - **CRM & Automation:** £450 set-up plus £275/month. **Undecided:** which CRM tool it uses and exactly what it includes.
+- We don't offer advertising or social media, and any new service needs the owner's approval.
+- There's no fixed contract; clients can cancel any time.
+- **Founding client offer:** the first 5 clients get the build or set-up fee waived (a free build) in return for an honest review. The monthly fee is still paid.
+- The terms defaults are confirmed:
+  - Fees are due before the build.
+  - The retainer is billed monthly in advance from launch, with no part-month refunds.
+  - The client owns the design once it's paid for.
+  - Law of England and Wales.
+- Don't show the owner's location. Contact is by phone and email only, with no in-person visits.
 - Existing stack: static HTML, CSS and JS, published with GitHub Pages. It must stay fast on phones.
 
 ## Brand Commitments
@@ -39,7 +47,7 @@ The site speaks as an agency ("we"). It doesn't tell a personal founder story.
 - Calls to action in the style of "Get your free strategy consultation" and "Let's grow your business".
 
 ## Evidence on Hand
-**None yet.** There are no clients, testimonials, reviews, results, logos, case studies, awards or project photos. Never invent any of these. Use clearly marked placeholders until real evidence exists. Proof will come from the founding client offer.
+**None yet.** There are no clients, testimonials, reviews, results, logos, case studies, awards or project photos. The home page shows 3 made-up concept designs, clearly labelled as not real clients. Never invent any of these. Use clearly marked placeholders until real evidence exists. Proof will come from the founding client offer.
 
 ## Product Principles
 1. Every page should move a busy tradesperson towards a call or a free consultation.
