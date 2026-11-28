@@ -979,3 +979,19 @@ p, li { text-wrap: pretty; }
 }
 @keyframes chat-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
 @media (max-width: 599px) { .chat-hint { max-width: 220px; font-size: .9rem; } }
+
+/* ---------- 25. Legal pages ---------- */
+.legal { display: grid; gap: 32px; }
+@media (min-width: 960px) { .legal { grid-template-columns: 260px 1fr; gap: 56px; align-items: start; } .legal-toc { position: sticky; top: 96px; } }
+.legal-toc { padding: 18px 20px; border-radius: var(--radius); border: 1px solid rgba(77,163,255,.18); background: var(--card); }
+.legal-toc p { margin: 0 0 8px; font-family: var(--font-head); font-weight: 700; }
+.legal-toc ol { margin: 0; padding-left: 20px; display: grid; gap: 2px; font-size: .92rem; }
+.legal-toc a { display: inline-block; padding: 3px 0; color: var(--muted); text-decoration: none; }
+.legal-toc a:hover { color: var(--text); }
+.legal-body h2 { display: flex; align-items: baseline; gap: 12px; font-size: 1.4rem; margin: 1.8em 0 .5em; scroll-margin-top: 96px; }
+.legal-body h2:first-of-type { margin-top: .6em; }
+.legal-body h3 { font-size: 1.05rem; margin: 1.3em 0 .3em; }
+.legal-body ul { padding-left: 20px; }
+.legal-body li { margin: 6px 0; }
+.legal-num { flex: none; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 8px; display: inline-grid; place-items: center; background: rgba(77,163,255,.14); color: var(--blue); font-family: var(--font-mono); font-size: .85rem; }
+.legal-note { padding: 12px 14px; border-radius: 10px; border: 1px dashed var(--yellow); color: var(--yellow); font-size: .92rem; }

@@ -74,6 +74,15 @@
         ],
         "createdAt": "2026-11-28T22:47:55.984Z",
         "reason": "Private preview swatch file; large headline text at 4.1:1 passes the 3:1 large-text rule; not live UI"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "services.html"
+        ],
+        "createdAt": "2026-11-28T23:46:46.970Z",
+        "reason": "Before/after demo: the 'before' mock is a deliberately dated site with tiny text to show the problem"
       }
     ]
   }

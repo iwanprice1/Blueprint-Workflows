@@ -122,7 +122,18 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - Still open from the critique:
     - calmer motion on phones;
     - shortening the middle section;
-    - confirming the "free homepage demo" (the owner hasn't answered).
+
+- **29 Nov 2026:**
+  - Removed the falling scan line from the background, and the prices from the home page (prices only show on the Pricing page now).
+  - About page: one "not taken on" row instead of two.
+  - How It Works: one free call now covers the consultation AND the homepage demo, followed by set-up and company info. The free homepage demo is a real offer (confirmed by the owner).
+  - Home concept cards are now full mini websites (`.ms`, CSS section 23) for a roofer, plumber and electrician. They scroll like real sites.
+  - Services before/after: a made-up dated site ("AJ Roofing Services") against the rebuilt roofer mini site.
+  - Chat box bottom right (JS section 7, CSS section 24): a guided assistant with no server or AI. Answers are in `CHAT_ANSWERS`, and the call-back request goes through mailto. There's no WhatsApp: the owner isn't on it.
+  - Privacy and Terms rewritten as our own versions (same topics as innov8, not copied).
+    - The owner said: limited company. ICO status unknown.
+    - When a client leaves, the site comes down and the domain is cancelled. We own the design and code, and the client owns their content.
+    - Yellow placeholders still to fill: [COMPANY NAME], [COMPANY NUMBER], [REGISTERED OFFICE ADDRESS] (legally required on a Ltd's website), [ICO NUMBER], [EMAIL PROVIDER], [CRM PROVIDER], and VAT status.
 
 ## Next up
 - Owner to check the new pages and push. Tweak any headline they don't like (offer 3–4 options).

@@ -31,11 +31,13 @@ The site speaks as an agency ("we") everywhere. The only personal mention is one
   - **CRM & Automation:** £450 set-up plus £275/month. **Undecided:** which CRM tool it uses and exactly what it includes.
 - We don't offer advertising or social media, and any new service needs the owner's approval.
 - There's no fixed contract; clients can cancel any time.
+- **Free homepage demo:** shown on the one free consultation call, before the client pays anything (owner confirmed 29 Nov 2026).
+- The business is a limited company (name, number and registered office still to be provided).
 - **No founding or free set-up offer.** The owner removed it on 28 Nov 2026, and every client pays the normal build or set-up fee. Don't offer free set-up unless the owner brings it back.
 - The terms defaults are confirmed:
   - Fees are due before the build.
   - The retainer is billed monthly in advance from launch, with no part-month refunds.
-  - The client owns the design once it's paid for.
+  - We own the design and code; the client owns their content. When a client cancels, the site is taken down and the domain is cancelled (owner, 29 Nov 2026).
   - Law of England and Wales.
 - Don't show the owner's location. Contact is by phone and email only, with no in-person visits.
 - Existing stack: static HTML, CSS and JS, published with GitHub Pages. It must stay fast on phones.
