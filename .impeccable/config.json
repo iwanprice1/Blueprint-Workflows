@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-11-28T22:29:17.109Z",
         "reason": "User asked for more eye-catching animations (28 Nov 2026); trades list loop, pauses on hover, off for reduced motion"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "css/style.css"
+        ],
+        "createdAt": "2026-11-28T22:29:28.887Z",
+        "reason": "User asked for more eye-catching animations (28 Nov 2026); trades strip pauses on hover and stops for reduced motion"
       }
     ]
   }
