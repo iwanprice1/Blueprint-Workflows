@@ -118,8 +118,8 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - One-per-area is now a panel.
   - The heading order is fixed: there are screen-reader-only h2s on pricing and how-it-works, and the duplicate "Step N" and service tags were removed.
   - Fade-ins only hide content when JS runs (`html.js`).
+  - The price is now on the home page: a line under the hero call link, plus £250 / £175 figures in the "Included as standard" card (CSS section 22).
   - Still open from the critique:
-    - a price line on the home page;
     - calmer motion on phones;
     - shortening the middle section;
     - confirming the "free homepage demo" (the owner hasn't answered).

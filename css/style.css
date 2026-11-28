@@ -879,3 +879,11 @@ p, li { text-wrap: pretty; }
 
 /* Headings for screen readers only (keeps the page outline in order) */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- 22. Price on the home page ---------- */
+.price-line { margin: 2px 0 0; color: var(--muted); font-size: .98rem; }
+.price-line b { color: var(--text); font-weight: 700; }
+.price-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(77,163,255,.18); }
+.price-row > div { display: grid; gap: 2px; }
+.pr-num { font-family: var(--font-head); font-weight: 700; font-size: 2rem; line-height: 1; color: var(--text); }
+.pr-cap { color: var(--muted); font-size: .9rem; }
