@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-11-28T22:07:12.379Z",
         "reason": "User chose 'Blueprint style' in the 28 Nov 2026 critique: section-cut hatching and sheet ticks"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T22:29:17.109Z",
+        "reason": "User asked for more eye-catching animations (28 Nov 2026); trades list loop, pauses on hover, off for reduced motion"
       }
     ]
   }

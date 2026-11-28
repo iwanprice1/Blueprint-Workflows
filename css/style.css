@@ -518,7 +518,6 @@ main > section { position: relative; isolation: isolate; overflow-x: clip; }
    .concept    – sample website designs (clearly labelled as concepts)
    .flow       – step-by-step diagram (CRM and automation)
    .ba         – before / after comparison
-   .founder    – founder card with monogram
    .board      – project progress board
    .agenda     – discovery call card
    .offer      – founding client offer band */
@@ -603,17 +602,6 @@ main > section { position: relative; isolation: isolate; overflow-x: clip; }
 .ba-after { background: var(--navy); border: 1px solid var(--blue); }
 .ba-after .mk.big { width: 85%; }
 
-/* Founder card */
-.founder { text-align: center; }
-.founder .mono {
-  width: 120px; height: 120px; margin: 8px auto 18px; border-radius: 50%;
-  display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; font-size: 3.4rem;
-  color: var(--navy); background: linear-gradient(135deg, var(--blue), var(--yellow));
-  box-shadow: 0 0 0 8px rgba(77,163,255,.12);
-}
-.founder h3 { margin: 0; }
-.founder .role { color: var(--muted); font-size: .95rem; margin: 4px 0 20px; }
-.founder .ticks { text-align: left; max-width: 300px; margin: 0 auto; }
 
 /* Progress board */
 .board { display: grid; gap: 10px; }
@@ -674,3 +662,133 @@ body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 /* "Rather talk now?" line under the home page buttons */
 .call-line { margin: 18px 0 0; color: var(--muted); font-size: 1rem; }
 .call-line a { color: var(--text); font-weight: 600; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- 16. Trades strip (scrolling list under the hero) ---------- */
+.trades { border-top: 1px solid rgba(77,163,255,.14); border-bottom: 1px solid rgba(77,163,255,.14); background: rgba(13,30,52,.78); overflow: hidden; }
+.marquee { display: flex; width: max-content; }
+.marquee ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+.marquee li {
+  display: flex; align-items: center; gap: 18px; padding: 18px 0 18px 18px; white-space: nowrap;
+  font-family: var(--font-head); font-weight: 700; font-size: clamp(1.05rem, 2.6vw, 1.35rem); color: var(--text);
+}
+.marquee li::after { content: ""; width: 9px; height: 9px; border: 1.5px solid var(--yellow); transform: rotate(45deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee { animation: marquee 38s linear infinite; }
+  .trades:hover .marquee { animation-play-state: paused; }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { width: auto; }
+  .marquee ul { flex-wrap: wrap; justify-content: center; }
+  .marquee ul[aria-hidden] { display: none; }
+}
+
+/* ---------- 17. Job journey: search -> site -> call -> booked ----------
+   A dot runs along a blueprint line and each step lights up in turn (8s loop). */
+.journey { list-style: none; margin: 44px 0 0; padding: 0 0 0 34px; position: relative; display: grid; gap: 34px; --loop: 8s; --s0: 25px; --s1: 25px; --s2: 25px; --s3: 25px; }
+.journey::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; border-left: 1.5px dashed rgba(77,163,255,.4); }
+.journey::after {
+  content: ""; position: absolute; left: 4px; top: 0; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--yellow); box-shadow: 0 0 0 4px rgba(255,200,87,.18);
+}
+.journey li { position: relative; }
+.journey li::before {
+  content: ""; position: absolute; left: -30px; top: 30px; width: 9px; height: 9px;
+  background: var(--navy); border: 1.5px solid var(--blue); transform: rotate(45deg);
+}
+.journey h3 { margin: 16px 0 6px; font-size: 1.15rem; }
+.journey p { margin: 0; color: var(--muted); font-size: .98rem; }
+.j-card {
+  height: 92px; border-radius: 14px; border: 1px solid rgba(77,163,255,.2); background: var(--card);
+  display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; overflow: hidden;
+  font-family: var(--font-head); font-weight: 700; transition: border-color .3s ease;
+}
+.j-search { justify-content: flex-start; }
+.j-search .j-g { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #EEF3FA; color: #1A5FB4; flex: none; }
+.j-search .j-q { flex: 1; padding: 9px 14px; border-radius: 99px; background: #EEF3FA; color: #1B2B40; font-family: var(--font-body); font-weight: 500; font-size: .92rem; white-space: nowrap; overflow: hidden; }
+.j-search .j-q i { display: inline-block; width: 1.5px; height: 1em; background: #2F86E8; vertical-align: -2px; margin-left: 2px; }
+.j-site { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 12px 14px; color: #fff;
+  background: linear-gradient(0deg, rgba(10,14,20,.88), rgba(10,14,20,.2)), url(../images/roofer.jpg) center 30% / cover; }
+.j-site b { font-size: .78rem; padding: 6px 12px; border-radius: 99px; background: #FF8A3D; color: #16191F; }
+.j-call { color: #0B1A2E; background: #4DA3FF; border-color: #4DA3FF; }
+.j-call svg { width: 26px; height: 26px; }
+.j-booked { color: var(--navy); background: var(--yellow); border-color: var(--yellow); }
+.j-booked svg { width: 28px; height: 28px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey::after { animation: j-run-v var(--loop) cubic-bezier(.45,0,.55,1) infinite; }
+  .journey .j-card { animation: j-lit var(--loop) ease-in-out infinite; animation-delay: calc(var(--n) * var(--loop) / 4); }
+  .j-search .j-q i { animation: blink 1s steps(1) infinite; }
+  .j-call svg { animation: ring var(--loop) ease-in-out infinite; animation-delay: calc(var(--loop) / 2); }
+}
+/* The dot pauses at each step marker (--s0..--s3 are set per layout below) */
+@keyframes j-run-v { 0%, 6% { top: var(--s0); } 25%, 31% { top: var(--s1); } 50%, 56% { top: var(--s2); } 75%, 94% { top: var(--s3); } 100% { top: var(--s0); opacity: 0; } }
+@keyframes j-run-h { 0%, 6% { left: var(--s0); } 25%, 31% { left: var(--s1); } 50%, 56% { left: var(--s2); } 75%, 94% { left: var(--s3); } 100% { left: var(--s0); opacity: 0; } }
+@keyframes j-lit {
+  0%, 30%, 100% { transform: none; border-color: rgba(77,163,255,.2); box-shadow: none; }
+  8%, 22% { transform: translateY(-4px); border-color: var(--yellow); box-shadow: 0 16px 30px -16px rgba(0,0,0,.8); }
+}
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes ring {
+  0%, 4%, 100% { transform: none; }
+  1% { transform: rotate(-14deg); } 2% { transform: rotate(12deg); } 3% { transform: rotate(-8deg); }
+}
+@media (min-width: 960px) {
+  .journey { grid-template-columns: repeat(4, 1fr); gap: 26px; padding: 34px 0 0; }
+  .journey::before { left: 6%; right: 6%; top: 9px; bottom: auto; border-left: 0; border-top: 1.5px dashed rgba(77,163,255,.4); }
+  .journey::after { top: 4px; left: 0; }
+  .journey { --s0: calc(12.5% - 6px); --s1: calc(37.5% - 6px); --s2: calc(62.5% - 6px); --s3: calc(87.5% - 6px); }
+  .journey li::before { left: 50%; top: -30px; margin-left: -4px; }
+  .journey h3, .journey p { text-align: center; }
+}
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .journey::after { animation-name: j-run-h; }
+}
+
+/* ---------- 18. Photo panel with an example enquiry popping in ---------- */
+.photo-panel { position: relative; margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(77,163,255,.22); aspect-ratio: 4 / 3; }
+.photo-panel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-panel::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,21,42,.75), rgba(8,21,42,0) 55%); }
+.photo-tag { position: absolute; top: 12px; left: 12px; padding: 4px 9px; border-radius: 6px; background: rgba(8,21,42,.8); color: var(--muted); font-family: var(--font-mono); font-size: .72rem; }
+.notif {
+  position: absolute; left: 16px; right: 16px; bottom: 16px; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center;
+  padding: 14px 16px; border-radius: 14px; background: #F5F8FC; color: #13233A; box-shadow: 0 18px 36px -14px rgba(0,0,0,.8);
+}
+.notif b { font-family: var(--font-head); font-size: 1rem; }
+.notif span:last-child { grid-column: 2; font-size: .9rem; color: #45566E; }
+.notif-dot { grid-row: span 2; width: 12px; height: 12px; border-radius: 50%; background: #1FB76A; box-shadow: 0 0 0 4px rgba(31,183,106,.2); }
+@media (prefers-reduced-motion: no-preference) {
+  .photo-panel img { transform: scale(1.08); transition: transform 1.6s cubic-bezier(.16,1,.3,1); }
+  .photo-panel.visible img { transform: none; }
+  .notif { opacity: 0; transform: translateY(24px) scale(.96); transition: opacity .6s ease .7s, transform .7s cubic-bezier(.16,1,.3,1) .7s; }
+  .photo-panel.visible .notif { opacity: 1; transform: none; }
+}
+
+/* ---------- 19. Trade sample sites: photo heroes that scroll like a real page ---------- */
+.concept-screen { padding: 0; min-height: 0; }
+.concept-screen.plumb { --c1: #3FD0C9; --c2: #0E1B24; --c3: #F1FAFB; }
+.concept-screen.spark { --c1: #FFD23F; --c2: #141419; --c3: #FAFAF5; }
+.concept-screen .cs-call { font-size: .72rem; font-weight: 700; padding: 5px 10px; border-radius: 99px; background: var(--c1); color: var(--c2); }
+.cs-view { height: 236px; overflow: hidden; }
+.cs-scroll { display: grid; gap: 0; }
+.concept-screen .cs-hero {
+  min-height: 170px; padding: 26px 16px 18px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  position: relative; isolation: isolate; background-size: cover; background-position: center;
+}
+.concept-screen .cs-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,0,0,.8), rgba(0,0,0,.15)); }
+.concept-screen .cs-h { font-size: 1.2rem; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.concept-screen .cs-btn { margin-top: 4px; }
+.cs-rows { display: grid; gap: 7px; padding: 16px 16px 0; }
+.cs-rows i { height: 7px; border-radius: 4px; background: rgba(255,255,255,.16); }
+.cs-rows i.short { width: 60%; }
+.concept-screen .cs-tiles { padding-bottom: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cs-scroll { animation: cs-scroll 12s ease-in-out infinite; }
+  .concept:nth-child(2) .cs-scroll { animation-delay: -4s; }
+  .concept:nth-child(3) .cs-scroll { animation-delay: -8s; }
+  .concept:hover .cs-scroll { animation-play-state: paused; }
+}
+@keyframes cs-scroll { 0%, 18% { transform: none; } 50%, 68% { transform: translateY(-120px); } 100% { transform: none; } }
+
+/* Short founder line on the About page */
+.founder-note { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(77,163,255,.18); color: var(--muted); font-size: .98rem; }

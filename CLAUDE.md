@@ -59,6 +59,22 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - **Panels:** solid cards with corner registration marks. Dimension-line dividers between sections and under page heroes. Hatched corners on the call-to-action boxes. No glass and no glows.
   - **Home hero** (`.plan`): a house elevation drawing with dimension lines and a phone showing the "Roofing Co." concept. It draws itself in on load; this is the one authored motion. The title block says "CONCEPT".
   - Decorative `// labels` above headings were removed. The "Step N" labels on How It Works were kept, because they show the order.
+  - **Home page order (28 Nov 2026):**
+    1. Hero.
+    2. Scrolling trades strip.
+    3. Trust badges.
+    4. Job journey: a dot runs along search → site → call → booked, in a loop. JS section 6 lines the dot up with each step on phones.
+    5. Founding offer.
+    6. What's included: builder photo with an "example" enquiry popping in.
+    7. Three trade concept sites: roofer, plumber and electrician, with photos. They scroll gently like real pages.
+    8. CRM.
+    9. One-per-area.
+    10. Review page.
+    11. Contact.
+    12. Final call to action.
+  - **Photos:** free Unsplash photos in `images/` (roofer, plumber, electrician, builder), with credits in `images/CREDITS.md`. They're never shown as client work.
+  - **Voice:** agency "we" everywhere. Only one founder line on About, plus the legal pages.
+  - **Phones and tablets:** a fixed "Call now / Free consultation" bar shows below 1100px (CSS section 15).
   - Respects `prefers-reduced-motion`.
   - Detector exceptions are recorded in `.impeccable/config.json`: grid and stripe gradients are allowed in style.css, because they're the blueprint ticks and hatching.
 

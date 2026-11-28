@@ -18,7 +18,7 @@ Blueprint Workflows, run by founder Iwan, designs, builds, hosts and looks after
 - **Personal service.** Clients deal directly with the person doing the work, not a faceless team.
 - **Quick to launch** with little effort from the client.
 
-The site mostly speaks as an agency ("we"). The about page includes Iwan's story.
+The site speaks as an agency ("we") everywhere. The only personal mention is one short founder line on the About page ("founded by Iwan, who looks after every client personally"), plus the legal pages, which must name who runs the business. Decided 28 Nov 2026.
 - **One business per trade, per area.** Clients work with us UK-wide, and we take only one business per trade in each area.
 
 ## Operating Context
@@ -47,7 +47,7 @@ The site mostly speaks as an agency ("we"). The about page includes Iwan's story
 - Calls to action in the style of "Get your free strategy consultation" and "Let's grow your business".
 
 ## Evidence on Hand
-**None yet.** There are no clients, testimonials, reviews, results, logos, case studies, awards or project photos. The home page shows 3 made-up concept designs, clearly labelled as not real clients. Never invent any of these. Use clearly marked placeholders until real evidence exists. Proof will come from the founding client offer.
+**None yet.** There are no clients, testimonials, reviews, results, logos, case studies, awards or project photos. The home page shows 3 made-up trade concept designs (roofing, plumbing, electrical), clearly labelled as not real clients. Stock photos from Unsplash are in `images/` (credits in `images/CREDITS.md`). They are used only as atmosphere and as sample-site backgrounds, never presented as our own jobs. Never invent any of these. Use clearly marked placeholders until real evidence exists. Proof will come from the founding client offer.
 
 ## Product Principles
 1. Every page should move a busy tradesperson towards a call or a free consultation.

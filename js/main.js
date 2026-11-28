@@ -157,3 +157,16 @@ document.querySelectorAll(".year").forEach(function (el) {
   }, { passive: true });
   paint();
 })();
+
+/* ---------- 6. Job journey: line the moving dot up with each step (phone layout) ---------- */
+(function () {
+  var list = document.querySelector(".journey");
+  if (!list) return;
+  function place() {
+    if (window.innerWidth >= 960) { ["--s0", "--s1", "--s2", "--s3"].forEach(function (k) { list.style.removeProperty(k); }); return; }
+    list.querySelectorAll("li").forEach(function (li, i) { list.style.setProperty("--s" + i, (li.offsetTop + 28) + "px"); });
+  }
+  place();
+  window.addEventListener("resize", place);
+  window.addEventListener("load", place);   // fonts can change the step heights
+})();
