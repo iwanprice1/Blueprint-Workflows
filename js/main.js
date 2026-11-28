@@ -190,3 +190,165 @@ document.querySelectorAll(".year").forEach(function (el) {
   window.addEventListener("resize", place);
   window.addEventListener("load", place);   // fonts can change the step heights
 })();
+
+/* ---------- 7. Chat box (bottom right) ----------
+   A guided assistant: no server or AI, just instant answers from the
+   facts on this site, plus quick ways to call, book or ask for a call back.
+   Edit the answers in CHAT_ANSWERS below. */
+var CHAT_PHONE = "07375 796136";
+var CHAT_TEL = "tel:+447375796136";
+var CHAT_ANSWERS = [
+  { id: "price", label: "How much does it cost?", keys: ["price", "cost", "how much", "£", "fee", "monthly", "pay", "expensive", "cheap"],
+    text: "Website Build & Care is <b>£250</b> to build, then <b>£175 a month</b>. That covers your domain, hosting, SSL, updates and support, with no page limit. CRM & Automation is £450 to set up, then £275 a month.",
+    link: ["See full pricing", "pricing.html"] },
+  { id: "included", label: "What do I get?", keys: ["include", "get", "what do", "features", "whatsapp", "seo", "google", "gallery"],
+    text: "Every site includes click-to-call and WhatsApp buttons, a quick quote form, a before-and-after gallery for your jobs, your Google reviews linked up, local SEO for the towns you cover, and fast loading on phones. We host it and keep it updated for you.",
+    link: ["See our services", "services.html"] },
+  { id: "contract", label: "Is there a contract?", keys: ["contract", "cancel", "tie", "locked", "commit", "term"],
+    text: "No long contract. Your plan runs month to month and you can cancel any time." },
+  { id: "demo", label: "Can I see it first?", keys: ["demo", "see it", "example", "before i", "preview", "show me", "portfolio", "work"],
+    text: "Yes. On your free call we talk through your business and show you a demo of your new homepage, before you pay anything. You can also see our concept designs on the home page.",
+    link: ["Book your free call", "consultancy.html"] },
+  { id: "time", label: "How long does it take?", keys: ["how long", "time", "quick", "fast", "when", "weeks", "days"],
+    text: "It depends on how many pages you need. We'll give you a clear timeline on your free call, and you approve everything before it goes live." },
+  { id: "area", label: "Do you cover my area?", keys: ["area", "near", "location", "where", "uk", "town", "local", "competitor"],
+    text: "We work with trades right across the UK, by phone and video call. We only take on one business per trade in each area, so we'll never build for your local competitor." },
+  { id: "crm", label: "What is CRM & Automation?", keys: ["crm", "automation", "automatic", "follow up", "follow-up", "missed", "leads"],
+    text: "It's a system that catches every enquiry, replies straight away and reminds you to follow up, so no quote goes cold while you're on a job.",
+    link: ["Learn more", "services.html#crm"] }
+];
+
+(function () {
+  var wrap = document.createElement("div");
+  wrap.className = "chat";
+  wrap.innerHTML =
+    '<div class="chat-hint" hidden><button class="chat-hint-x" type="button" aria-label="Dismiss">&times;</button>' +
+      '<p>Hi! Thinking about a new website for your trade? <b>Ask me anything.</b></p></div>' +
+    '<section class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with Blueprint Workflows" hidden>' +
+      '<header class="chat-head"><span class="chat-badge" aria-hidden="true">B</span>' +
+        '<div><b>Blueprint Workflows</b><span>Instant answers, or speak to us</span></div>' +
+        '<button class="chat-close" type="button" aria-label="Close chat">&times;</button></header>' +
+      '<div class="chat-log" aria-live="polite"></div>' +
+      '<div class="chat-chips"></div>' +
+      '<form class="chat-form"><label class="sr-only" for="chat-input">Type your question</label>' +
+        '<input id="chat-input" type="text" autocomplete="off" placeholder="Type your question...">' +
+        '<button type="submit" aria-label="Send">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>' +
+    '</section>' +
+    '<button class="chat-btn" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Open chat">' +
+      '<svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>' +
+      '<svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
+    '</button>';
+  document.body.appendChild(wrap);
+
+  var btn = wrap.querySelector(".chat-btn"), panel = wrap.querySelector(".chat-panel");
+  var log = wrap.querySelector(".chat-log"), chips = wrap.querySelector(".chat-chips");
+  var form = wrap.querySelector(".chat-form"), input = wrap.querySelector("#chat-input");
+  var hint = wrap.querySelector(".chat-hint");
+  var started = false;
+
+  function say(html, who) {
+    var m = document.createElement("div");
+    m.className = "chat-msg " + (who || "bot");
+    m.innerHTML = html;
+    log.appendChild(m);
+    log.scrollTop = log.scrollHeight;
+    return m;
+  }
+  function escapeText(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function actions() {
+    return '<div class="chat-acts"><a class="chat-act" href="' + CHAT_TEL + '">Call ' + CHAT_PHONE + '</a>' +
+      '<a class="chat-act" href="consultancy.html">Book a free consultation</a>' +
+      '<button class="chat-act" type="button" data-callback>Request a call back</button></div>';
+  }
+  function answer(a) {
+    var html = a.text;
+    if (a.link) html += '<a class="chat-link" href="' + a.link[1] + '">' + a.link[0] + ' &rarr;</a>';
+    setTimeout(function () { say(html); }, 350);
+  }
+  function showChips() {
+    chips.innerHTML = "";
+    CHAT_ANSWERS.slice(0, 5).concat([{ id: "human", label: "Talk to a person" }]).forEach(function (a) {
+      var c = document.createElement("button");
+      c.type = "button"; c.className = "chat-chip"; c.textContent = a.label;
+      c.addEventListener("click", function () { ask(a.label, a); });
+      chips.appendChild(c);
+    });
+  }
+  function ask(text, picked) {
+    say(escapeText(text), "me");
+    var a = picked;
+    if (!a) {
+      var t = text.toLowerCase();
+      a = CHAT_ANSWERS.filter(function (x) { return x.keys.some(function (k) { return t.indexOf(k) > -1; }); })[0];
+      if (!a && /(person|human|speak|talk|call|phone|ring|contact|someone)/.test(t)) a = { id: "human" };
+    }
+    if (a && a.id === "human") {
+      setTimeout(function () { say("Happy to help. You can ring us, book a free consultation, or leave your number and we'll call you back." + actions()); }, 350);
+    } else if (a) {
+      answer(a);
+    } else {
+      setTimeout(function () { say("I'm a simple assistant, so I might not know that one. The quickest way to get an answer is to speak to us." + actions()); }, 350);
+    }
+  }
+  function callbackForm() {
+    var m = say('<form class="chat-cb"><p>Leave your details and we\'ll ring you back.</p>' +
+      '<label>Name <input name="name" autocomplete="name" required></label>' +
+      '<label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>' +
+      '<label>Your trade <input name="trade" placeholder="e.g. roofer"></label>' +
+      '<button type="submit">Send</button></form>');
+    var f = m.querySelector("form");
+    f.querySelector("input").focus();
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      var body = "Name: " + f.name.value.trim() + "\nPhone: " + f.phone.value.trim() + "\nTrade: " + f.trade.value.trim();
+      window.location.href = "mailto:" + BUSINESS_EMAIL + "?subject=" + encodeURIComponent("Call back request") + "&body=" + encodeURIComponent(body);
+      f.outerHTML = '<p>Thanks! Your email app should open with your details ready. Just press send. If it doesn\'t open, call us on <a href="' + CHAT_TEL + '">' + CHAT_PHONE + '</a>.</p>';
+    });
+  }
+  log.addEventListener("click", function (e) {
+    if (e.target.closest("[data-callback]")) callbackForm();
+  });
+
+  function open() {
+    panel.hidden = false; hint.hidden = true;
+    btn.setAttribute("aria-expanded", "true"); btn.setAttribute("aria-label", "Close chat");
+    wrap.classList.add("is-open");
+    if (!started) {
+      started = true;
+      say("Hi! I'm here to help you find out whether a new website is right for your trade. Pick a question or type your own.");
+      showChips();
+    }
+    setTimeout(function () { input.focus(); }, 50);
+    try { sessionStorage.setItem("bw-chat-seen", "1"); } catch (e) {}
+  }
+  function close() {
+    panel.hidden = true;
+    btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Open chat");
+    wrap.classList.remove("is-open");
+    btn.focus();
+  }
+  btn.addEventListener("click", function () { panel.hidden ? open() : close(); });
+  wrap.querySelector(".chat-close").addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) close(); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = input.value.trim();
+    if (!t) return;
+    input.value = "";
+    ask(t);
+  });
+
+  // Friendly hint after a few seconds, once per visit
+  var seen = false;
+  try { seen = sessionStorage.getItem("bw-chat-seen") === "1"; } catch (e) {}
+  if (!seen) {
+    setTimeout(function () { if (panel.hidden) hint.hidden = false; }, 6000);
+  }
+  hint.querySelector(".chat-hint-x").addEventListener("click", function () {
+    hint.hidden = true;
+    try { sessionStorage.setItem("bw-chat-seen", "1"); } catch (e) {}
+  });
+  hint.querySelector("p").addEventListener("click", open);
+})();
