@@ -450,8 +450,6 @@ main > section { position: relative; isolation: isolate; overflow-x: clip; }
     var(--card);
   box-shadow: 0 24px 50px -24px rgba(0,0,0,.75);
 }
-.cta-band.offer { border-color: var(--yellow); }
-.cta-band.offer::after { --mk: rgba(255,200,87,.8); }
 
 /* Footer */
 .site-footer { position: relative; background: #08152A; border-top: 1px solid rgba(77,163,255,.16); }
@@ -571,7 +569,7 @@ main > section { position: relative; isolation: isolate; overflow-x: clip; }
    .ba         – before / after comparison
    .board      – project progress board
    .agenda     – discovery call card
-   .offer      – founding client offer band */
+   */
 .art {
   position: relative; border-radius: 22px; padding: 28px;
   border: 1px solid var(--line);
@@ -673,12 +671,6 @@ main > section { position: relative; isolation: isolate; overflow-x: clip; }
 .agenda li { counter-increment: ag; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 10px; background: rgba(11,26,46,.6); border: 1px solid var(--line); font-size: .95rem; }
 .agenda li::before { content: counter(ag, decimal-leading-zero); font-family: var(--font-mono); color: var(--blue); font-size: .8rem; }
 
-/* Founding client offer */
-.offer .eyebrow { color: var(--yellow); }
-.offer-points { display: grid; gap: 12px; margin: 28px auto 0; max-width: 820px; text-align: left; }
-.offer-points div { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(11,26,46,.5); }
-.offer-points strong { display: block; font-family: var(--font-head); }
-.offer-points span { color: var(--muted); font-size: .92rem; }
 
 /* Price notes */
 .price-sub { font-family: var(--font-head); font-size: 1.4rem; font-weight: 700; margin: 2px 0 0; }
@@ -686,9 +678,6 @@ main > section { position: relative; isolation: isolate; overflow-x: clip; }
 .includes-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .includes-strip span { font-family: var(--font-mono); font-size: .72rem; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
 
-@media (min-width: 600px) {
-  .offer-points { grid-template-columns: repeat(3, 1fr); }
-}
 
 /* ---------- 15. Phone call bar ----------
    Fixed to the bottom of the screen whenever the header's

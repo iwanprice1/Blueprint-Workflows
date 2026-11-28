@@ -31,7 +31,7 @@ The site speaks as an agency ("we") everywhere. The only personal mention is one
   - **CRM & Automation:** £450 set-up plus £275/month. **Undecided:** which CRM tool it uses and exactly what it includes.
 - We don't offer advertising or social media, and any new service needs the owner's approval.
 - There's no fixed contract; clients can cancel any time.
-- **Founding client offer:** the first 5 clients get the build or set-up fee waived (a free build) in return for an honest review. The monthly fee is still paid.
+- **No founding or free set-up offer.** The owner removed it on 28 Nov 2026, and every client pays the normal build or set-up fee. Don't offer free set-up unless the owner brings it back.
 - The terms defaults are confirmed:
   - Fees are due before the build.
   - The retainer is billed monthly in advance from launch, with no part-month refunds.
@@ -47,7 +47,7 @@ The site speaks as an agency ("we") everywhere. The only personal mention is one
 - Calls to action in the style of "Get your free strategy consultation" and "Let's grow your business".
 
 ## Evidence on Hand
-**None yet.** There are no clients, testimonials, reviews, results, logos, case studies, awards or project photos. The home page shows 3 made-up trade concept designs (roofing, plumbing, electrical), clearly labelled as not real clients. Stock photos from Unsplash are in `images/` (credits in `images/CREDITS.md`). They are used only as atmosphere and as sample-site backgrounds, never presented as our own jobs. Never invent any of these. Use clearly marked placeholders until real evidence exists. Proof will come from the founding client offer.
+**None yet.** There are no clients, testimonials, reviews, results, logos, case studies, awards or project photos. The home page shows 3 made-up trade concept designs (roofing, plumbing, electrical), clearly labelled as not real clients. Stock photos from Unsplash are in `images/` (credits in `images/CREDITS.md`). They are used only as atmosphere and as sample-site backgrounds, never presented as our own jobs. Never invent any of these. Use clearly marked placeholders until real evidence exists. Proof will come from the first real clients.
 
 ## Product Principles
 1. Every page should move a busy tradesperson towards a call or a free consultation.

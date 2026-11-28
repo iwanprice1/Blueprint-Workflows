@@ -13,7 +13,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 - Use UK spelling throughout.
 - Blueprint Workflows is a new UK website agency, run by **Iwan** (founder) from his Mac. It sells two services: **Website Build & Care** and **CRM & Automation** (added at the owner's request on 28 Nov 2026). It does not offer ads or social media. Ask before adding any new service.
 - Prices (from the owner): Website £250 one-off build + £175/month retainer (covers domain, hosting, SSL, publishing and running costs; no page limit). CRM & Automation £450 set-up + £275/month.
-- No fixed contract: cancel any time. Founding offer: first 5 clients get the build/set-up fee waived in return for an honest review.
+- No fixed contract: cancel any time. **No founding / free set-up offer** (removed by the owner 28 Nov 2026).
 - Area exclusivity: works UK-wide, but only one business per trade per area.
 - Don't show the owner's location; contact is phone and email only. No in-person visits.
 - The owner has no clients, photos or reviews yet. The plan is to do free or trial work (e.g. on Upwork) to build case studies.
@@ -65,7 +65,6 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
     2. Scrolling trades strip.
     3. Trust badges.
     4. Job journey: a dot runs along search → site → call → booked, in a loop. JS section 6 lines the dot up with each step on phones.
-    5. Founding offer.
     6. What's included: builder photo with an "example" enquiry popping in.
     7. Three trade concept sites: roofer, plumber and electrician, with photos. They scroll gently like real pages.
     8. CRM.
