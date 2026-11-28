@@ -63,17 +63,7 @@ p  { margin: 0 0 1em; }
 .center { text-align: center; }
 .center .lead { margin-left: auto; margin-right: auto; }
 
-/* Small monospace label above section titles, e.g. "WHY BLUEPRINT" */
-.eyebrow {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: .78rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--yellow);
-  margin-bottom: 14px;
-}
-.eyebrow::before { content: "// "; color: var(--blue); }
+
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
 
 /* ---------- 4. Buttons ---------- */
@@ -200,7 +190,7 @@ p  { margin: 0 0 1em; }
 }
 
 /* Trust badges row */
-.trust { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.trust { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 14px; }
 .trust div { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(18,37,63,.6); }
 .trust strong { display: block; font-family: var(--font-head); }
 .trust span { font-size: .9rem; color: var(--muted); }
@@ -501,8 +491,9 @@ main > section { position: relative; isolation: isolate; overflow-x: clip; }
 @keyframes plan-rise { to { opacity: 1; transform: none; } }
 
 /* ---------- 14. Gentle fade-in as you scroll ---------- */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+/* Only hide for fade-in when scripts are running, so content can never get stuck invisible */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
@@ -598,7 +589,9 @@ main > section { position: relative; isolation: isolate; overflow-x: clip; }
 
 /* Review page on a phone */
 .phone.review { width: min(260px, 80%); margin: 0 auto; padding: 22px 18px 20px; text-align: center; gap: 12px; }
-.phone.review .r-logo { width: 46px; height: 46px; border-radius: 12px; background: var(--blue); justify-self: center; }
+.phone.review .r-logo { width: 46px; height: 46px; border-radius: 12px; background: #FF8A3D; color: #16191F; justify-self: center; display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; font-size: 1.3rem; }
+.phone.review .r-brand { font-family: var(--font-head); font-weight: 700; font-size: .8rem; color: var(--muted); margin-top: -6px; }
+.phone.review .r-btn { background: #FF8A3D !important; }
 .phone.review .r-title { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; }
 .phone.review .r-stars { color: var(--yellow); font-size: 1.6rem; letter-spacing: 4px; }
 .phone.review .r-btn { padding: 12px; border-radius: 999px; background: var(--blue); color: #06111F; font-weight: 600; font-size: .9rem; }
@@ -617,7 +610,7 @@ main > section { position: relative; isolation: isolate; overflow-x: clip; }
 .concept-screen .cs-p.short { width: 55%; }
 .concept-screen .cs-btn { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 999px; background: var(--c1); color: var(--c2); font-size: .72rem; font-weight: 700; }
 .concept-screen .cs-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 18px 16px 0; }
-.concept-screen .cs-tiles i { height: 46px; border-radius: 8px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); }
+.concept-screen .cs-tiles i { height: 46px; border-radius: 8px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); display: grid; place-items: center; font-style: normal; font-size: .72rem; font-weight: 600; color: var(--c3); text-align: center; padding: 0 4px; }
 .concept-screen.trade  { --c1: #FF8A3D; --c2: #16191F; --c3: #F5F5F5; }
 .concept-screen.cafe   { --c1: #C8814B; --c2: #2A1E17; --c3: #F6EBDD; }
 .concept-screen.salon  { --c1: #E7A4B8; --c2: #22172A; --c3: #FBEFF3; }
@@ -866,3 +859,23 @@ body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   5% { transform: rotate(-14deg); } 10% { transform: rotate(12deg); } 15% { transform: rotate(-10deg); } 20% { transform: rotate(8deg); } 25% { transform: rotate(-4deg); }
 }
 @keyframes call-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,138,61,.55); } 70%, 100% { box-shadow: 0 0 0 1.2em rgba(255,138,61,0); } }
+
+/* ---------- 21. Polish ---------- */
+/* Phones and tablets: heading and words first, then the picture */
+@media (max-width: 959px) {
+  .split > .art, .split > .photo-panel { order: 2; }
+  .split.flip > :first-child { order: 2; }
+}
+/* Drafting symbols only where the side margins are wide enough to hold them */
+@media (max-width: 1399px) { .bg-shapes { display: none; } }
+/* Job journey: keep "Roofing Co." readable on the photo */
+.j-site { background: linear-gradient(0deg, rgba(10,14,20,.92) 25%, rgba(10,14,20,.45)), url(../images/roofer.jpg) center 30% / cover; }
+.j-site span { text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+/* Trust badges: same height, text top-aligned */
+.trust div { display: flex; flex-direction: column; justify-content: flex-start; }
+/* Headline wraps tidily, no single words left alone */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* Headings for screen readers only (keeps the page outline in order) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

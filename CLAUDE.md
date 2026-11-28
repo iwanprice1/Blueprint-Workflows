@@ -107,6 +107,23 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - New chat: reviewed where we left off.
   - Full "founding client" rewrite of all 8 pages: filled every placeholder, added CRM & Automation, real prices, founding offer, area exclusivity, community angle, Iwan's story, concept designs, FAQ, and proper starter privacy policy and terms.
 
+- **28 Nov 2026 (polish pass):**
+  - The main action now has **one name everywhere**: "Book your free consultation", with the header and phone bar reading "Free consultation".
+  - "Strategy consultation" was dropped everywhere.
+  - The footer now says "UK trades".
+  - On phones, the heading always comes before its picture.
+  - Drafting symbols only show on screens 1400px or wider, so they never touch content.
+  - Concept sites have labelled service tiles.
+  - The review mock-up is branded "Roofing Co.".
+  - One-per-area is now a panel.
+  - The heading order is fixed: there are screen-reader-only h2s on pricing and how-it-works, and the duplicate "Step N" and service tags were removed.
+  - Fade-ins only hide content when JS runs (`html.js`).
+  - Still open from the critique:
+    - a price line on the home page;
+    - calmer motion on phones;
+    - shortening the middle section;
+    - confirming the "free homepage demo" (the owner hasn't answered).
+
 ## Next up
 - Owner to check the new pages and push. Tweak any headline they don't like (offer 3–4 options).
 - Owner to confirm what the CRM includes (the wording is generic and doesn't name a CRM tool).

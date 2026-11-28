@@ -142,9 +142,9 @@ document.querySelectorAll(".year").forEach(function (el) {
   };
   // [symbol, left %, top %, size px, depth]  depth = how much it lags on scroll
   var layout = [
-    ["north", 90, 3, 64, 0.22], ["cross", 5, 14, 40, 0.3], ["section", 89, 33, 76, 0.14],
-    ["scale", 3, 47, 150, 0.2], ["dim", 85, 63, 130, 0.26],
-    ["cross", 9, 77, 40, 0.18], ["section", 58, 91, 60, 0.24], ["north", 42, 24, 50, 0.3]
+    ["north", 95, 3, 54, 0.22], ["cross", 2.5, 14, 36, 0.3], ["section", 94.5, 33, 60, 0.14],
+    ["scale", 1, 47, 110, 0.2], ["dim", 93, 63, 96, 0.26],
+    ["cross", 2.5, 77, 36, 0.18], ["section", 1.5, 91, 54, 0.24], ["north", 96, 86, 46, 0.3]
   ];
   var shapes = document.createElement("div");
   shapes.className = "bg-shapes";
