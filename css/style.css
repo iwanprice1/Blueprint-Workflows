@@ -594,21 +594,6 @@ main > section { position: relative; isolation: isolate; overflow-x: clip; }
 
 /* Concept designs */
 .concept { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.concept-screen { --c1: #4DA3FF; --c2: #0B1A2E; --c3: #EEF3FA; background: var(--c2); padding: 0 0 18px; min-height: 230px; }
-.concept-screen .cs-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
-.concept-screen .cs-logo { font-family: var(--font-head); font-weight: 700; font-size: .85rem; color: var(--c3); }
-.concept-screen .cs-nav { display: flex; gap: 6px; }
-.concept-screen .cs-nav i { width: 22px; height: 6px; border-radius: 4px; background: rgba(255,255,255,.2); }
-.concept-screen .cs-hero { padding: 22px 16px 0; }
-.concept-screen .cs-h { font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; line-height: 1.2; color: var(--c3); margin: 0 0 10px; }
-.concept-screen .cs-p { height: 7px; width: 80%; border-radius: 4px; background: rgba(255,255,255,.18); margin-bottom: 6px; }
-.concept-screen .cs-p.short { width: 55%; }
-.concept-screen .cs-btn { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 999px; background: var(--c1); color: var(--c2); font-size: .72rem; font-weight: 700; }
-.concept-screen .cs-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 18px 16px 0; }
-.concept-screen .cs-tiles i { height: 46px; border-radius: 8px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); display: grid; place-items: center; font-style: normal; font-size: .72rem; font-weight: 600; color: var(--c3); text-align: center; padding: 0 4px; }
-.concept-screen.trade  { --c1: #FF8A3D; --c2: #16191F; --c3: #F5F5F5; }
-.concept-screen.cafe   { --c1: #C8814B; --c2: #2A1E17; --c3: #F6EBDD; }
-.concept-screen.salon  { --c1: #E7A4B8; --c2: #22172A; --c3: #FBEFF3; }
 .concept-body { padding: 18px 20px; }
 .concept-body h3 { font-size: 1.05rem; margin-bottom: 4px; }
 .concept-body p { font-size: .92rem; color: var(--muted); margin: 0; }
@@ -631,14 +616,6 @@ main > section { position: relative; isolation: isolate; overflow-x: clip; }
 .flow small { display: block; color: var(--muted); font-size: .82rem; }
 
 /* Before / after */
-.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.ba-side { border-radius: 12px; padding: 14px; display: grid; gap: 8px; align-content: start; min-height: 220px; }
-.ba-side .art-label { margin-bottom: 4px; }
-.ba-before { background: #1a1f27; border: 1px dashed #3a4350; }
-.ba-before .mk { background: #3a4350; }
-.ba-before .mk.cram { height: 6px; }
-.ba-after { background: var(--navy); border: 1px solid var(--blue); }
-.ba-after .mk.big { width: 85%; }
 
 
 /* Progress board */
@@ -793,35 +770,6 @@ body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .photo-panel.visible .notif { opacity: 1; transform: none; }
 }
 
-/* ---------- 19. Trade sample sites: photo heroes that scroll like a real page ---------- */
-.concept-screen { padding: 0; min-height: 0; }
-.concept-screen.plumb { --c1: #3FD0C9; --c2: #0E1B24; --c3: #F1FAFB; }
-.concept-screen.spark { --c1: #FFD23F; --c2: #141419; --c3: #FAFAF5; }
-.concept-screen .cs-call { font-size: .72rem; font-weight: 700; padding: 5px 10px; border-radius: 99px; background: var(--c1); color: var(--c2); }
-.cs-view { height: 236px; overflow: hidden; }
-.cs-scroll { display: grid; gap: 0; }
-.concept-screen .cs-hero {
-  min-height: 170px; padding: 26px 16px 18px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
-  position: relative; isolation: isolate; background-size: cover; background-position: center;
-}
-.concept-screen .cs-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,0,0,.8), rgba(0,0,0,.15)); }
-.concept-screen .cs-h { font-size: 1.2rem; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
-.concept-screen .cs-btn { margin-top: 4px; }
-.cs-rows { display: grid; gap: 7px; padding: 16px 16px 0; }
-.cs-rows i { height: 7px; border-radius: 4px; background: rgba(255,255,255,.16); }
-.cs-rows i.short { width: 60%; }
-.concept-screen .cs-tiles { padding-bottom: 4px; }
-@media (prefers-reduced-motion: no-preference) {
-  .cs-scroll { animation: cs-scroll 12s ease-in-out infinite; }
-  .concept:nth-child(2) .cs-scroll { animation-delay: -4s; }
-  .concept:nth-child(3) .cs-scroll { animation-delay: -8s; }
-  .concept:hover .cs-scroll { animation-play-state: paused; }
-}
-@keyframes cs-scroll { 0%, 18% { transform: none; } 50%, 68% { transform: translateY(-120px); } 100% { transform: none; } }
-
-/* Short founder line on the About page */
-.founder-note { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(77,163,255,.18); color: var(--muted); font-size: .98rem; }
-
 /* ---------- 20. Hero, turned up ----------
    Bigger headline, a yellow marker ring that draws round "calls.",
    and the drawing's payoff: the phone rings. */
@@ -875,3 +823,97 @@ p, li { text-wrap: pretty; }
 /* Headings for screen readers only (keeps the page outline in order) */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+
+/* ---------- 23. Mini trade websites (home concepts + services after) ----------
+   A whole homepage drawn in HTML, scaled to its box with container units,
+   scrolling slowly from top to bottom like someone browsing it. */
+.concept-screen, .ba2-view { container-type: inline-size; overflow: hidden; position: relative; }
+.concept-screen .cs-view { height: 300px; overflow: hidden; }
+.ms { --a: #FF8A3D; --bg: #16191F; --ink: #F5F5F5; --soft: #22262D; --line: rgba(255,255,255,.1);
+  font-size: 3.4cqw; line-height: 1.35; background: var(--bg); color: var(--ink); font-family: var(--font-body); text-align: left; }
+.ms-plumb { --a: #3FD0C9; --bg: #0E1B24; --ink: #F1FAFB; --soft: #16283A; }
+.ms-spark { --a: #FFD23F; --bg: #141419; --ink: #FAFAF5; --soft: #1F1F26; }
+.ms-nav { display: flex; align-items: center; gap: .6em; padding: .8em 1em; border-bottom: 1px solid var(--line); }
+.ms-logo { display: flex; align-items: center; gap: .45em; font-family: var(--font-head); font-size: 1em; white-space: nowrap; }
+.ms-logo i { width: 1.1em; height: 1.1em; border-radius: .3em; background: var(--a); }
+.ms-links { display: flex; gap: .8em; margin-left: auto; font-size: .78em; opacity: .75; }
+.ms-links i { font-style: normal; }
+.ms-call { padding: .35em .8em; border-radius: 2em; background: var(--a); color: var(--bg); font-weight: 700; font-size: .8em; white-space: nowrap; }
+.ms-hero { position: relative; isolation: isolate; padding: 3.2em 1em 1.4em; background-size: cover; background-position: center 30%; }
+.ms-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,0,0,.85) 20%, rgba(0,0,0,.25)); }
+.ms-h { margin: 0 0 .35em; font-family: var(--font-head); font-weight: 700; font-size: 1.75em; line-height: 1.08; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.ms-sub { margin: 0 0 .9em; font-size: .9em; opacity: .9; }
+.ms-btns { display: flex; gap: .5em; flex-wrap: wrap; }
+.ms-b1, .ms-b2 { display: inline-block; padding: .55em 1em; border-radius: 2em; font-weight: 700; font-size: .85em; font-family: var(--font-head); }
+.ms-b1 { background: var(--a); color: var(--bg); }
+.ms-b2 { border: 1px solid rgba(255,255,255,.5); color: var(--ink); }
+.ms-trust { display: flex; justify-content: space-between; gap: .4em; padding: .75em 1em; background: var(--soft); font-size: .75em; font-weight: 600; }
+.ms-trust span { display: flex; align-items: center; gap: .35em; white-space: nowrap; }
+.ms-trust span::before { content: ""; width: .55em; height: .3em; border-left: 2px solid var(--a); border-bottom: 2px solid var(--a); transform: rotate(-45deg) translateY(-.1em); }
+.ms-sec { padding: 1.2em 1em; }
+.ms-alt { background: var(--soft); }
+.ms-t { margin: 0 0 .7em; font-family: var(--font-head); font-weight: 700; font-size: 1.15em; }
+.ms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5em; }
+.ms-svc { display: flex; align-items: center; gap: .55em; padding: .7em; border-radius: .6em; background: var(--soft); border: 1px solid var(--line); font-size: .85em; }
+.ms-alt .ms-svc { background: var(--bg); }
+.ms-ic { width: 1.9em; height: 1.9em; flex: none; display: grid; place-items: center; border-radius: .5em; background: var(--a); color: var(--bg); }
+.ms-ic svg { width: 1.15em; height: 1.15em; }
+.ms-gal i { position: relative; display: block; height: 8.5em; border-radius: .6em; background-size: cover; background-position: center 35%; }
+.ms-gal span { position: absolute; left: .6em; bottom: .6em; padding: .25em .6em; border-radius: .4em; background: rgba(0,0,0,.65); font-size: .75em; font-style: normal; font-weight: 600; }
+.ms-links { white-space: nowrap; }
+@container (max-width: 400px) { .ms-links { display: none; } .ms-logo { font-size: .95em; } .ms-call { margin-left: auto; } }
+.ms-why { list-style: none; margin: 0; padding: 0; display: grid; gap: .45em; font-size: .88em; }
+.ms-why li { display: flex; gap: .5em; align-items: center; }
+.ms-why li::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: var(--a); flex: none; }
+.ms-quote { display: grid; gap: .45em; background: var(--soft); }
+.ms-in { display: block; padding: .6em .8em; border-radius: .5em; background: var(--bg); border: 1px solid var(--line); font-size: .8em; opacity: .8; }
+.ms-wide { text-align: center; margin-top: .2em; }
+.ms-foot { display: flex; justify-content: space-between; padding: .9em 1em; font-size: .78em; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: no-preference) {
+  .cs-scroll { animation: ms-browse 18s ease-in-out infinite; }
+  .concept:nth-child(2) .cs-scroll { animation-delay: -6s; }
+  .concept:nth-child(3) .cs-scroll { animation-delay: -12s; }
+  .concept:hover .cs-scroll, .ba2-side:hover .cs-scroll { animation-play-state: paused; }
+}
+/* Pause on the top, glide to the bottom, pause, glide back */
+@keyframes ms-browse {
+  0%, 14% { transform: none; }
+  46%, 60% { transform: translateY(calc(-100% + var(--vh, 300px))); }
+  92%, 100% { transform: none; }
+}
+.concept-screen .cs-scroll { --vh: 300px; }
+
+/* Services: before and after */
+.ba2 { display: grid; gap: 28px; margin-top: 40px; }
+@media (min-width: 900px) { .ba2 { grid-template-columns: 1fr 1fr; gap: 32px; } }
+.ba2-side { margin: 0; }
+.ba2-side figcaption { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-family: var(--font-head); font-weight: 700; }
+.ba2-tag { padding: 3px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+.ba2-tag.bad { background: #3A2326; color: #FFB4B4; }
+.ba2-tag.good { background: var(--yellow); color: var(--navy); }
+.ba2-screen { border-radius: 14px; overflow: hidden; border: 1px solid rgba(77,163,255,.22); box-shadow: 0 24px 48px -22px rgba(0,0,0,.8); background: #0E1622; }
+.ba2-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #1B2433; }
+.ba2-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3A4658; }
+.ba2-bar span { margin-left: 8px; padding: 3px 10px; border-radius: 6px; background: #0E1622; color: var(--muted); font-family: var(--font-mono); font-size: .72rem; }
+.ba2-view { height: 420px; }
+.ba2-view .cs-scroll { --vh: 420px; }
+.ba2-notes { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; font-size: .95rem; }
+.ba2-notes li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); }
+.ba2-notes li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: center / 10px no-repeat; }
+.ba2-notes.bad li::before { background-color: #3A2326; background-image: linear-gradient(45deg, transparent 45%, #FFB4B4 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, #FFB4B4 45% 55%, transparent 55%); }
+.ba2-notes.good li::before { background-color: var(--blue); background-image: linear-gradient(transparent, transparent); box-shadow: inset 0 0 0 5px var(--blue), inset 0 0 0 9px var(--navy); }
+
+/* The "before" site: a believable dated trade website */
+.old { height: 100%; font-size: 3cqw; background: #C9C9C9; color: #111; font-family: "Times New Roman", Times, serif; line-height: 1.3; }
+.old-top { background: #003366; color: #FFFF66; padding: .8em 1em; text-align: center; }
+.old-logo { display: block; font-family: Impact, "Arial Black", sans-serif; font-size: 1.6em; letter-spacing: .04em; }
+.old-est { font-size: .75em; color: #fff; font-style: italic; }
+.old-nav { background: #99CC00; color: #003366; text-align: center; padding: .35em; font-size: .78em; text-decoration: underline; }
+.old-body { padding: .8em 1em; text-align: center; }
+.old-h { margin: .2em 0 .5em; color: #CC0000; font-size: 1.5em; font-family: "Comic Sans MS", "Chalkboard SE", cursive; }
+.old-img { display: flex; align-items: center; justify-content: center; gap: .4em; height: 6em; margin: 0 auto .6em; width: 80%; border: 1px solid #888; background: #E8E8E8; font-size: .7em; color: #555; }
+.old-broken { width: 1.4em; height: 1.6em; border: 1px solid #888; background: linear-gradient(135deg, #fff 45%, #c00 45% 55%, #fff 55%); }
+.old-p { margin: 0 0 .6em; font-size: .7em; text-align: justify; }
+.old-uc { margin: .4em 0 .6em; color: #CC0000; font-weight: bold; font-size: .75em; }
+.old-counter { display: inline-block; margin: .3em 0 .6em; padding: .2em .5em; background: #000; color: #33FF33; font-family: "Courier New", monospace; font-size: .7em; }
+.old-foot { margin: 0; font-size: .6em; color: #444; }
