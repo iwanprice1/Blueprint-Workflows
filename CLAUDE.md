@@ -2,6 +2,12 @@
 
 Read this first in every new chat. Update the "Log" and "Next up" sections when the user says "update the handover".
 
+## Where things are
+- This folder: `/Users/iwanprice/Documents/Blueprint Workflows`. It was renamed from `blueprint-workflows` on 28 Nov 2026.
+- `notes/` is **private**: it's in `.gitignore`, so it never goes to GitHub.
+  - `notes/chat-history.md` is a readable history of the first build chat, including what the owner asked for, in order, and their preferences.
+  - `notes/full-chat-transcript-26-28-nov-2026.jsonl` is the full raw transcript of that chat. It's large, so search it rather than reading all of it.
+
 ## Who and what
 - The owner is a beginner. Explain in plain English with short, simple replies (they like "caveman" style). Code can stay normal.
 - Use UK spelling throughout.
@@ -72,7 +78,10 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - Added the premium animated background, then swapped the grid for aurora, halo, bokeh and shooting stars.
   - Saved the copy brief.
   - Home hero rewritten: headline "High-Performing Websites Built for Business Growth", value-led intro, buttons "Get your free strategy consultation" and "See how we help you grow".
-- **28 Nov 2026:** Created this handover file.
+- **28 Nov 2026:**
+  - Created this handover file.
+  - Renamed the folder to "Blueprint Workflows".
+  - Saved the private chat history in `notes/`.
 
 ## Next up
 - Rewrite the rest of the site's copy to the brief, one section at a time as the owner names them.
