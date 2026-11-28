@@ -83,6 +83,225 @@
         ],
         "createdAt": "2026-11-28T23:46:46.970Z",
         "reason": "Before/after demo: the 'before' mock is a deliberately dated site with tiny text to show the problem"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-28T23:47:25.597Z",
+        "reason": "User confirmed: after seeing font options on 28 Nov 2026 they said keep the current fonts"
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-11-28T23:47:25.609Z",
+        "reason": "User confirmed: after seeing font options on 28 Nov 2026 they said keep the current fonts"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.620Z",
+        "reason": "Trades strip lives in shared style.css; user asked for eye-catching motion (28 Nov 2026)"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "services.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.631Z",
+        "reason": "Trades strip lives in shared style.css; user asked for eye-catching motion (28 Nov 2026)"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "pricing.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.641Z",
+        "reason": "Trades strip lives in shared style.css; user asked for eye-catching motion (28 Nov 2026)"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "how-it-works.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.653Z",
+        "reason": "Trades strip lives in shared style.css; user asked for eye-catching motion (28 Nov 2026)"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "consultancy.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.663Z",
+        "reason": "Trades strip lives in shared style.css; user asked for eye-catching motion (28 Nov 2026)"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "privacy.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.673Z",
+        "reason": "Trades strip lives in shared style.css; user asked for eye-catching motion (28 Nov 2026)"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "terms.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.683Z",
+        "reason": "Trades strip lives in shared style.css; user asked for eye-catching motion (28 Nov 2026)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.694Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.703Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "services.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.714Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "pricing.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.723Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "how-it-works.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.733Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "consultancy.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.743Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "privacy.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.753Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "terms.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.764Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.773Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.784Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "services.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.794Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "pricing.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.804Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "how-it-works.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.814Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "consultancy.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.825Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "privacy.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.836Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "terms.html"
+        ],
+        "createdAt": "2026-11-28T23:47:25.847Z",
+        "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
       }
     ]
   }
