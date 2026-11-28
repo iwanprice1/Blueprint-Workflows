@@ -82,6 +82,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - Created this handover file.
   - Renamed the folder to "Blueprint Workflows".
   - Saved the private chat history in `notes/`.
+  - New chat: reviewed where we left off. No site changes yet. Waiting for the owner to name the next section to rewrite.
 
 ## Next up
 - Rewrite the rest of the site's copy to the brief, one section at a time as the owner names them.
