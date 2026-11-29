@@ -5,12 +5,52 @@
    our own site doesn't have.
    ========================================================= */
 
-/* Each trade's brand colour */
-.c-roof  { --blue: #F59E42; --blue-dark: #E0862A; }
-.c-plumb { --blue: #3FD0C9; --blue-dark: #26B5AE; }
-.c-spark { --blue: #FFD23F; --blue-dark: #F0BC14; --yellow: #7FC8FF; }
+/* Each trade gets its own world: background, panels, text, accent and fonts.
+   (--blue is our stylesheet's name for "the accent", --navy for "the page".) */
+
+/* Roofer: warm and traditional. Cream paper, terracotta, a serif with character. */
+.c-roof {
+  --navy: #F5EFE6; --navy-2: #EDE3D4; --card: #FFFCF7; --line: #DCCDB8;
+  --text: #241D16; --muted: #5F5245; --blue: #B54A1A; --blue-dark: #983C13; --on-accent: #FFFFFF;
+  --yellow: #E39B2D; --shadow: 0 16px 34px -22px rgba(74,48,20,.45);
+  --font-head: "Fraunces", Georgia, serif; --font-body: "Work Sans", system-ui, sans-serif;
+}
+.c-roof h1, .c-roof h2, .c-roof h3 { letter-spacing: -0.015em; font-weight: 600; }
+
+/* Plumber: clean and fresh. White, cool greys, a deep teal, one friendly sans. */
+.c-plumb {
+  --navy: #FFFFFF; --navy-2: #EFF6F7; --card: #FFFFFF; --line: #D3E3E7;
+  --text: #0D2B37; --muted: #4A6572; --blue: #087C78; --blue-dark: #066562; --on-accent: #FFFFFF;
+  --yellow: #F2B84B; --shadow: 0 16px 34px -22px rgba(13,43,55,.35);
+  --font-head: "Plus Jakarta Sans", system-ui, sans-serif; --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+.c-plumb h1, .c-plumb h2 { font-weight: 800; letter-spacing: -0.03em; }
+
+/* Electrician: dark, bold and industrial. Charcoal, safety yellow, condensed capitals. */
+.c-spark {
+  --navy: #111111; --navy-2: #181818; --card: #1D1D1D; --line: #303030;
+  --text: #F4F3EE; --muted: #ABAAA2; --blue: #FFD23F; --blue-dark: #F0BC14; --on-accent: #111111;
+  --yellow: #FFFFFF; --shadow: 0 16px 34px -20px rgba(0,0,0,.8);
+  --font-head: "Barlow Condensed", system-ui, sans-serif; --font-body: "Barlow", system-ui, sans-serif;
+}
+.c-spark h1, .c-spark h2, .c-spark h3, .c-spark .marquee li, .c-spark .logo span { text-transform: uppercase; letter-spacing: .01em; }
+.c-spark .hero-title { font-size: clamp(3rem, 11vw, 4.6rem); line-height: .95; }
+
+/* Swap our site's fixed navy and blueprint details for each trade's own colours */
+.site-header, .call-bar { background: color-mix(in srgb, var(--navy) 94%, transparent); border-color: var(--line); }
+.call-bar { box-shadow: var(--shadow); }
+.section.alt, .trades, .site-footer { background: var(--navy-2); border-color: var(--line); }
+.card, .trust div, .cta-band, .photo-panel { background: var(--card); border-color: var(--line); box-shadow: var(--shadow); }
+.cta-band { background: color-mix(in srgb, var(--blue) 8%, var(--card)); border-color: color-mix(in srgb, var(--blue) 45%, transparent); }
+.c-spark .cta-band { background: var(--card); }
+.card::after, .cta-band::after, .section:not(.alt) + .section:not(.alt)::before { display: none; }
+.card:hover { border-color: var(--line); }
+.btn-primary, .ticks li::before, .steps li::before, .ba-tag.after, .mobile-menu .btn { color: var(--on-accent); }
+.form input:focus, .form select:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 25%, transparent); }
 .logo svg { color: var(--blue); }
-::selection { background: var(--blue); color: #06111F; }
+.logo svg rect { fill: var(--card); }
+.logo svg path { stroke: var(--text); }
+::selection { background: var(--blue); color: var(--on-accent); }
 
 .concept-banner { margin: 0; padding: 8px 20px; background: var(--yellow); color: #06111F; font-size: .8rem; font-weight: 600; text-align: center; }
 .concept-banner a { color: inherit; }
@@ -45,7 +85,7 @@
 .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: #fff; }
 .ba-knob { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center; background: #fff; color: #06111F; box-shadow: 0 6px 16px -4px rgba(0,0,0,.5); }
 .ba-knob svg { width: 20px; height: 20px; }
-.ba-tag { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 6px; background: rgba(8,21,42,.82); color: var(--text); font: 700 .72rem var(--font-head); letter-spacing: .08em; text-transform: uppercase; }
+.ba-tag { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 6px; background: rgba(17,17,17,.78); color: #fff; font: 700 .72rem var(--font-head); letter-spacing: .08em; text-transform: uppercase; }
 .ba-tag.after { left: auto; right: 12px; background: var(--blue); color: #06111F; }
 .ba-hint { margin-top: 10px; text-align: center; color: var(--muted); font-size: .85rem; }
 
