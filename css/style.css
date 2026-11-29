@@ -883,6 +883,38 @@ p, li { text-wrap: pretty; }
 }
 .concept-screen .cs-scroll { --vh: 300px; }
 
+/* Trade-site look (inspired by real roofing sites): centred uppercase heads, squarer buttons */
+.ms-hero { text-align: center; }
+.ms-btns { justify-content: center; }
+.ms-h { text-transform: uppercase; letter-spacing: -.01em; }
+.ms-b1, .ms-b2, .ms-call { border-radius: .35em; }
+.ms-t { text-transform: uppercase; text-align: center; letter-spacing: .02em; }
+.ms-k { margin: 0 0 .2em; text-align: center; color: var(--a); font-size: .7em; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.ms-roof { --a: #EDB740; --bg: #141414; --soft: #1F1F1F; }
+.ms-roof .ms-logo i { border-radius: 0; clip-path: polygon(50% 0, 100% 45%, 85% 45%, 85% 100%, 15% 100%, 15% 45%, 0 45%); }
+
+/* Roof before/after: drag the handle; on its own it sweeps while the tiles go on */
+@property --p { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+.ms-ba { --p: 50%; position: relative; aspect-ratio: 200 / 120; border-radius: .6em; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+.ms-ba svg { display: block; width: 100%; height: 100%; }
+.ms-ba-after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--p)); }
+.ms-ba-handle { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: #fff; }
+.ms-ba-handle::after { content: "\2039\00a0\203A"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 2em; height: 2em; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; color: #141414; font-weight: 700; font-size: .85em; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.ms-ba-tag { position: absolute; top: .5em; left: .5em; padding: .2em .55em; border-radius: .3em; background: rgba(0,0,0,.65); font-size: .65em; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.ms-ba-tag.after { left: auto; right: .5em; background: var(--a); color: var(--bg); }
+.concept.held .cs-scroll { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) {
+  .ms-ba:not(.held) { animation: ba-sweep 12s ease-in-out infinite; }
+  .ms-ba .row { animation: ba-tile 12s ease-out infinite; animation-delay: calc(var(--r) * .35s); }
+}
+@keyframes ba-sweep { 0%, 8% { --p: 85%; } 45%, 85% { --p: 15%; } 100% { --p: 85%; } }
+/* Tiles drop on row by row from the eaves up, hold, then lift off to start again */
+@keyframes ba-tile {
+  0%, 8% { opacity: 0; transform: translateY(-8px); }
+  14%, 88% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+
 /* Services: before and after */
 .ba2 { display: grid; gap: 28px; margin-top: 40px; }
 @media (min-width: 900px) { .ba2 { grid-template-columns: 1fr 1fr; gap: 32px; } }
