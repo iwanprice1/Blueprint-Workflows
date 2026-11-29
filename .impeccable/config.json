@@ -311,6 +311,60 @@
         ],
         "createdAt": "2026-11-29T21:19:38.092Z",
         "reason": "agent decided: L84 is the full-width scrolling trades strip; words run off the screen edges on purpose (owner approved the strip, recorded in config)"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "concepts/roofer.html"
+        ],
+        "createdAt": "2026-11-29T22:17:35.765Z",
+        "reason": "agent decided: same owner-approved trades strip as the home page (28 Nov 2026), copied into this concept page; pauses on hover, off for reduced motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "concepts/roofer.html"
+        ],
+        "createdAt": "2026-11-29T22:17:35.777Z",
+        "reason": "agent decided: L40 is the edge-to-edge scrolling services strip; words run off the screen edges on purpose, as on the home page"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "concepts/plumber.html"
+        ],
+        "createdAt": "2026-11-29T22:17:35.788Z",
+        "reason": "agent decided: same owner-approved trades strip as the home page (28 Nov 2026), copied into this concept page; pauses on hover, off for reduced motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "concepts/plumber.html"
+        ],
+        "createdAt": "2026-11-29T22:17:35.799Z",
+        "reason": "agent decided: L40 is the edge-to-edge scrolling services strip; words run off the screen edges on purpose, as on the home page"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "concepts/electrician.html"
+        ],
+        "createdAt": "2026-11-29T22:17:35.809Z",
+        "reason": "agent decided: same owner-approved trades strip as the home page (28 Nov 2026), copied into this concept page; pauses on hover, off for reduced motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "concepts/electrician.html"
+        ],
+        "createdAt": "2026-11-29T22:17:35.819Z",
+        "reason": "agent decided: L40 is the edge-to-edge scrolling services strip; words run off the screen edges on purpose, as on the home page"
       }
     ]
   }
