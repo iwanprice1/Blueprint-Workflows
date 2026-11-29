@@ -824,65 +824,13 @@ p, li { text-wrap: pretty; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 
-/* ---------- 23. Mini trade websites (home concepts + services after) ----------
-   A whole homepage drawn in HTML, scaled to its box with container units,
-   scrolling slowly from top to bottom like someone browsing it. */
+/* ---------- 23. Live concept sites (home cards + Services "after") ----------
+   A real concept page from concepts/, shown at phone width and scaled to fit its box. */
 .ba2-view { container-type: inline-size; overflow: hidden; position: relative; }
-.ms { --a: #FF8A3D; --bg: #16191F; --ink: #F5F5F5; --soft: #22262D; --line: rgba(255,255,255,.1);
-  font-size: 3.4cqw; line-height: 1.35; background: var(--bg); color: var(--ink); font-family: var(--font-body); text-align: left; }
-.ms-plumb { --a: #3FD0C9; --bg: #0E1B24; --ink: #F1FAFB; --soft: #16283A; }
-.ms-spark { --a: #FFD23F; --bg: #141419; --ink: #FAFAF5; --soft: #1F1F26; }
-.ms-nav { display: flex; align-items: center; gap: .6em; padding: .8em 1em; border-bottom: 1px solid var(--line); }
-.ms-logo { display: flex; align-items: center; gap: .45em; font-family: var(--font-head); font-size: 1em; white-space: nowrap; }
-.ms-logo i { width: 1.1em; height: 1.1em; border-radius: .3em; background: var(--a); }
-.ms-links { display: flex; gap: .8em; margin-left: auto; font-size: .78em; opacity: .75; }
-.ms-links i { font-style: normal; }
-.ms-call { padding: .35em .8em; border-radius: 2em; background: var(--a); color: var(--bg); font-weight: 700; font-size: .8em; white-space: nowrap; }
-.ms-hero { position: relative; isolation: isolate; padding: 3.2em 1em 1.4em; background-size: cover; background-position: center 30%; }
-.ms-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,0,0,.85) 20%, rgba(0,0,0,.25)); }
-.ms-h { margin: 0 0 .35em; font-family: var(--font-head); font-weight: 700; font-size: 1.75em; line-height: 1.08; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
-.ms-sub { margin: 0 0 .9em; font-size: .9em; opacity: .9; }
-.ms-btns { display: flex; gap: .5em; flex-wrap: wrap; }
-.ms-b1, .ms-b2 { display: inline-block; padding: .55em 1em; border-radius: 2em; font-weight: 700; font-size: .85em; font-family: var(--font-head); }
-.ms-b1 { background: var(--a); color: var(--bg); }
-.ms-b2 { border: 1px solid rgba(255,255,255,.5); color: var(--ink); }
-.ms-trust { display: flex; justify-content: space-between; gap: .4em; padding: .75em 1em; background: var(--soft); font-size: .75em; font-weight: 600; }
-.ms-trust span { display: flex; align-items: center; gap: .35em; white-space: nowrap; }
-.ms-trust span::before { content: ""; width: .55em; height: .3em; border-left: 2px solid var(--a); border-bottom: 2px solid var(--a); transform: rotate(-45deg) translateY(-.1em); }
-.ms-sec { padding: 1.2em 1em; }
-.ms-alt { background: var(--soft); }
-.ms-t { margin: 0 0 .7em; font-family: var(--font-head); font-weight: 700; font-size: 1.15em; }
-.ms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5em; }
-.ms-svc { display: flex; align-items: center; gap: .55em; padding: .7em; border-radius: .6em; background: var(--soft); border: 1px solid var(--line); font-size: .85em; }
-.ms-alt .ms-svc { background: var(--bg); }
-.ms-ic { width: 1.9em; height: 1.9em; flex: none; display: grid; place-items: center; border-radius: .5em; background: var(--a); color: var(--bg); }
-.ms-ic svg { width: 1.15em; height: 1.15em; }
-.ms-gal i { position: relative; display: block; height: 8.5em; border-radius: .6em; background-size: cover; background-position: center 35%; }
-.ms-gal span { position: absolute; left: .6em; bottom: .6em; padding: .25em .6em; border-radius: .4em; background: rgba(0,0,0,.65); font-size: .75em; font-style: normal; font-weight: 600; }
-.ms-links { white-space: nowrap; }
-@container (max-width: 400px) { .ms-links { display: none; } .ms-logo { font-size: .95em; } .ms-call { margin-left: auto; } }
-.ms-why { list-style: none; margin: 0; padding: 0; display: grid; gap: .45em; font-size: .88em; }
-.ms-why li { display: flex; gap: .5em; align-items: center; }
-.ms-why li::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: var(--a); flex: none; }
-.ms-quote { display: grid; gap: .45em; background: var(--soft); }
-.ms-in { display: block; padding: .6em .8em; border-radius: .5em; background: var(--bg); border: 1px solid var(--line); font-size: .8em; opacity: .8; }
-.ms-wide { text-align: center; margin-top: .2em; }
-.ms-foot { display: flex; justify-content: space-between; padding: .9em 1em; font-size: .78em; border-top: 1px solid var(--line); }
-@media (prefers-reduced-motion: no-preference) {
-  .cs-scroll { animation: ms-browse 18s ease-in-out infinite; }
-  .ba2-side:hover .cs-scroll { animation-play-state: paused; }
-}
-/* Pause on the top, glide to the bottom, pause, glide back */
-@keyframes ms-browse {
-  0%, 14% { transform: none; }
-  46%, 60% { transform: translateY(calc(-100% + var(--vh, 300px))); }
-  92%, 100% { transform: none; }
-}
-
 /* Home concept cards: a real concept page, shown at phone width and scaled to fit */
 .concept-screen { position: relative; height: 440px; overflow: hidden; background: var(--navy); border-bottom: 1px solid var(--line); }
-.concept-screen iframe { position: absolute; top: 0; left: 0; width: 390px; height: calc(440px / var(--s, 1)); border: 0; transform: scale(var(--s, 1)); transform-origin: 0 0; pointer-events: none; }
-@media (hover: hover) { .concept-screen iframe { pointer-events: auto; } }
+.concept-screen iframe, .ba2-view iframe { position: absolute; top: 0; left: 0; width: 390px; height: calc(100% / var(--s, 1)); border: 0; transform: scale(var(--s, 1)); transform-origin: 0 0; pointer-events: none; }
+@media (hover: hover) { .concept-screen iframe, .ba2-view iframe { pointer-events: auto; } }
 
 /* Services: before and after */
 .ba2 { display: grid; gap: 28px; margin-top: 40px; }
@@ -897,7 +845,6 @@ p, li { text-wrap: pretty; }
 .ba2-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3A4658; }
 .ba2-bar span { margin-left: 8px; padding: 3px 10px; border-radius: 6px; background: #0E1622; color: var(--muted); font-family: var(--font-mono); font-size: .72rem; }
 .ba2-view { height: 420px; }
-.ba2-view .cs-scroll { --vh: 420px; }
 .ba2-notes { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; font-size: .95rem; }
 .ba2-notes li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); }
 .ba2-notes li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: center / 10px no-repeat; }

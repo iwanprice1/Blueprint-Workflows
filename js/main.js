@@ -355,7 +355,7 @@ var CHAT_ANSWERS = [
 
 /* ---------- 8. Concept cards: scale each phone-width concept page to fit its card,
    and only let it auto-scroll while the card is on screen ---------- */
-document.querySelectorAll(".concept-screen iframe").forEach(function (frame) {
+document.querySelectorAll(".concept-screen iframe, .ba2-view iframe").forEach(function (frame) {
   var box = frame.parentElement;
   function fit() { box.style.setProperty("--s", box.clientWidth / 390); }
   fit();
