@@ -66,13 +66,14 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
     2. Scrolling trades strip.
     3. Trust badges.
     4. Job journey: a dot runs along search → site → call → booked, in a loop. JS section 6 lines the dot up with each step on phones.
-    6. What's included: builder photo with an "example" enquiry popping in.
-    7. Three trade concept sites: roofer, plumber and electrician, with photos. They scroll gently like real pages.
-    8. CRM.
-    9. One-per-area.
-    10. Review page.
-    11. Contact.
-    12. Final call to action.
+    5. What's included: builder photo with an "example" enquiry popping in.
+    6. Three trade concept sites (full mini websites): roofer, plumber and electrician, with photos. They scroll gently like real pages.
+    7. CRM.
+    8. One-per-area (panel).
+    9. Review page.
+    10. Contact.
+    11. Final call to action.
+    No prices on the home page (owner's choice, 29 Nov 2026): they're only on the Pricing page.
   - **Photos:** free Unsplash photos in `images/` (roofer, plumber, electrician, builder), with credits in `images/CREDITS.md`. They're never shown as client work.
   - **Voice:** agency "we" everywhere. Only one founder line on About, plus the legal pages.
   - **Phones and tablets:** a fixed "Call now / Free consultation" bar shows below 1100px (CSS section 15).
@@ -82,13 +83,14 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 ## Copywriting brief (apply to each section the owner names)
 - Act as an elite copywriter and CRO strategist. The tone is premium, confident, expert, trustworthy and results-driven, with no jargon. It should never sound amateur or desperate.
 - Sell benefits, not features: more enquiries, leads, traffic, visibility, trust and revenue. Start from the client's pain, then the fix. Answer objections early. Create a sense of opportunity, never fake urgency.
-- CTA style: "Let's Grow Your Business", "Get Your Free Strategy Consultation", "Let's Discuss Your Growth", "Request a Consultation".
+- Main button is always "Book your free consultation" (header and phone bar: "Free consultation"). Don't say "strategy consultation". Keep other CTAs in a confident, plain style.
 - Work SEO keywords in naturally (UK website design etc.).
 - Frame the copy around websites that win customers. Don't claim marketing services we don't offer.
 - The owner likes to **pick from 3–4 options**, so offer choices before changing headline-type copy.
 
 ## Placeholders
-- None left. All photo boxes were replaced with graphics drawn in code (CSS section 14: `.art`, `.devices`, `.phone`, `.concept`, `.flow`, `.ba`, `.founder`, `.board`, `.agenda`, `.offer`).
+- **Legal pages:** yellow `[...]` spots on privacy.html and terms.html still need the owner's company name, number, registered office address, ICO number, email provider, CRM provider and VAT status.
+- Everything else is filled. All photo boxes were replaced with graphics drawn in code (CSS section 14: `.art`, `.devices`, `.phone`, `.concept`, `.flow`, `.ba`, `.founder`, `.board`, `.agenda`, `.offer`).
 - Home "Concept work" shows 3 made-up sample designs, clearly labelled as not real clients. Swap in real projects once there are some.
 - Removed for now (no clients yet): logo strip, recent work, client spotlight, testimonials, "we come to you" visits.
 - Privacy and terms have starter wording, not legal advice. Defaults the owner confirmed on 28 Nov 2026: fee due before build, retainer billed monthly in advance from launch, no part-month refunds, client owns the design once paid and the domain is registered for them, enquiries deleted after 12 months, client records kept 6 years, England and Wales law.
@@ -107,6 +109,13 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - New chat: reviewed where we left off.
   - Full "founding client" rewrite of all 8 pages: filled every placeholder, added CRM & Automation, real prices, founding offer, area exclusivity, community angle, Iwan's story, concept designs, FAQ, and proper starter privacy policy and terms.
 
+- **28 Nov 2026 (later):**
+  - Set up Impeccable: `PRODUCT.md` holds the business facts it designs to.
+  - Ran two critiques of the home page (19/32), saved in `.impeccable/critique/`.
+  - Switched to the blueprint look and the trades-first home page.
+  - Added the call bar, Unsplash photos, agency voice and the bolder hero.
+  - Removed the founding / free set-up offer.
+  - Made colour, font and layout previews in `notes/`. The owner said **keep the current colours, fonts and layout**.
 - **28 Nov 2026 (polish pass):**
   - The main action now has **one name everywhere**: "Book your free consultation", with the header and phone bar reading "Free consultation".
   - "Strategy consultation" was dropped everywhere.
@@ -118,10 +127,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - One-per-area is now a panel.
   - The heading order is fixed: there are screen-reader-only h2s on pricing and how-it-works, and the duplicate "Step N" and service tags were removed.
   - Fade-ins only hide content when JS runs (`html.js`).
-  - The price is now on the home page: a line under the hero call link, plus £250 / £175 figures in the "Included as standard" card (CSS section 22).
-  - Still open from the critique:
-    - calmer motion on phones;
-    - shortening the middle section;
+  - The price was added to the home page, then removed again on 29 Nov at the owner's request.
 
 - **29 Nov 2026:**
   - Removed the falling scan line from the background, and the prices from the home page (prices only show on the Pricing page now).
@@ -134,9 +140,20 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
     - The owner said: limited company. ICO status unknown.
     - When a client leaves, the site comes down and the domain is cancelled. We own the design and code, and the client owns their content.
     - Yellow placeholders still to fill: [COMPANY NAME], [COMPANY NUMBER], [REGISTERED OFFICE ADDRESS] (legally required on a Ltd's website), [ICO NUMBER], [EMAIL PROVIDER], [CRM PROVIDER], and VAT status.
+  - The design checker now allows the owner's choices: fonts, blueprint ticks and hatching, and the trades strip (`.impeccable/config.json`).
+  - Everything is committed, but **not yet pushed**: the owner needs to click Push origin in GitHub Desktop.
 
 ## Next up
-- Owner to check the new pages and push. Tweak any headline they don't like (offer 3–4 options).
+- **Owner:** push in GitHub Desktop, then check the live site on a real phone, especially the animations, the chat box and the mini websites.
+- **Owner:** send the legal details for the privacy and terms placeholders: company name, number, registered office, ICO number, email provider and VAT status. Check the ICO register at ico.org.uk.
+- **Owner:** get the legal pages checked by someone qualified before taking on real clients.
+- Still open from the critique:
+  - calmer motion on phones;
+  - a shorter middle section on the home page (CRM, one-per-area and review page);
+  - the Services "Go further" cards use a template icon pattern;
+  - the Pricing headings repeat an "X. No Y." rhythm.
+- The forms, chat call-back and email links all use hello@blueprintworkflows.co.uk, which won't work until the domain and email are set up.
+- Tweak any headline the owner doesn't like (offer 3–4 options).
 - Owner to confirm what the CRM includes (the wording is generic and doesn't name a CRM tool).
 - Once real clients exist: add testimonials and case studies, and replace the concept designs.
 - Later: buy the domain, connect it (Netlify or GitHub Pages, A/CNAME records only and never touch MX), set up Google Search Console and a Google Business Profile.
