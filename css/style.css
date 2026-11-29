@@ -906,7 +906,14 @@ p, li { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   .ms-ba:not(.held) { animation: ba-sweep 12s ease-in-out infinite; }
   .ms-ba .row { animation: ba-tile 12s ease-out infinite; animation-delay: calc(var(--r) * .35s); }
+  .ms-ba .draw { stroke-dasharray: 1; animation: ba-draw 12s ease-in-out infinite; }
+  .ms-ba .brk { animation: ba-flip 12s ease-out infinite; animation-delay: calc(var(--r) * .3s); }
+  .ms-ba .lit { animation: ba-lit 12s ease-in-out infinite; }
 }
+/* Plumber: new pipes run in. Electrician: breakers flip on one by one, then the light comes on */
+@keyframes ba-draw { 0%, 10% { stroke-dashoffset: 1; } 40%, 88% { stroke-dashoffset: 0; } 96%, 100% { stroke-dashoffset: 1; } }
+@keyframes ba-flip { 0%, 14% { transform: translateY(8px); } 18%, 88% { transform: none; } 94%, 100% { transform: translateY(8px); } }
+@keyframes ba-lit { 0%, 42% { opacity: .1; } 50%, 88% { opacity: 1; } 96%, 100% { opacity: .1; } }
 @keyframes ba-sweep { 0%, 8% { --p: 85%; } 45%, 85% { --p: 15%; } 100% { --p: 85%; } }
 /* Tiles drop on row by row from the eaves up, hold, then lift off to start again */
 @keyframes ba-tile {
