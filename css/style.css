@@ -957,3 +957,19 @@ p, li { text-wrap: pretty; }
 .cmp-save strong { color: var(--yellow); }
 @media (min-width: 700px) { .compare { grid-template-columns: 1fr 1fr; gap: 20px; } }
 
+/* ---------- 27. Pricing: payback example (£175 in, one job, 10x back) ---------- */
+.roi { display: grid; gap: 10px; justify-items: center; max-width: 980px; margin: 36px auto 0; }
+.roi-step { width: 100%; padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); text-align: center; }
+.roi-label { display: block; font-family: var(--font-head); font-weight: 700; color: var(--muted); }
+.roi-num { margin: 4px 0 2px; font-family: var(--font-head); font-weight: 700; font-size: clamp(2.4rem, 8vw, 3.2rem); line-height: 1; letter-spacing: -0.03em; }
+.roi-note { color: var(--muted); font-size: .95rem; }
+.roi-op { font-family: var(--font-head); font-size: 1.8rem; color: var(--blue); line-height: 1; transform: rotate(90deg); }
+.roi-op:nth-of-type(2) { transform: none; }
+.roi-win { border-color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow), 0 18px 40px -18px rgba(0,0,0,.75); }
+.roi-win .roi-num { color: var(--yellow); }
+.roi-small { margin: 18px auto 0; text-align: center; color: var(--muted); font-size: .85rem; }
+@media (min-width: 860px) {
+  .roi { grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 16px; }
+  .roi-op { transform: none; }
+}
+
