@@ -827,8 +827,7 @@ p, li { text-wrap: pretty; }
 /* ---------- 23. Mini trade websites (home concepts + services after) ----------
    A whole homepage drawn in HTML, scaled to its box with container units,
    scrolling slowly from top to bottom like someone browsing it. */
-.concept-screen, .ba2-view { container-type: inline-size; overflow: hidden; position: relative; }
-.concept-screen .cs-view { height: 300px; overflow: hidden; }
+.ba2-view { container-type: inline-size; overflow: hidden; position: relative; }
 .ms { --a: #FF8A3D; --bg: #16191F; --ink: #F5F5F5; --soft: #22262D; --line: rgba(255,255,255,.1);
   font-size: 3.4cqw; line-height: 1.35; background: var(--bg); color: var(--ink); font-family: var(--font-body); text-align: left; }
 .ms-plumb { --a: #3FD0C9; --bg: #0E1B24; --ink: #F1FAFB; --soft: #16283A; }
@@ -871,9 +870,7 @@ p, li { text-wrap: pretty; }
 .ms-foot { display: flex; justify-content: space-between; padding: .9em 1em; font-size: .78em; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: no-preference) {
   .cs-scroll { animation: ms-browse 18s ease-in-out infinite; }
-  .concept:nth-child(2) .cs-scroll { animation-delay: -6s; }
-  .concept:nth-child(3) .cs-scroll { animation-delay: -12s; }
-  .concept:hover .cs-scroll, .ba2-side:hover .cs-scroll { animation-play-state: paused; }
+  .ba2-side:hover .cs-scroll { animation-play-state: paused; }
 }
 /* Pause on the top, glide to the bottom, pause, glide back */
 @keyframes ms-browse {
@@ -881,46 +878,12 @@ p, li { text-wrap: pretty; }
   46%, 60% { transform: translateY(calc(-100% + var(--vh, 300px))); }
   92%, 100% { transform: none; }
 }
-.concept-screen .cs-scroll { --vh: 300px; }
 
-/* Trade-site look (inspired by real roofing sites): centred uppercase heads, squarer buttons */
-.ms-hero { text-align: center; }
-.ms-btns { justify-content: center; }
-.ms-h { text-transform: uppercase; letter-spacing: -.01em; }
-.ms-b1, .ms-b2, .ms-call { border-radius: .35em; }
-.ms-t { text-transform: uppercase; text-align: center; letter-spacing: .02em; }
-.ms-k { margin: 0 0 .2em; text-align: center; color: var(--a); font-size: .7em; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.ms-roof { --a: #EDB740; --bg: #141414; --soft: #1F1F1F; }
-.ms-roof .ms-logo i { border-radius: 0; clip-path: polygon(50% 0, 100% 45%, 85% 45%, 85% 100%, 15% 100%, 15% 45%, 0 45%); }
-
-/* Roof before/after: drag the handle; on its own it sweeps while the tiles go on */
-@property --p { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
-.ms-ba { --p: 50%; position: relative; aspect-ratio: 200 / 120; border-radius: .6em; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; }
-.ms-ba svg { display: block; width: 100%; height: 100%; }
-.ms-ba-after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--p)); }
-.ms-ba-handle { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: #fff; }
-.ms-ba-handle::after { content: "\2039\00a0\203A"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 2em; height: 2em; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; color: #141414; font-weight: 700; font-size: .85em; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
-.ms-ba-tag { position: absolute; top: .5em; left: .5em; padding: .2em .55em; border-radius: .3em; background: rgba(0,0,0,.65); font-size: .65em; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.ms-ba-tag.after { left: auto; right: .5em; background: var(--a); color: var(--bg); }
-.concept.held .cs-scroll { animation-play-state: paused; }
-@media (prefers-reduced-motion: no-preference) {
-  .ms-ba:not(.held) { animation: ba-sweep 12s ease-in-out infinite; }
-  .ms-ba .row { animation: ba-tile 12s ease-out infinite; animation-delay: calc(var(--r) * .35s); }
-  .ms-ba .draw { stroke-dasharray: 1; animation: ba-draw 12s ease-in-out infinite; }
-  .ms-ba .brk { animation: ba-flip 12s ease-out infinite; animation-delay: calc(var(--r) * .3s); }
-  .ms-ba .lit { animation: ba-lit 12s ease-in-out infinite; }
-}
-/* Plumber: new pipes run in. Electrician: breakers flip on one by one, then the light comes on */
-@keyframes ba-draw { 0%, 10% { stroke-dashoffset: 1; } 40%, 88% { stroke-dashoffset: 0; } 96%, 100% { stroke-dashoffset: 1; } }
-@keyframes ba-flip { 0%, 14% { transform: translateY(8px); } 18%, 88% { transform: none; } 94%, 100% { transform: translateY(8px); } }
-@keyframes ba-lit { 0%, 42% { opacity: .1; } 50%, 88% { opacity: 1; } 96%, 100% { opacity: .1; } }
-@keyframes ba-sweep { 0%, 8% { --p: 85%; } 45%, 85% { --p: 15%; } 100% { --p: 85%; } }
-/* Tiles drop on row by row from the eaves up, hold, then lift off to start again */
-@keyframes ba-tile {
-  0%, 8% { opacity: 0; transform: translateY(-8px); }
-  14%, 88% { opacity: 1; transform: none; }
-  96%, 100% { opacity: 0; transform: none; }
-}
+/* Home concept cards: a real concept page, shown at phone width and scaled to fit */
+.concept-screen { position: relative; height: 440px; overflow: hidden; background: var(--navy); border-bottom: 1px solid var(--line); }
+.concept-screen iframe { position: absolute; top: 0; left: 0; width: 390px; height: calc(440px / var(--s, 1)); border: 0; transform: scale(var(--s, 1)); transform-origin: 0 0; pointer-events: none; }
+@media (hover: hover) { .concept-screen iframe { pointer-events: auto; } }
+.concept-link { display: inline-block; margin-top: 10px; font-weight: 600; font-size: .95rem; }
 
 /* Services: before and after */
 .ba2 { display: grid; gap: 28px; margin-top: 40px; }

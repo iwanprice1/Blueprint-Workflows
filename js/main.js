@@ -353,20 +353,16 @@ var CHAT_ANSWERS = [
   hint.querySelector("p").addEventListener("click", open);
 })();
 
-/* ---------- 8. Roof before/after slider (roofer concept site) ---------- */
-document.querySelectorAll('.ms-ba').forEach(function (ba) {
-  var card = ba.closest('.concept');
-  function set(e) {
-    var r = ba.getBoundingClientRect();
-    ba.style.setProperty('--p', Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)) + '%');
+/* ---------- 8. Concept cards: scale each phone-width concept page to fit its card,
+   and only let it auto-scroll while the card is on screen ---------- */
+document.querySelectorAll(".concept-screen iframe").forEach(function (frame) {
+  var box = frame.parentElement;
+  function fit() { box.style.setProperty("--s", box.clientWidth / 390); }
+  fit();
+  if ("ResizeObserver" in window) new ResizeObserver(fit).observe(box);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      try { frame.contentWindow.conceptPlay = entries[0].isIntersecting; } catch (e) {}
+    }).observe(box);
   }
-  ba.addEventListener('pointerdown', function (e) {
-    ba.classList.add('held'); // stop the auto-sweep once someone grabs it
-    if (card) card.classList.add('held'); // and stop the page scrolling under their finger
-    ba.setPointerCapture(e.pointerId);
-    set(e);
-  });
-  ba.addEventListener('pointermove', function (e) { if (ba.hasPointerCapture(e.pointerId)) set(e); });
-  ba.addEventListener('pointerup', function () { if (card) card.classList.remove('held'); });
 });
-

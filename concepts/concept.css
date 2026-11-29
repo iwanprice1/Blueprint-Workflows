@@ -1,0 +1,67 @@
+/* =========================================================
+   Concept trade websites (shown in the home page cards).
+   They reuse the main stylesheet, so they share our layout;
+   this file only adds each trade's colour and the parts
+   our own site doesn't have.
+   ========================================================= */
+
+/* Each trade's brand colour */
+.c-roof  { --blue: #F59E42; --blue-dark: #E0862A; }
+.c-plumb { --blue: #3FD0C9; --blue-dark: #26B5AE; }
+.c-spark { --blue: #FFD23F; --blue-dark: #F0BC14; --yellow: #7FC8FF; }
+.logo svg { color: var(--blue); }
+::selection { background: var(--blue); color: #06111F; }
+
+.concept-banner { margin: 0; padding: 8px 20px; background: var(--yellow); color: #06111F; font-size: .8rem; font-weight: 600; text-align: center; }
+.concept-banner a { color: inherit; }
+/* Inside a home page card: no banner (the card is already labelled) and no scrollbar */
+.embedded .concept-banner { display: none; }
+.embedded { scrollbar-width: none; }
+.embedded::-webkit-scrollbar { display: none; }
+
+/* Services: a two-column list, not a wall of cards */
+.svc { list-style: none; margin: 32px 0 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.svc li { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.svc .icon { grid-row: span 2; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--blue) 14%, transparent); color: var(--blue); }
+.svc .icon svg { width: 22px; height: 22px; }
+.svc b { font-family: var(--font-head); font-size: 1.05rem; }
+.svc span:last-child { color: var(--muted); font-size: .94rem; }
+@media (min-width: 900px) { .svc { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+
+/* How it works: four numbered steps */
+.steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 24px; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 40px 1fr; column-gap: 16px; }
+.steps li::before { content: counter(step); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #06111F; font-family: var(--font-head); font-weight: 700; }
+.steps h3 { margin: 6px 0 4px; font-size: 1.1rem; }
+.steps p { margin: 0; color: var(--muted); }
+@media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); } .steps li { grid-template-columns: 1fr; row-gap: 12px; } .steps li::before { grid-row: auto; } }
+
+/* Before/after slider */
+@property --p { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+.ba-fig { margin: 0; }
+.ba { --p: 50%; position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); cursor: ew-resize; touch-action: pan-y; user-select: none; box-shadow: 0 24px 48px -24px rgba(0,0,0,.8); }
+.ba svg { display: block; width: 100%; height: 100%; }
+.ba-after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--p)); }
+.ba-handle { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: #fff; }
+.ba-knob { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center; background: #fff; color: #06111F; box-shadow: 0 6px 16px -4px rgba(0,0,0,.5); }
+.ba-knob svg { width: 20px; height: 20px; }
+.ba-tag { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 6px; background: rgba(8,21,42,.82); color: var(--text); font: 700 .72rem var(--font-head); letter-spacing: .08em; text-transform: uppercase; }
+.ba-tag.after { left: auto; right: 12px; background: var(--blue); color: #06111F; }
+.ba-hint { margin-top: 10px; text-align: center; color: var(--muted); font-size: .85rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ba:not(.held) { animation: ba-sweep 12s ease-in-out infinite; }
+  .ba .row { animation: ba-tile 12s ease-out infinite; animation-delay: calc(var(--r) * .35s); }
+  .ba .draw { stroke-dasharray: 1; animation: ba-draw 12s ease-in-out infinite; }
+  .ba .brk { animation: ba-flip 12s ease-out infinite; animation-delay: calc(var(--r) * .3s); }
+  .ba .lit { animation: ba-lit 12s ease-in-out infinite; }
+}
+/* The handle sweeps across while the work happens: tiles drop on from the eaves up,
+   pipes run in, breakers flip on and the light comes on. Then it all resets. */
+@keyframes ba-sweep { 0%, 8% { --p: 85%; } 45%, 85% { --p: 15%; } 100% { --p: 85%; } }
+@keyframes ba-tile { 0%, 8% { opacity: 0; transform: translateY(-8px); } 14%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes ba-draw { 0%, 10% { stroke-dashoffset: 1; } 40%, 88% { stroke-dashoffset: 0; } 96%, 100% { stroke-dashoffset: 1; } }
+@keyframes ba-flip { 0%, 14% { transform: translateY(8px); } 18%, 88% { transform: none; } 94%, 100% { transform: translateY(8px); } }
+@keyframes ba-lit { 0%, 42% { opacity: .1; } 50%, 88% { opacity: 1; } 96%, 100% { opacity: .1; } }
+
+@media (min-width: 960px) { .hero-grid { grid-template-columns: 1.05fr 1fr; } .split { grid-template-columns: 1fr 1fr; } }
