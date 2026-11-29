@@ -54,11 +54,15 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   3. Forms use mailto to open the visitor's email app (`BUSINESS_EMAIL`), because there's no server.
   4. Footer year.
   5. Blueprint background.
+  6. Job journey dot (phones).
+  7. Chat box.
+  8. Concept iframes: scales each phone-width concept page to fit its box, and pauses its auto-scroll when off screen.
+  9. Pricing payback calculator (`RETAINER = 175`, change it here if the price changes).
 - **Blueprint look** (CSS section 13b and JS section 5), chosen by the owner on 28 Nov 2026. It replaced the old aurora, orbs and particles.
   - **Background motion (28 Nov 2026, owner asked for more):** a slowly drifting blue light, marching dashed construction lines, small yellow dots travelling along them, a faint scan line sweeping down, and sketches (floor plan, roof, stair, dimension, compass) that draw in and fade at the screen edges. It's lighter on phones and all of it is off for reduced motion.
   - **Background:** drawing-sheet border with zone ticks, a few dashed construction lines, and drafting symbols (north arrow, section mark, scale bar, dimension) that drift slightly on scroll. Also a vignette and grain. **No full grid**: the owner doesn't want a "gridded screen".
   - **Panels:** solid cards with corner registration marks. Dimension-line dividers between sections and under page heroes. Hatched corners on the call-to-action boxes. No glass and no glows.
-  - **Hero turned up (28 Nov 2026, CSS section 20):** a bigger headline, and a yellow marker ring that draws round "calls.". After the phone rises, an "Incoming call" pop-up appears and the phone's Call button pulses. The owner said to keep the current colours and fonts.
+  - **Hero turned up (28 Nov 2026, CSS section 20):** a bigger headline, and a yellow marker ring that draws round the last word of the headline. After the phone rises, an "Incoming call" pop-up appears and the phone's Call button pulses. The owner said to keep the current colours and fonts.
   - **Home hero** (`.plan`): a house elevation drawing with dimension lines and a phone showing the "Roofing Co." concept. It draws itself in on load; this is the one authored motion. The title block says "CONCEPT".
   - Decorative `// labels` above headings were removed. The "Step N" labels on How It Works were kept, because they show the order.
   - **Home page order (28 Nov 2026):**
@@ -67,7 +71,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
     3. Trust badges.
     4. Job journey: a dot runs along search → site → call → booked, in a loop. JS section 6 lines the dot up with each step on phones.
     5. What's included: builder photo with an "example" enquiry popping in.
-    6. Three trade concept sites (full mini websites): roofer, plumber and electrician, with photos. They scroll gently like real pages.
+    6. Three trade concept sites: real pages in `concepts/` (roofer, plumber, electrician) shown live in the cards at phone width, scrolling slowly. No "view full design" links (owner removed them).
     7. CRM.
     8. One-per-area (panel).
     9. Review page.
@@ -78,6 +82,10 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - **Voice:** agency "we" everywhere. Only one founder line on About, plus the legal pages.
   - **Phones and tablets:** a fixed "Call now / Free consultation" bar shows below 1100px (CSS section 15).
   - Respects `prefers-reduced-motion`.
+  - **Concept sites (`concepts/`, 29 Nov 2026):** built on our own `style.css` layout, with `concepts/concept.css` giving each trade its own look to show range: roofer = slate and terracotta, Zilla Slab + Work Sans; plumber = white and teal, Red Hat Display/Text; electrician = charcoal and safety yellow, Barlow Condensed capitals. Each has a before/after slider with its own animation (tiles landing on the roof, boiler pipes running in, fuse board breakers flipping on). They're `noindex`, have no phone numbers, the forms don't send, and a yellow "Concept design… not a real business" strip shows when opened on their own. The pages are generated from a one-off script (not kept), so edit the HTML directly.
+  - **Services before/after:** a dated "Roofing Co." site against the live roofer concept page.
+  - **Pricing page order (owner's choice, 29 Nov 2026):** headline "A website that pays for itself." → price cards → "£2,000+ typical agency vs £250" comparison (the £2,000+ figure is the owner's) → payback calculator ("Worried about £175 a month? Here's the maths.", marked as an example, not a promise) → small print → book a call.
+  - **Home headline (29 Nov 2026, owner's own words):** "Websites that set you apart, build trust and win more business." The yellow ring goes round "business.".
   - Detector exceptions are recorded in `.impeccable/config.json`: grid and stripe gradients are allowed in style.css, because they're the blueprint ticks and hatching.
 
 ## Copywriting brief (apply to each section the owner names)
@@ -91,7 +99,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 ## Placeholders
 - **Legal pages:** yellow `[...]` spots on privacy.html and terms.html still need the owner's company name, number, registered office address, ICO number, email provider, CRM provider and VAT status.
 - Everything else is filled. All photo boxes were replaced with graphics drawn in code (CSS section 14: `.art`, `.devices`, `.phone`, `.concept`, `.flow`, `.ba`, `.founder`, `.board`, `.agenda`, `.offer`).
-- Home "Concept work" shows 3 made-up sample designs, clearly labelled as not real clients. Swap in real projects once there are some.
+- Home "Concept work" shows 3 made-up sample sites (in `concepts/`), clearly labelled as not real clients. Swap in real projects once there are some.
 - Removed for now (no clients yet): logo strip, recent work, client spotlight, testimonials, "we come to you" visits.
 - Privacy and terms have starter wording, not legal advice. Defaults the owner confirmed on 28 Nov 2026: fee due before build, retainer billed monthly in advance from launch, no part-month refunds, client owns the design once paid and the domain is registered for them, enquiries deleted after 12 months, client records kept 6 years, England and Wales law.
 
@@ -143,6 +151,14 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - The design checker now allows the owner's choices: fonts, blueprint ticks and hatching, and the trades strip (`.impeccable/config.json`).
   - Everything is committed, but **not yet pushed**: the owner needs to click Push origin in GitHub Desktop.
 
+- **29 Nov 2026 (later):**
+  - Home headline changed to the owner's own wording (see above).
+  - Concept cards rebuilt as full trade websites on our own template, each with its own colours and fonts, plus before/after sliders. The old hand-drawn `.ms` mini sites were deleted.
+  - Services "after" now shows the live roofer concept.
+  - Pricing: new headline, £2,000+ comparison, payback calculator, new section order.
+  - Design checker: allowed the scrolling strips on the home and concept pages.
+  - All committed, **not pushed**.
+
 ## Next up
 - **Owner:** push in GitHub Desktop, then check the live site on a real phone, especially the animations, the chat box and the mini websites.
 - **Owner:** send the legal details for the privacy and terms placeholders: company name, number, registered office, ICO number, email provider and VAT status. Check the ICO register at ico.org.uk.
@@ -150,8 +166,9 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 - Still open from the critique:
   - calmer motion on phones;
   - a shorter middle section on the home page (CRM, one-per-area and review page);
-  - the Services "Go further" cards use a template icon pattern;
-  - the Pricing headings repeat an "X. No Y." rhythm.
+  - the Services "Go further" cards use a template icon pattern (icon box stacked above each heading; the checker flags it);
+  - the Pricing small-print cards still repeat "No contract / No hidden costs / No page limits".
+- Check the concept cards and the pricing calculator on a real phone after pushing. On phones the concept cards can't be dragged or scrolled by hand (on purpose).
 - The forms, chat call-back and email links all use hello@blueprintworkflows.co.uk, which won't work until the domain and email are set up.
 - Tweak any headline the owner doesn't like (offer 3–4 options).
 - Owner to confirm what the CRM includes (the wording is generic and doesn't name a CRM tool).
