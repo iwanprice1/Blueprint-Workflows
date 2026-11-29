@@ -366,3 +366,19 @@ document.querySelectorAll(".concept-screen iframe, .ba2-view iframe").forEach(fu
     }).observe(box);
   }
 });
+
+/* ---------- 9. Pricing: payback calculator ---------- */
+var RETAINER = 175; // monthly website retainer, £
+function roiText(jobValue) {
+  if (!(jobValue > 0)) return "–";
+  var x = jobValue / RETAINER;
+  return (x < 10 ? Math.round(x * 10) / 10 : Math.round(x)) + "×";
+}
+(function () {
+  var input = document.getElementById("roi-job"), out = document.getElementById("roi-out");
+  if (!input || !out) return;
+  function update() { out.textContent = roiText(parseFloat(input.value)); }
+  input.addEventListener("input", update);
+  update();
+})();
+
