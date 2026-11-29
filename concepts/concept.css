@@ -8,21 +8,21 @@
 /* Each trade gets its own world: background, panels, text, accent and fonts.
    (--blue is our stylesheet's name for "the accent", --navy for "the page".) */
 
-/* Roofer: warm and traditional. Cream paper, terracotta, a serif with character. */
+/* Roofer: slate and terracotta, the colours of the roof itself. A sturdy slab serif. */
 .c-roof {
-  --navy: #F5EFE6; --navy-2: #EDE3D4; --card: #FFFCF7; --line: #DCCDB8;
-  --text: #241D16; --muted: #5F5245; --blue: #B54A1A; --blue-dark: #983C13; --on-accent: #FFFFFF;
-  --yellow: #E39B2D; --shadow: 0 16px 34px -22px rgba(74,48,20,.45);
-  --font-head: "Fraunces", Georgia, serif; --font-body: "Work Sans", system-ui, sans-serif;
+  --navy: #E4E8EA; --navy-2: #D6DCDF; --card: #F6F7F8; --line: #C3CCD1;
+  --text: #1B242A; --muted: #4B5961; --blue: #B0441A; --blue-dark: #943712; --on-accent: #FFFFFF;
+  --yellow: #E39B2D; --shadow: 0 16px 34px -22px rgba(27,36,42,.45);
+  --font-head: "Zilla Slab", Rockwell, serif; --font-body: "Work Sans", system-ui, sans-serif;
 }
-.c-roof h1, .c-roof h2, .c-roof h3 { letter-spacing: -0.015em; font-weight: 600; }
+.c-roof h1, .c-roof h2, .c-roof h3 { letter-spacing: -0.01em; font-weight: 700; }
 
-/* Plumber: clean and fresh. White, cool greys, a deep teal, one friendly sans. */
+/* Plumber: clean and fresh. White, cool greys, a deep teal, a friendly sans pair. */
 .c-plumb {
   --navy: #FFFFFF; --navy-2: #EFF6F7; --card: #FFFFFF; --line: #D3E3E7;
   --text: #0D2B37; --muted: #4A6572; --blue: #087C78; --blue-dark: #066562; --on-accent: #FFFFFF;
   --yellow: #F2B84B; --shadow: 0 16px 34px -22px rgba(13,43,55,.35);
-  --font-head: "Plus Jakarta Sans", system-ui, sans-serif; --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-head: "Red Hat Display", system-ui, sans-serif; --font-body: "Red Hat Text", system-ui, sans-serif;
 }
 .c-plumb h1, .c-plumb h2 { font-weight: 800; letter-spacing: -0.03em; }
 
@@ -86,7 +86,7 @@
 .ba-knob { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center; background: #fff; color: #06111F; box-shadow: 0 6px 16px -4px rgba(0,0,0,.5); }
 .ba-knob svg { width: 20px; height: 20px; }
 .ba-tag { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 6px; background: rgba(17,17,17,.78); color: #fff; font: 700 .72rem var(--font-head); letter-spacing: .08em; text-transform: uppercase; }
-.ba-tag.after { left: auto; right: 12px; background: var(--blue); color: #06111F; }
+.ba-tag.after { left: auto; right: 12px; background: var(--blue); color: var(--on-accent); }
 .ba-hint { margin-top: 10px; text-align: center; color: var(--muted); font-size: .85rem; }
 
 @media (prefers-reduced-motion: no-preference) {
