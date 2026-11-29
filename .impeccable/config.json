@@ -302,6 +302,15 @@
         ],
         "createdAt": "2026-11-28T23:47:25.847Z",
         "reason": "User chose the blueprint style (sheet ticks and hatching) in the 28 Nov 2026 critique"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-29T21:19:38.092Z",
+        "reason": "agent decided: L84 is the full-width scrolling trades strip; words run off the screen edges on purpose (owner approved the strip, recorded in config)"
       }
     ]
   }
