@@ -7,6 +7,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 - `notes/` is **private**: it's in `.gitignore`, so it never goes to GitHub.
   - `notes/chat-history.md` is a readable history of the first build chat, including what the owner asked for, in order, and their preferences.
   - `notes/full-chat-transcript-26-28-nov-2026.jsonl` is the full raw transcript of that chat. It's large, so search it rather than reading all of it.
+  - `notes/client-process/` is the owner's playbook for setting up each client (added 30 Nov 2026): launch checklist, domains explained, Google Business Profile, reviews and CRM set-up. Start at its `README.md`. Keep it in plain, simple English, and update it when the process changes.
 
 ## Who and what
 - The owner is a beginner. Explain in plain English with short, simple replies (they like "caveman" style). Code can stay normal.
