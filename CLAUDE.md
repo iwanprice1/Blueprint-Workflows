@@ -161,8 +161,15 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - All committed, **not pushed**.
 
 - **30 Nov 2026:**
-  - Split the offer into two packages, Website Build & Care and Website + CRM (website included), on Pricing, Services, Terms, the home and contact forms, and the chat box.
-  - Committed, **not pushed**.
+  - Split the offer into two packages, Website Build & Care and Website + CRM (website included), on Pricing, Services, Terms, the home and contact forms, and the chat box. The owner set the Website + CRM price at £450 + £275/month.
+  - Saved the owner's customer set-up checklist in `notes/client-process/customer-setup-steps.md` (private). The owner wants **only the steps** there.
+  - Talked through (no site changes):
+    - **Reviews:** Google is the main source, plus a short feedback form for website quotes and permission. Ask on launch day, then again at 6–8 weeks for results. Follow UK fake-review rules.
+    - **CRM tool:** recommended GoHighLevel over building our own. Claude can build the review page and embed a free booking tool, but missed-call texts and quote follow-ups need an always-on platform.
+    - **Basics:** SEO, local SEO, GEO, Google Business Profile, and domains/DNS (change the A/CNAME records only, never MX).
+  - The owner tried installing the terminal version of Claude Code. It isn't installed yet: the install command hadn't been run. Optional, since the desktop app does everything.
+  - Owner said to leave the chat box's "WhatsApp buttons" line and the Services "Go further" cards as they are for now.
+  - Everything is committed, **not pushed**.
 
 ## Next up
 - **Owner:** push in GitHub Desktop, then check the live site on a real phone, especially the animations, the chat box and the mini websites.
@@ -177,5 +184,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 - The forms, chat call-back and email links all use hello@blueprintworkflows.co.uk, which won't work until the domain and email are set up.
 - Tweak any headline the owner doesn't like (offer 3–4 options).
 - Owner to confirm the CRM tool (likely GoHighLevel) and start the trial on Blueprint Workflows' own leads.
+- Offered, not started: add a review page and a booking section to the roofer concept site, to show what Website + CRM looks like.
+- For real clients, use a proper form service (Netlify Forms, Formspree or the CRM's forms), not mailto.
 - Once real clients exist: add testimonials and case studies, and replace the concept designs.
 - Later: buy the domain, connect it (Netlify or GitHub Pages, A/CNAME records only and never touch MX), set up Google Search Console and a Google Business Profile.
