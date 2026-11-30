@@ -11,8 +11,8 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 ## Who and what
 - The owner is a beginner. Explain in plain English with short, simple replies (they like "caveman" style). Code can stay normal.
 - Use UK spelling throughout.
-- Blueprint Workflows is a new UK website agency, run by **Iwan** (founder) from his Mac. It sells two services: **Website Build & Care** and **CRM & Automation** (added at the owner's request on 28 Nov 2026). It does not offer ads or social media. Ask before adding any new service.
-- Prices (from the owner): Website £250 one-off build + £175/month retainer (covers domain, hosting, SSL, publishing and running costs; no page limit). CRM & Automation £450 set-up + £275/month.
+- Blueprint Workflows is a new UK website agency, run by **Iwan** (founder) from his Mac. It sells two packages (30 Nov 2026): **Website Build & Care**, and **Website + CRM** (the website plus missed-call text-back, booking calendar and reminders, quote follow-ups, review page and review requests). The CRM tool is likely GoHighLevel, not yet confirmed. It does not offer ads or social media. Ask before adding any new service.
+- Prices (from the owner): Website £250 one-off build + £175/month retainer (covers domain, hosting, SSL, publishing and running costs; no page limit). Website + CRM £450 build and set-up + £275/month, website included.
 - No fixed contract: cancel any time. **No founding / free set-up offer** (removed by the owner 28 Nov 2026).
 - Area exclusivity: works UK-wide, but only one business per trade per area.
 - Don't show the owner's location; contact is phone and email only. No in-person visits.
@@ -159,6 +159,10 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - Design checker: allowed the scrolling strips on the home and concept pages.
   - All committed, **not pushed**.
 
+- **30 Nov 2026:**
+  - Split the offer into two packages, Website Build & Care and Website + CRM (website included), on Pricing, Services, Terms, the home and contact forms, and the chat box.
+  - Committed, **not pushed**.
+
 ## Next up
 - **Owner:** push in GitHub Desktop, then check the live site on a real phone, especially the animations, the chat box and the mini websites.
 - **Owner:** send the legal details for the privacy and terms placeholders: company name, number, registered office, ICO number, email provider and VAT status. Check the ICO register at ico.org.uk.
@@ -171,6 +175,6 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 - Check the concept cards and the pricing calculator on a real phone after pushing. On phones the concept cards can't be dragged or scrolled by hand (on purpose).
 - The forms, chat call-back and email links all use hello@blueprintworkflows.co.uk, which won't work until the domain and email are set up.
 - Tweak any headline the owner doesn't like (offer 3–4 options).
-- Owner to confirm what the CRM includes (the wording is generic and doesn't name a CRM tool).
+- Owner to confirm the CRM tool (likely GoHighLevel) and start the trial on Blueprint Workflows' own leads.
 - Once real clients exist: add testimonials and case studies, and replace the concept designs.
 - Later: buy the domain, connect it (Netlify or GitHub Pages, A/CNAME records only and never touch MX), set up Google Search Console and a Google Business Profile.

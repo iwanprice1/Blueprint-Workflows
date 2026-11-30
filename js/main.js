@@ -199,7 +199,7 @@ var CHAT_PHONE = "07375 796136";
 var CHAT_TEL = "tel:+447375796136";
 var CHAT_ANSWERS = [
   { id: "price", label: "How much does it cost?", keys: ["price", "cost", "how much", "£", "fee", "monthly", "pay", "expensive", "cheap"],
-    text: "Website Build & Care is <b>£250</b> to build, then <b>£175 a month</b>. That covers your domain, hosting, SSL, updates and support, with no page limit. CRM & Automation is £450 to set up, then £275 a month.",
+    text: "Website Build & Care is <b>£250</b> to build, then <b>£175 a month</b>. That covers your domain, hosting, SSL, updates and support, with no page limit. Website + CRM is <b>£450</b> to set up, then <b>£275 a month</b>, with your website included.",
     link: ["See full pricing", "pricing.html"] },
   { id: "included", label: "What do I get?", keys: ["include", "get", "what do", "features", "whatsapp", "seo", "google", "gallery"],
     text: "Every site includes click-to-call and WhatsApp buttons, a quick quote form, a before-and-after gallery for your jobs, your Google reviews linked up, local SEO for the towns you cover, and fast loading on phones. We host it and keep it updated for you.",
@@ -213,8 +213,8 @@ var CHAT_ANSWERS = [
     text: "It depends on how many pages you need. We'll give you a clear timeline on your free call, and you approve everything before it goes live." },
   { id: "area", label: "Do you cover my area?", keys: ["area", "near", "location", "where", "uk", "town", "local", "competitor"],
     text: "We work with trades right across the UK, by phone and video call. We only take on one business per trade in each area, so we'll never build for your local competitor." },
-  { id: "crm", label: "What is CRM & Automation?", keys: ["crm", "automation", "automatic", "follow up", "follow-up", "missed", "leads"],
-    text: "It's a system that catches every enquiry, replies straight away and reminds you to follow up, so no quote goes cold while you're on a job.",
+  { id: "crm", label: "What is Website + CRM?", keys: ["crm", "automation", "automatic", "follow up", "follow-up", "missed", "leads"],
+    text: "It's your website plus a system that texts back missed calls, takes bookings, chases quotes and asks for reviews, all automatically, so no job slips away while you're working.",
     link: ["Learn more", "services.html#crm"] }
 ];
 
