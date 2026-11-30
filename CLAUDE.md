@@ -169,9 +169,16 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
     - **Basics:** SEO, local SEO, GEO, Google Business Profile, and domains/DNS (change the A/CNAME records only, never MX).
   - The owner tried installing the terminal version of Claude Code. It isn't installed yet: the install command hadn't been run. Optional, since the desktop app does everything.
   - Owner said to leave the chat box's "WhatsApp buttons" line and the Services "Go further" cards as they are for now.
+  - GoHighLevel plan agreed. To avoid its complexity: build only the 4 automations plus the job board, start from a trades snapshot or pay a freelancer for the first one, use GHL's onboarding and HighLevel University, practise on Blueprint Workflows first, and go one step a day.
+  - Connecting Claude Code to GHL: (1) the built-in browser pane, with the owner signing in, for set-up screens; (2) GHL's own MCP server for data (contacts, pipeline, calendars, messages), not in the connector registry here, which needs a Private Integration key the owner adds themselves; (3) the API for custom bits later.
   - Everything is committed, **not pushed**.
 
 ## Next up
+- **Tomorrow (start here):**
+  1. **Owner:** sign up for the GHL free trial (Starter plan), set a day-12 reminder to keep or cancel, and book the onboarding call if one is offered.
+  2. **Owner:** create a sub-account for Blueprint Workflows.
+  3. **Together:** build the job board (pipeline: New lead → Quoted → Booked → Done), with Claude guiding screen by screen in the browser pane. The owner signs in; never handle their password.
+  4. Then, one a day: website form → pipeline, missed-call text-back, booking calendar and reminder, quote follow-up, review request, then save as a snapshot.
 - **Owner:** push in GitHub Desktop, then check the live site on a real phone, especially the animations, the chat box and the mini websites.
 - **Owner:** send the legal details for the privacy and terms placeholders: company name, number, registered office, ICO number, email provider and VAT status. Check the ICO register at ico.org.uk.
 - **Owner:** get the legal pages checked by someone qualified before taking on real clients.
