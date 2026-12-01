@@ -8,7 +8,7 @@
    ========================================================= */
 
 // Your business email. Change it here and every form updates.
-var BUSINESS_EMAIL = "hello@blueprintworkflows.co.uk";
+var BUSINESS_EMAIL = "iwan@blueprintworkflows.co.uk";
 
 /* ---------- 1. Phone menu ---------- */
 var header = document.querySelector(".site-header");

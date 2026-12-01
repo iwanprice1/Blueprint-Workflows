@@ -22,7 +22,7 @@ The site speaks as an agency ("we") everywhere. The only personal mention is one
 - **One business per trade, per area.** Clients work with us UK-wide, and we take only one business per trade in each area.
 
 ## Operating Context
-- Enquiries come in by phone (07375 796136), by email (hello@blueprintworkflows.co.uk; the domain isn't connected yet), and through a contact form that opens the visitor's email app. There's no server.
+- Enquiries come in by phone (07375 796136), by email (iwan@blueprintworkflows.co.uk), and through a contact form that opens the visitor's email app. There's no server.
 - Clients are expected to evaluate the business on mobile.
 
 ## Capabilities and Constraints

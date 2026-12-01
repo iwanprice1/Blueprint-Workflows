@@ -23,7 +23,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 ## Hard rules
 - **Never invent** testimonials, client names, results, awards, prices or contact details. Use clearly marked yellow placeholders instead (`.ph` / `.ph-text`, e.g. `[PRICE]`).
 - Never touch the Smith Roofing site in `/Users/iwanprice/Documents/practice /`.
-- Phone: 07375 796136 (`tel:+447375796136`). Email: hello@blueprintworkflows.co.uk. The domain isn't bought or connected yet, so the email doesn't work yet.
+- Phone: 07375 796136 (`tel:+447375796136`). Email: iwan@blueprintworkflows.co.uk (changed from hello@ on 1 Dec 2026, at the owner's request).
 
 ## Live site and publishing
 - Live URL: https://blueprintworkflows.co.uk (domain bought on GoDaddy 1 Dec 2026, in the owner's name, sole trader for now). DNS at GoDaddy: 4 A records @ → GitHub Pages IPs, CNAME www → iwanprice1.github.io. The `CNAME` file in the repo holds the domain. The old github.io link redirects.
@@ -178,6 +178,8 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - Bought blueprintworkflows.co.uk on GoDaddy and connected it to GitHub Pages. HTTPS is enforced, and the site is live at https://blueprintworkflows.co.uk.
   - Email: chose Google Workspace Business Starter (monthly), with the main user iwan@ and hello@ as an alias. Google was still verifying the account at the end of the day. The domain verification and MX records aren't done yet.
   - The GoDaddy connector here can't edit DNS (it only reads domains and does mailboxes). It also wasn't signed in yet.
+  - Site contact email changed to iwan@ everywhere (pages, forms, chat, legal pages).
+  - Terms section 11 now has an **optional £500 buy-out** (the owner's price): the client keeps the site, gets the files and the domain moved to their own account, then pays their own running costs, does their own edits and maintenance, and adds their own card to anything we were paying for. Cancelling without the buy-out is still allowed (so "no contract, cancel any time" stays true).
   - Added the domain, hosting and email steps for clients to the private set-up checklist. For client sites, use Netlify (real forms and redirects), not GitHub Pages.
 
 ## Next up
@@ -197,7 +199,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - the Services "Go further" cards use a template icon pattern (icon box stacked above each heading; the checker flags it);
   - the Pricing small-print cards still repeat "No contract / No hidden costs / No page limits".
 - Check the concept cards and the pricing calculator on a real phone after pushing. On phones the concept cards can't be dragged or scrolled by hand (on purpose).
-- The forms, chat call-back and email links all use hello@blueprintworkflows.co.uk, which won't work until the domain and email are set up.
+- The forms, chat call-back and email links all use iwan@blueprintworkflows.co.uk, which won't receive mail until the Google Workspace set-up is finished.
 - Tweak any headline the owner doesn't like (offer 3–4 options).
 - Owner to confirm the CRM tool (likely GoHighLevel) and start the trial on Blueprint Workflows' own leads.
 - Offered, not started: add a review page and a booking section to the roofer concept site, to show what Website + CRM looks like.
