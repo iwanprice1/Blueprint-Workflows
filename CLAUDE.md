@@ -179,7 +179,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - Email: chose Google Workspace Business Starter (monthly), with the main user iwan@ and hello@ as an alias. Google was still verifying the account at the end of the day. The domain verification and MX records aren't done yet.
   - The GoDaddy connector here can't edit DNS (it only reads domains and does mailboxes). It also wasn't signed in yet.
   - Site contact email changed to iwan@ everywhere (pages, forms, chat, legal pages).
-  - Terms section 11 now has an **optional £500 buy-out** (the owner's price): the client keeps the site, gets the files and the domain moved to their own account, then pays their own running costs, does their own edits and maintenance, and adds their own card to anything we were paying for. Cancelling without the buy-out is still allowed (so "no contract, cancel any time" stays true).
+  - Terms section 11 now has an **optional £500 buy-out** (the owner's price): the client keeps the site, gets the files and the domain moved to their own account, then pays their own running costs, does their own edits and maintenance, and adds their own card to anything we were paying for. It covers the website and domain only, never the CRM (owner, 1 Dec 2026). Cancelling without the buy-out is still allowed (so "no contract, cancel any time" stays true).
   - Added the domain, hosting and email steps for clients to the private set-up checklist. For client sites, use Netlify (real forms and redirects), not GitHub Pages.
 
 ## Next up
