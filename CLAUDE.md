@@ -181,11 +181,20 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - Site contact email changed to iwan@ everywhere (pages, forms, chat, legal pages).
   - Terms section 11 now has an **optional £500 buy-out** (the owner's price): the client keeps the site, gets the files and the domain moved to their own account, then pays their own running costs, does their own edits and maintenance, and adds their own card to anything we were paying for. It covers the website and domain only, never the CRM (owner, 1 Dec 2026). Cancelling without the buy-out is still allowed (so "no contract, cancel any time" stays true).
   - Added the domain, hosting and email steps for clients to the private set-up checklist. For client sites, use Netlify (real forms and redirects), not GitHub Pages.
+  - Client process agreed with the owner (it's in the checklist):
+    - **New domain:** buy it in our GoDaddy account with our email, with the client's business name as the owner.
+    - **Build:** build here, test on a Netlify link, then point the DNS at Netlify.
+    - **Email:** on the client's own card, with them as the admin.
+    - **Google Business Profile:** just add the web address.
+    - **Existing domain:** look up the registrar, nameservers and MX; get Delegate Access; screenshot the DNS; change only A and www; add redirects; check for a bundled domain, email or DNS at the old host and save old photos and text before cancelling.
+  - All of today's work is pushed and live (checked 1 Dec).
 
 ## Next up
-- **Email:** once Google finishes verifying, verify the domain (use GoDaddy auto-connect or a TXT record), make sure the MX records are Google's, add hello@ as an alias, then check DNS from here.
-- **Terms fix:** they say the domain is cancelled when a client leaves. That's fine for a domain we bought, but a domain the client already owned must not be cancelled (we just remove our access). Change this along with the sole-trader wording.
-- **Tomorrow (start here):**
+- **Next chat (start here):**
+  1. **Email:** once Google finishes verifying the account, verify the domain (GoDaddy auto-connect, or a TXT record), make sure the MX records are Google's, then check DNS from here (`dig MX blueprintworkflows.co.uk`). Send a test email to and from iwan@. A hello@ alias is optional now, since the site uses iwan@.
+  2. **Sole-trader wording:** change "limited company" on privacy.html and terms.html to "Iwan Price trading as Blueprint Workflows". Drop or adjust the [COMPANY NAME], [COMPANY NUMBER] and [REGISTERED OFFICE ADDRESS] placeholders. Still need: ICO number (a sole trader probably still pays the ICO fee), VAT status and email provider (now Google Workspace).
+  3. **Owner:** register as self-employed with HMRC.
+- **Then GHL:**
   1. **Owner:** sign up for the GHL free trial (Starter plan), set a day-12 reminder to keep or cancel, and book the onboarding call if one is offered.
   2. **Owner:** create a sub-account for Blueprint Workflows.
   3. **Together:** build the job board (pipeline: New lead → Quoted → Booked → Done), with Claude guiding screen by screen in the browser pane. The owner signs in; never handle their password.
@@ -205,4 +214,4 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 - Offered, not started: add a review page and a booking section to the roofer concept site, to show what Website + CRM looks like.
 - For real clients, use a proper form service (Netlify Forms, Formspree or the CRM's forms), not mailto.
 - Once real clients exist: add testimonials and case studies, and replace the concept designs.
-- Later: buy the domain, connect it (Netlify or GitHub Pages, A/CNAME records only and never touch MX), set up Google Search Console and a Google Business Profile.
+- Later (domain done 1 Dec): set up Google Search Console and a Google Business Profile.
