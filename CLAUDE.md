@@ -173,7 +173,16 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - Connecting Claude Code to GHL: (1) the built-in browser pane, with the owner signing in, for set-up screens; (2) GHL's own MCP server for data (contacts, pipeline, calendars, messages), not in the connector registry here, which needs a Private Integration key the owner adds themselves; (3) the API for custom bits later.
   - Everything is committed, **not pushed**.
 
+- **1 Dec 2026:**
+  - Owner is staying a **sole trader for now** (no Ltd yet: too much admin). The legal pages still say "limited company" and need changing to "Iwan Price trading as Blueprint Workflows".
+  - Bought blueprintworkflows.co.uk on GoDaddy and connected it to GitHub Pages. HTTPS is enforced, and the site is live at https://blueprintworkflows.co.uk.
+  - Email: chose Google Workspace Business Starter (monthly), with the main user iwan@ and hello@ as an alias. Google was still verifying the account at the end of the day. The domain verification and MX records aren't done yet.
+  - The GoDaddy connector here can't edit DNS (it only reads domains and does mailboxes). It also wasn't signed in yet.
+  - Added the domain, hosting and email steps for clients to the private set-up checklist. For client sites, use Netlify (real forms and redirects), not GitHub Pages.
+
 ## Next up
+- **Email:** once Google finishes verifying, verify the domain (use GoDaddy auto-connect or a TXT record), make sure the MX records are Google's, add hello@ as an alias, then check DNS from here.
+- **Terms fix:** they say the domain is cancelled when a client leaves. That's fine for a domain we bought, but a domain the client already owned must not be cancelled (we just remove our access). Change this along with the sole-trader wording.
 - **Tomorrow (start here):**
   1. **Owner:** sign up for the GHL free trial (Starter plan), set a day-12 reminder to keep or cancel, and book the onboarding call if one is offered.
   2. **Owner:** create a sub-account for Blueprint Workflows.
