@@ -26,7 +26,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 - Phone: 07375 796136 (`tel:+447375796136`). Email: hello@blueprintworkflows.co.uk. The domain isn't bought or connected yet, so the email doesn't work yet.
 
 ## Live site and publishing
-- Live URL: https://iwanprice1.github.io/Blueprint-Workflows/ (it's case-sensitive: capital B and W).
+- Live URL: https://blueprintworkflows.co.uk (domain bought on GoDaddy 1 Dec 2026, in the owner's name, sole trader for now). DNS at GoDaddy: 4 A records @ → GitHub Pages IPs, CNAME www → iwanprice1.github.io. The `CNAME` file in the repo holds the domain. The old github.io link redirects.
 - Repo: https://github.com/iwanprice1/Blueprint-Workflows, branch `main`. It's published by GitHub Pages from the root of `main`.
 - Workflow: Claude edits files here and commits → the owner opens **GitHub Desktop** and clicks **Push origin** → the site is live in 1–2 minutes. Claude can't push: there's no GitHub login in the terminal.
 - End commit messages with the Co-Authored-By line the session gives you.
