@@ -365,6 +365,24 @@
         ],
         "createdAt": "2026-11-29T22:17:35.819Z",
         "reason": "agent decided: L40 is the edge-to-edge scrolling services strip; words run off the screen edges on purpose, as on the home page"
+      },
+      {
+        "rule": "repeated-container-text",
+        "value": "*",
+        "files": [
+          "notes/logo-options.html"
+        ],
+        "createdAt": "2026-12-02T21:27:23.755Z",
+        "reason": "Claude: logo comparison sheet repeats the business name on purpose to show each lockup in different contexts"
+      },
+      {
+        "rule": "repeated-container-text",
+        "value": "*",
+        "files": [
+          "notes/logo-options-2.html"
+        ],
+        "createdAt": "2026-12-02T21:29:23.547Z",
+        "reason": "Claude: logo comparison sheet repeats the business name on purpose to show each lockup in different contexts"
       }
     ]
   }

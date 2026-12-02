@@ -59,6 +59,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   7. Chat box.
   8. Concept iframes: scales each phone-width concept page to fit its box, and pauses its auto-scroll when off screen.
   9. Pricing payback calculator (`RETAINER = 175`, change it here if the price changes).
+- **Logo (2 Dec 2026, owner chose "B: corner marks"):** stacked "Blueprint" over "WORKFLOWS" (mono, spaced to the same width via `--logo-track`), framed by two blue drawing corner marks with a yellow dot on the top-left corner. Pure HTML/CSS (`.logo`, `.logo-dot`, `.logo-t` in style.css), no box. Browser tab icon is `images/favicon.svg`. The owner disliked boxed/app-tile logos and the first two rounds of options; the option pages are in `notes/logo-*.html`.
 - **Blueprint look** (CSS section 13b and JS section 5), chosen by the owner on 28 Nov 2026. It replaced the old aurora, orbs and particles.
   - **Background motion (28 Nov 2026, owner asked for more):** a slowly drifting blue light, marching dashed construction lines, small yellow dots travelling along them, a faint scan line sweeping down, and sketches (floor plan, roof, stair, dimension, compass) that draw in and fade at the screen edges. It's lighter on phones and all of it is off for reduced motion.
   - **Background:** drawing-sheet border with zone ticks, a few dashed construction lines, and drafting symbols (north arrow, section mark, scale bar, dimension) that drift slightly on scroll. Also a vignette and grain. **No full grid**: the owner doesn't want a "gridded screen".
@@ -188,6 +189,9 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
     - **Google Business Profile:** just add the web address.
     - **Existing domain:** look up the registrar, nameservers and MX; get Delegate Access; screenshot the DNS; change only A and www; add redirects; check for a bundled domain, email or DNS at the old host and save old photos and text before cancelling.
   - All of today's work is pushed and live (checked 1 Dec).
+- **2 Dec 2026:**
+  - Google Workspace email is live (iwan@); all records checked.
+  - New logo on all 8 pages (header and footer) plus a favicon, after three rounds of options. Committed, not pushed.
 
 ## Next up
 - **Next chat (start here):**

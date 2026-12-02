@@ -98,8 +98,15 @@ p  { margin: 0 0 1em; }
   border-bottom: 1px solid var(--line);
 }
 .nav-bar { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; }
-.logo { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; min-height: var(--tap); }
-.logo svg { width: 34px; height: 34px; }
+/* Logo (chosen 2 Dec 2026): stacked name framed by two drawing corner marks, yellow dot on the top-left corner */
+.logo { position: relative; display: inline-flex; align-items: center; padding: 5px 11px 6px 10px; color: var(--text); text-decoration: none; font-family: var(--font-head); min-height: var(--tap); }
+.logo::before, .logo::after { content: ""; position: absolute; width: 12px; height: 12px; border: 0 solid var(--blue); }
+.logo::before { left: 0; top: 0; border-width: 2px 0 0 2px; }
+.logo::after { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
+.logo-dot { position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); }
+.logo-t { display: grid; justify-items: start; }
+.logo-t b { font-size: 1.5rem; font-weight: 700; letter-spacing: -.04em; line-height: .9; }
+.logo-t span { font-family: var(--font-mono); font-weight: 600; font-size: .865rem; line-height: 1; text-transform: uppercase; color: var(--blue); margin-top: 5px; letter-spacing: var(--logo-track, .218em); margin-right: calc(-1 * var(--logo-track, .218em)); }
 .nav-links { display: none; }
 .nav-call { display: none; }
 .menu-btn {
