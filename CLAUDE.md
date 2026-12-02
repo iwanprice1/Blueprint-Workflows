@@ -191,11 +191,17 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - All of today's work is pushed and live (checked 1 Dec).
 - **2 Dec 2026:**
   - Google Workspace email is live (iwan@); all records checked.
-  - New logo on all 8 pages (header and footer) plus a favicon, after three rounds of options. Committed, not pushed.
+  - New logo on all 8 pages (header and footer) plus a favicon, after three rounds of options. The owner picked "B: corner marks" (see "Logo" above).
+  - Email branding:
+    - **Profile picture:** redrawn to fit Google's round crop (`images/profile-picture.png`/`.jpg`). The owner couldn't set it on myaccount ("managed by your organisation"), so it's set in admin.google.com → Directory → Users. It shows on the account but not yet on received emails. Wait up to 48h; Outlook and Apple Mail never show it anyway.
+    - **Gmail signature:** works. The navy B icon (`images/email-signature-icon.png`, hosted on the site), a blue line, then the name, "Blueprint Workflows", phone and website. The copy-paste source is `notes/email-signature.html`. The fix was that the "Signature defaults" were set to "No signature"; they're now "Main".
+  - Logo kit: one file per upload spot, at the right size: `notes/brand-kit/` (PNG) and `~/Documents/Blueprint Workflows Logos/` (JPEG). These are: 1 Google profile 512², 2 Gmail logo 320×132 (Google needs PNG/GIF for this one), 3 signature 440×150, 4 Google Business logo 720², 5 Google Business cover 1024×576 ("Websites for UK trades"), and 6/7 logo on white/navy 1200×400 for GHL and documents. To edit the logo, ask Claude, who re-renders all the sizes from the design. Don't edit the images directly.
+  - The owner committed stray copies of `email-signature-logo.png`, `profile-picture.png` and `profile-picture.jpg` at the repo root (commits "logo"). They're harmless, but ask before deleting them.
+  - Everything is pushed and live.
 
 ## Next up
 - **Next chat (start here):**
-  1. **Email (done 2 Dec 2026):** iwan@ works in Google Workspace. GoDaddy set all the records itself: Google MX (smtp.google.com), domain verification, SPF (via GoDaddy's include, which points at _spf.google.com), DKIM and DMARC (quarantine). All were checked from here. Optional: add a hello@ alias.
+  1. **Email is done** (2 Dec): Workspace, DNS records, signature and profile photo. Check that the profile photo shows on received emails by about 4 Dec. Optional: upload `2-gmail-logo-320x132.png` in admin → Account settings → Personalisation, and add a hello@ alias.
   2. **Sole-trader wording:** change "limited company" on privacy.html and terms.html to "Iwan Price trading as Blueprint Workflows". Drop or adjust the [COMPANY NAME], [COMPANY NUMBER] and [REGISTERED OFFICE ADDRESS] placeholders. Still need: ICO number (a sole trader probably still pays the ICO fee), VAT status and email provider (now Google Workspace).
   3. **Owner:** register as self-employed with HMRC.
 - **Then GHL:**
@@ -203,7 +209,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   2. **Owner:** create a sub-account for Blueprint Workflows.
   3. **Together:** build the job board (pipeline: New lead → Quoted → Booked → Done), with Claude guiding screen by screen in the browser pane. The owner signs in; never handle their password.
   4. Then, one a day: website form → pipeline, missed-call text-back, booking calendar and reminder, quote follow-up, review request, then save as a snapshot.
-- **Owner:** push in GitHub Desktop, then check the live site on a real phone, especially the animations, the chat box and the mini websites.
+- **Owner:** check the live site on a real phone, especially the new logo, the animations, the chat box and the mini websites.
 - **Owner:** send the legal details for the privacy and terms placeholders: company name, number, registered office, ICO number, email provider and VAT status. Check the ICO register at ico.org.uk.
 - **Owner:** get the legal pages checked by someone qualified before taking on real clients.
 - Still open from the critique:
@@ -212,10 +218,10 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - the Services "Go further" cards use a template icon pattern (icon box stacked above each heading; the checker flags it);
   - the Pricing small-print cards still repeat "No contract / No hidden costs / No page limits".
 - Check the concept cards and the pricing calculator on a real phone after pushing. On phones the concept cards can't be dragged or scrolled by hand (on purpose).
-- The forms, chat call-back and email links all use iwan@blueprintworkflows.co.uk, which won't receive mail until the Google Workspace set-up is finished.
+- The forms, chat call-back and email links all use iwan@blueprintworkflows.co.uk, which works now (2 Dec).
 - Tweak any headline the owner doesn't like (offer 3–4 options).
 - Owner to confirm the CRM tool (likely GoHighLevel) and start the trial on Blueprint Workflows' own leads.
 - Offered, not started: add a review page and a booking section to the roofer concept site, to show what Website + CRM looks like.
 - For real clients, use a proper form service (Netlify Forms, Formspree or the CRM's forms), not mailto.
 - Once real clients exist: add testimonials and case studies, and replace the concept designs.
-- Later (domain done 1 Dec): set up Google Search Console and a Google Business Profile.
+- **Soon (recommended next after the legal wording):** Google Search Console (10 minutes), then a Google Business Profile with the address hidden (the logo and cover are ready in the logo kit).
