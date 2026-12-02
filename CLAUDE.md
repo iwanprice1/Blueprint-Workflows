@@ -191,7 +191,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
 
 ## Next up
 - **Next chat (start here):**
-  1. **Email:** once Google finishes verifying the account, verify the domain (GoDaddy auto-connect, or a TXT record), make sure the MX records are Google's, then check DNS from here (`dig MX blueprintworkflows.co.uk`). Send a test email to and from iwan@. A hello@ alias is optional now, since the site uses iwan@.
+  1. **Email (done 2 Dec 2026):** iwan@ works in Google Workspace. GoDaddy set all the records itself: Google MX (smtp.google.com), domain verification, SPF (via GoDaddy's include, which points at _spf.google.com), DKIM and DMARC (quarantine). All were checked from here. Optional: add a hello@ alias.
   2. **Sole-trader wording:** change "limited company" on privacy.html and terms.html to "Iwan Price trading as Blueprint Workflows". Drop or adjust the [COMPANY NAME], [COMPANY NUMBER] and [REGISTERED OFFICE ADDRESS] placeholders. Still need: ICO number (a sole trader probably still pays the ICO fee), VAT status and email provider (now Google Workspace).
   3. **Owner:** register as self-employed with HMRC.
 - **Then GHL:**
