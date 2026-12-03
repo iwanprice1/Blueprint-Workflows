@@ -59,6 +59,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   7. Chat box.
   8. Concept iframes: scales each phone-width concept page to fit its box, and pauses its auto-scroll when off screen.
   9. Pricing payback calculator (`RETAINER = 175`, change it here if the price changes).
+  10. Cookie banner and settings (3 Dec 2026). Nothing loads until the visitor agrees. Paste IDs into `CONSENT` at the top of the section to switch on Google Analytics, Google Ads, the Meta pixel and the GHL chat; blank = off. A GHL booking calendar goes in as `<iframe data-consent="functional" data-src="...">` and stays blocked until allowed. Every footer has a "Cookie settings" link (`data-cookie-settings`). Privacy section 10 lists the cookies; update it if a tool is added. CSS section 28.
 - **Logo (2 Dec 2026, owner chose "B: corner marks"):** stacked "Blueprint" over "WORKFLOWS" (mono, spaced to the same width via `--logo-track`), framed by two blue drawing corner marks with a yellow dot on the top-left corner. Pure HTML/CSS (`.logo`, `.logo-dot`, `.logo-t` in style.css), no box. Browser tab icon is `images/favicon.svg`. Email images (rendered from the same design): `images/email-signature-logo.png` (440×150, for the Gmail signature, linked from the live site), `images/gmail-logo.png` (320×132, Workspace custom logo) and `images/profile-picture.png` (512×512, Google profile photo). The owner disliked boxed/app-tile logos and the first two rounds of options; the option pages are in `notes/logo-*.html`.
 - **Blueprint look** (CSS section 13b and JS section 5), chosen by the owner on 28 Nov 2026. It replaced the old aurora, orbs and particles.
   - **Background motion (28 Nov 2026, owner asked for more):** a slowly drifting blue light, marching dashed construction lines, small yellow dots travelling along them, a faint scan line sweeping down, and sketches (floor plan, roof, stair, dimension, compass) that draw in and fade at the screen edges. It's lighter on phones and all of it is off for reduced motion.
@@ -199,11 +200,17 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - The owner committed stray copies of `email-signature-logo.png`, `profile-picture.png` and `profile-picture.jpg` at the repo root (commits "logo"). They're harmless, but ask before deleting them.
   - Everything is pushed and live.
 
+- **3 Dec 2026:**
+  - Talked through UK laws (UK GDPR, PECR, ICO fee, E-Commerce Regs needing a geographic address, business-name rules, DMCC Act). Owner to do: ICO fee self-assessment, get a virtual business address, then Claude fixes the legal pages.
+  - Owner will use Google Analytics, the GHL chat widget, a GHL booking calendar and an ads pixel, so we built our own cookie banner (Accept all / Reject all / Choose), a "Cookie settings" link in all 8 footers, and rewrote privacy section 10 with the cookie list. All tool IDs are blank, so nothing tracks yet. The GHL cookie names are a yellow placeholder.
+
 ## Next up
 - **Next chat (start here):**
   1. **Email is done** (2 Dec): Workspace, DNS records, signature and profile photo. Check that the profile photo shows on received emails by about 4 Dec. Optional: upload `2-gmail-logo-320x132.png` in admin → Account settings → Personalisation, and add a hello@ alias.
   2. **Sole-trader wording:** change "limited company" on privacy.html and terms.html to "Iwan Price trading as Blueprint Workflows". Drop or adjust the [COMPANY NAME], [COMPANY NUMBER] and [REGISTERED OFFICE ADDRESS] placeholders. Still need: ICO number (a sole trader probably still pays the ICO fee), VAT status and email provider (now Google Workspace).
   3. **Owner:** register as self-employed with HMRC.
+  4. **Owner:** do the ICO fee self-assessment (ico.org.uk) and get a virtual business address (the E-Commerce Regs need a geographic address on the site). Then Claude adds both to the legal pages.
+  5. **Cookies:** when each tool is ready, paste its ID into `CONSENT` in js/main.js, and fill the GHL cookie names in privacy section 10.
 - **Then GHL:**
   1. **Owner:** sign up for the GHL free trial (Starter plan), set a day-12 reminder to keep or cancel, and book the onboarding call if one is offered.
   2. **Owner:** create a sub-account for Blueprint Workflows.

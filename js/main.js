@@ -382,3 +382,166 @@ function roiText(jobValue) {
   update();
 })();
 
+
+/* ---------- 10. Cookie banner and settings ----------
+   UK rules (PECR + UK GDPR): nothing that sets cookies loads until the
+   visitor says yes. "Reject all" is as easy as "Accept all", and the
+   "Cookie settings" link in every footer lets them change their mind.
+
+   To switch a tool on, paste its ID below. Leave it blank and it never loads.
+   The visitor's choice is kept in localStorage ("bw-consent") for 6 months. */
+var CONSENT = {
+  GA_ID: "",            // Google Analytics 4, e.g. "G-XXXXXXXXXX"           (Analytics)
+  GOOGLE_ADS_ID: "",    // Google Ads, e.g. "AW-123456789"                   (Marketing)
+  META_PIXEL_ID: "",    // Meta / Facebook pixel, e.g. "123456789012345"     (Marketing)
+  GHL_CHAT_ID: ""       // GoHighLevel chat widget ID (from its embed code) (Functional)
+};
+// GHL booking calendar: add it to any page as
+//   <iframe data-consent="functional" data-src="https://YOUR-GHL-BOOKING-LINK" title="Book a call"></iframe>
+// It only loads once the visitor allows functional cookies; until then it shows a button to allow them.
+
+(function () {
+  if (window.self !== window.top) return; // never inside the concept-site previews
+  var KEY = "bw-consent", MAX_AGE = 183 * 24 * 3600 * 1000; // about 6 months
+  var CATS = [
+    { id: "functional", name: "Functional", text: "Lets our live chat and booking calendar work (run by our CRM provider)." },
+    { id: "analytics", name: "Analytics", text: "Helps us see how many people visit and which pages they use, so we can improve the site (Google Analytics)." },
+    { id: "marketing", name: "Marketing", text: "Lets us measure our adverts and show them to people who've visited (Google Ads, Meta)." }
+  ];
+
+  function read() {
+    try {
+      var c = JSON.parse(localStorage.getItem(KEY));
+      if (c && Date.now() - c.t < MAX_AGE) return c;
+    } catch (e) {}
+    return null;
+  }
+  function save(choice) {
+    var old = read();
+    choice.t = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) {}
+    // Something was switched off: reload so its scripts stop, and clear its cookies.
+    var turnedOff = old && CATS.some(function (c) { return old[c.id] && !choice[c.id]; });
+    if (turnedOff) { clearCookies(); location.reload(); return; }
+    apply(choice);
+  }
+  function clearCookies() {
+    var host = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").forEach(function (c) {
+      var name = c.split("=")[0].trim();
+      if (!/^(_ga|_gid|_gat|_gcl|_fbp|_fbc)/.test(name)) return;
+      [host, "." + host, ""].forEach(function (d) {
+        document.cookie = name + "=; Max-Age=0; path=/" + (d ? "; domain=" + d : "");
+      });
+    });
+  }
+  function addScript(src, attrs) {
+    var s = document.createElement("script");
+    s.async = true; s.src = src;
+    for (var k in attrs || {}) s.setAttribute(k, attrs[k]);
+    document.head.appendChild(s);
+  }
+  var loaded = {};
+  function apply(c) {
+    if ((c.analytics && CONSENT.GA_ID) || (c.marketing && CONSENT.GOOGLE_ADS_ID)) {
+      if (!loaded.gtag) {
+        loaded.gtag = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag("js", new Date());
+        addScript("https://www.googletagmanager.com/gtag/js?id=" + (CONSENT.GA_ID || CONSENT.GOOGLE_ADS_ID));
+      }
+      if (c.analytics && CONSENT.GA_ID && !loaded.ga) { loaded.ga = true; gtag("config", CONSENT.GA_ID); }
+      if (c.marketing && CONSENT.GOOGLE_ADS_ID && !loaded.ads) { loaded.ads = true; gtag("config", CONSENT.GOOGLE_ADS_ID); }
+    }
+    if (c.marketing && CONSENT.META_PIXEL_ID && !loaded.meta) {
+      loaded.meta = true;
+      var f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
+      if (!window._fbq) window._fbq = f;
+      f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
+      addScript("https://connect.facebook.net/en_US/fbevents.js");
+      fbq("init", CONSENT.META_PIXEL_ID); fbq("track", "PageView");
+    }
+    if (c.functional && CONSENT.GHL_CHAT_ID && !loaded.chat) {
+      loaded.chat = true;
+      addScript("https://widgets.leadconnectorhq.com/loader.js", {
+        "data-resources-url": "https://widgets.leadconnectorhq.com/chat-widget/loader.js",
+        "data-widget-id": CONSENT.GHL_CHAT_ID
+      });
+    }
+    document.querySelectorAll('iframe[data-consent]').forEach(function (f) {
+      var ok = c[f.getAttribute("data-consent")];
+      var note = f.previousElementSibling && f.previousElementSibling.classList.contains("consent-note") ? f.previousElementSibling : null;
+      if (ok) { if (!f.src) f.src = f.getAttribute("data-src"); f.hidden = false; if (note) note.remove(); }
+      else {
+        f.hidden = true;
+        if (!note) {
+          note = document.createElement("div");
+          note.className = "consent-note panel";
+          note.innerHTML = "<p>This calendar is run by our CRM provider and uses cookies. Allow functional cookies to see it, or call us on <a href=\"tel:+447375796136\">07375 796136</a>.</p>" +
+            '<button class="btn btn-primary" type="button">Allow and show calendar</button>';
+          note.querySelector("button").addEventListener("click", function () {
+            var now = read() || {}; now.functional = true; close(); save(now);
+          });
+          f.parentNode.insertBefore(note, f);
+        }
+      }
+    });
+  }
+
+  // The banner
+  var box = document.createElement("section");
+  box.className = "cookie";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-label", "Cookie choices");
+  box.hidden = true;
+  box.innerHTML =
+    '<h2 class="cookie-h">Your cookie choices</h2>' +
+    '<p>We use cookies to run our live chat and booking calendar, to see how people use this site, and to measure our adverts. We only use them if you say yes. <a href="privacy.html#s10">Read more</a></p>' +
+    '<div class="cookie-opts" hidden>' +
+      CATS.map(function (c) {
+        return '<label class="cookie-opt"><input type="checkbox" data-cat="' + c.id + '"><span><b>' + c.name + '</b>' + c.text + '</span></label>';
+      }).join("") +
+      '<p class="cookie-must"><b>Essential</b> Always on. Remembers your cookie choice and whether you closed the chat welcome. No tracking.</p>' +
+    '</div>' +
+    '<div class="cookie-btns">' +
+      '<button class="btn btn-ghost" type="button" data-act="reject">Reject all</button>' +
+      '<button class="btn btn-ghost" type="button" data-act="accept">Accept all</button>' +
+      '<button class="cookie-choose" type="button" data-act="choose">Choose cookies</button>' +
+      '<button class="btn btn-primary" type="button" data-act="save" hidden>Save my choices</button>' +
+    '</div>';
+  document.body.appendChild(box);
+
+  var opts = box.querySelector(".cookie-opts");
+  function open(showOpts) {
+    var c = read() || {};
+    box.querySelectorAll("[data-cat]").forEach(function (i) { i.checked = !!c[i.getAttribute("data-cat")]; });
+    opts.hidden = !showOpts;
+    box.querySelector('[data-act="choose"]').hidden = showOpts;
+    box.querySelector('[data-act="save"]').hidden = !showOpts;
+    box.hidden = false;
+    document.documentElement.classList.add("cookie-open");
+  }
+  function close() { box.hidden = true; document.documentElement.classList.remove("cookie-open"); }
+  function all(v) { var c = {}; CATS.forEach(function (x) { c[x.id] = v; }); return c; }
+
+  box.addEventListener("click", function (e) {
+    var act = e.target.getAttribute && e.target.getAttribute("data-act");
+    if (!act) return;
+    if (act === "choose") { open(true); box.querySelector("[data-cat]").focus(); return; }
+    var c = act === "accept" ? all(true) : act === "reject" ? all(false) : {};
+    if (act === "save") box.querySelectorAll("[data-cat]").forEach(function (i) { c[i.getAttribute("data-cat")] = i.checked; });
+    close();
+    save(c);
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-cookie-settings]");
+    if (!a) return;
+    e.preventDefault();
+    open(true);
+    box.querySelector("[data-cat]").focus();
+  });
+
+  var choice = read();
+  if (choice) apply(choice); else { apply(all(false)); open(false); }
+})();

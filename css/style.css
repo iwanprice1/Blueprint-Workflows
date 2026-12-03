@@ -985,3 +985,34 @@ p, li { text-wrap: pretty; }
   .roi-op { transform: none; }
 }
 
+
+/* ---------- 28. Cookie banner (JS section 10) ----------
+   Bottom left on desktop (the chat sits bottom right); full width over the
+   call bar on phones. Reject and Accept are styled the same on purpose. */
+.cookie {
+  position: fixed; z-index: 80; left: 12px; right: 12px; bottom: calc(84px + env(safe-area-inset-bottom));
+  max-height: calc(100vh - 100px); overflow-y: auto;
+  padding: 18px; border-radius: 16px; border: 1px solid rgba(77,163,255,.3); background: var(--navy-2);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.85); font-size: .95rem;
+}
+.cookie[hidden] { display: none; }
+.cookie p { margin: 0 0 12px; color: var(--muted); }
+.cookie a { color: var(--blue); }
+.cookie-h { font-size: 1.15rem; margin: 0 0 8px; }
+.cookie-opts { display: grid; gap: 8px; margin-bottom: 12px; }
+.cookie-opts[hidden] { display: none; }
+.cookie-opt { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--card); cursor: pointer; }
+.cookie-opt input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--blue); }
+.cookie-opt span, .cookie-must { font-size: .88rem; color: var(--muted); }
+.cookie-opt b, .cookie-must b { display: block; color: var(--text); font-size: .95rem; }
+.cookie-must { padding: 0 12px; margin: 0; }
+.cookie-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cookie-btns .btn { width: 100%; min-height: 48px; padding: 10px 12px; }
+.cookie-btns [hidden] { display: none; }
+.cookie-btns .btn-primary { grid-column: 1 / -1; }
+.cookie-choose { grid-column: 1 / -1; min-height: 44px; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cookie-open .chat { display: none; }
+@media (min-width: 600px) { .cookie { left: 24px; right: auto; width: 420px; } }
+@media (min-width: 1100px) { .cookie { bottom: 24px; max-height: calc(100vh - 48px); } }
+.consent-note { padding: 20px; }
+.consent-note p { margin-top: 0; }
