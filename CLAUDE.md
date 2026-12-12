@@ -204,6 +204,19 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - Talked through UK laws (UK GDPR, PECR, ICO fee, E-Commerce Regs needing a geographic address, business-name rules, DMCC Act). Owner to do: ICO fee self-assessment, get a virtual business address, then Claude fixes the legal pages.
   - Owner will use Google Analytics, the GHL chat widget, a GHL booking calendar and an ads pixel, so we built our own cookie banner (Accept all / Reject all / Choose), a "Cookie settings" link in all 8 footers, and rewrote privacy section 10 with the cookie list. All tool IDs are blank, so nothing tracks yet. The GHL cookie names are a yellow placeholder.
 
+- **4–12 Dec 2026 (no site changes):**
+  - **ICO:** web design needs the ICO fee (about £52 a year). Advice: stay a sole trader and register with the ICO now, before the first client.
+  - **Cold email:** the owner picked "Option A" ("I looked at your site"). Emails 1–3, the "thing I noticed" red-flag list and the rules are in `notes/outreach/cold-email-option-a.md` (private). Cold email only to Ltd companies (PECR), always with an opt-out.
+  - **Outreach process:** Claude gives the owner **10 leads at a time** as a CSV (first_name, company_name, email, phone, website, website_observation, tags). The full opening line goes in website_observation, and the owner sends them in GHL. No drip-finder workflow. An optional lead-finder script is offered, but it needs Google Places and Companies House keys that the owner pastes in themselves.
+  - **Cold domain:** the owner doesn't want the main domain touched at all. Plan: a lookalike domain (top pick **getblueprintworkflows.co.uk**, then tryblueprintworkflows.co.uk; buy the .com only to protect the brand; no hyphens), at most 5 inboxes per domain and 30 emails per inbox per day. Start with 1 domain and 2 inboxes, with a separate Google Workspace (not GoDaddy's Microsoft 365). Warm up at 10, then 20, then 30 a day. Use a separate GHL sub-account, "Blueprint Workflows – Outreach". Interested replies move to iwan@. **Not bought yet.**
+  - **GHL email (main sub-account):**
+    - **Never** add GHL/Mailgun MX, SPF or DMARC on `@` of blueprintworkflows.co.uk, because it would break Google email. The owner deleted the root-domain entry in GHL.
+    - **Manual emails** use the Gmail two-way sync (user profile, "Send from that address" and "Sync the mailbox to conversations"), so they send from iwan@ and replies land in GHL. **Works** (tested).
+    - **Automated emails:** the plan is to re-add `hello.blueprintworkflows.co.uk` as the LC Email dedicated domain (From iwan@hello…, Reply-to iwan@). Its DNS records still exist at GoDaddy, so don't delete them. A DKIM record at `smtp._domainkey.hello` may still need adding.
+  - **GHL workflow:** the cold-outreach workflow uses Settings → Stop on response, not an If/Else. A separate "Cold outreach – replies" workflow (trigger Customer Replied, Email channel, tag cold-outreach) creates an opportunity in Sales at New Lead and sends an internal notification. Handle "no thanks" by setting DND by hand.
+  - **GHL "Demo call" calendar:** made for calls agreed on the phone. It's being set up with Google Meet as the location (Zoom optional, but the free plan stops at 40 minutes), confirmation emails to the contact and to Iwan, and reminders 24h and 1h before. Put `{{appointment.meeting_location}}` in the email templates so the join link shows. The first test had **no join link**. Fixes were given; retest not confirmed.
+  - Talked through: inbound lead ideas, a plain one-line description of what we sell, payment processors and Loom.
+
 ## Next up
 - **Next chat (start here):**
   1. **Email is done** (2 Dec): Workspace, DNS records, signature and profile photo. Check that the profile photo shows on received emails by about 4 Dec. Optional: upload `2-gmail-logo-320x132.png` in admin → Account settings → Personalisation, and add a hello@ alias.
@@ -211,9 +224,12 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   3. **Owner:** register as self-employed with HMRC.
   4. **Owner:** do the ICO fee self-assessment (ico.org.uk) and get a virtual business address (the E-Commerce Regs need a geographic address on the site). Then Claude adds both to the legal pages.
   5. **Cookies:** when each tool is ready, paste its ID into `CONSENT` in js/main.js, and fill the GHL cookie names in privacy section 10.
-- **Then GHL:**
-  1. **Owner:** sign up for the GHL free trial (Starter plan), set a day-12 reminder to keep or cancel, and book the onboarding call if one is offered.
-  2. **Owner:** create a sub-account for Blueprint Workflows.
+- **GHL and outreach (now):**
+  1. **Demo call calendar:** make a new test booking and check that the confirmation has a Meet (or Zoom) link and that the 24h reminder sends.
+  2. Re-add `hello.blueprintworkflows.co.uk` in GHL Email Services for automated emails, and send Claude a screenshot of any unverified record.
+  3. **Owner:** buy the cold domain (getblueprintworkflows.co.uk), set up its Google Workspace with 2 inboxes, and create the "Blueprint Workflows – Outreach" sub-account. Claude then guides the DNS and warm-up.
+  4. Claude gives the first 10 leads as a CSV when the owner asks.
+- **Then GHL (the GHL trial and the Blueprint Workflows sub-account are already set up):**
   3. **Together:** build the job board (pipeline: New lead → Quoted → Booked → Done), with Claude guiding screen by screen in the browser pane. The owner signs in; never handle their password.
   4. Then, one a day: website form → pipeline, missed-call text-back, booking calendar and reminder, quote follow-up, review request, then save as a snapshot.
 - **Owner:** check the live site on a real phone, especially the new logo, the animations, the chat box and the mini websites.
