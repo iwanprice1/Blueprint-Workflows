@@ -239,7 +239,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   5. **Cookies:** when each tool is ready, paste its ID into `CONSENT` in js/main.js, and fill the GHL cookie names in privacy section 10.
 - **Outreach (start here next chat, 14 Dec):**
   1. ~~Reply test~~ and 2. ~~DKIM "Authenticating email"~~: **both done** (owner, 13 Dec).
-  3. **Warm-up:** owner picks a tool and connects hello@. Day 1 of warm-up = the day it's connected; no cold email for 2 weeks.
+  3. **Warm-up:** owner chose **Mailreach** (13 Dec); connect hello@ and switch it on. Day 1 of warm-up = the day it's connected; no cold email for 2 weeks.
   4. **Outreach signature** in hello@ Gmail: text only, no links or images.
   5. Optional: Postmaster Tools, mail-tester.com check, delete the test contacts, delete the pending passkey on iwan@.
   6. **While warming up, build in Outreach (logged in as hello@):** custom field "Website observation" (multi-line), Sales pipeline (New Lead → Call booked → Demo done → Won → Lost), tag `cold-outreach`, then the two workflows (emails 1–3 with Stop on response; "Cold outreach – replies"). Test that a **workflow** email also goes out through Google (check mailed-by), not msgsndrs.
