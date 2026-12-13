@@ -217,6 +217,19 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - **GHL "Demo call" calendar:** made for calls agreed on the phone. It's being set up with Google Meet as the location (Zoom optional, but the free plan stops at 40 minutes), confirmation emails to the contact and to Iwan, and reminders 24h and 1h before. Put `{{appointment.meeting_location}}` in the email templates so the join link shows. The first test had **no join link**. Fixes were given; retest not confirmed.
   - Talked through: inbound lead ideas, a plain one-line description of what we sell, payment processors and Loom.
 
+- **12–13 Dec 2026 (outreach set-up, no site changes):**
+  - **Cold domain bought: `blueprintworkflows.uk`** (GoDaddy), instead of getblueprintworkflows.co.uk. It forwards (301) to https://blueprintworkflows.co.uk (tested).
+  - **Separate Google Workspace** for it. First inbox **hello@blueprintworkflows.uk**. Recovery contact is the owner's personal email, not the main domain. A second person-named inbox (iwan@blueprintworkflows.uk) is optional, for later.
+  - **DNS on blueprintworkflows.uk (checked by Claude, all correct):** MX smtp.google.com (priority 1); SPF via GoDaddy's SPF manager (`@` includes `dc-bdaca08905._spfm`, which includes `_spf.google.com`); DKIM `google._domainkey`; DMARC `p=quarantine` with reports to GoDaddy (left as is). The main domain was not touched.
+  - **GHL sub-account "Blueprint Workflows – Outreach"** created (location id `r2MHCLWmq9Ke1lxGMHEU`).
+  - **Mailgun / LC Email was turned down for outreach.** GHL's Ask AI kept pushing a dedicated sending domain on blueprintworkflows.uk. We said no: it sends from GHL's shared servers (wasting the Google warm-up), GHL's rules don't suit cold email, and its MX records would break the hello@ inbox. **Never add Mailgun MX on blueprintworkflows.uk.**
+  - **How sending works (tested, works):** outreach has its **own GHL user, hello@blueprintworkflows.uk** (Account type, Admin, Outreach sub-account only). Its Gmail is connected under **Settings → My Profile → Email and conversations → Email two way sync** (this is the place, not Settings → Integrations → Google Marketplace, which is only Drive/Sheets). Test 4 arrived from hello@blueprintworkflows.uk, mailed-by and signed-by blueprintworkflows.uk.
+    - Before that, emails sent while logged in as iwan@ went out through the main iwan@ Gmail, and emails from the hello@ user with no sync went via GHL's shared `mail.msgsndrs.org`. Both wrong.
+  - **Rule:** outreach = a separate "Outreach" Chrome profile, logged in to GHL as **hello@**. Main business = normal Chrome, logged in as **iwan@**. Never send email from the iwan@ login inside Outreach.
+  - **Google sign-in trouble:** passkeys caused a loop (clicking "Approve passkey" switched to the iwan@ account). A pending passkey on the main iwan@ account is waiting 6 days; the owner can delete it in myaccount → Security → Passkeys. For "We couldn't verify it's you" on hello@: admin.google.com (new Workspace) → Directory → Users → hello → Security → Login challenge → Turn off for 10 mins.
+  - **No links in cold emails**, including the signature (no website, no hosted logo image). Outreach signature: "Iwan Price / Blueprint Workflows · 07375 796136". Send the website link only after an interested reply.
+  - **Warm-up plan given:** a warm-up tool (Instantly, Mailreach, Lemwarm or Warmup Inbox; owner to pick), always on. Weeks 1–2: no cold email. Week 3: 10 a day, week 4: 20, then 30 per inbox max. Plain text, weekdays, bounces under 2%. Also Google Postmaster Tools (postmaster.google.com, verify with a TXT record) and a mail-tester.com check (aim 9/10+).
+
 ## Next up
 - **Next chat (start here):**
   1. **Email is done** (2 Dec): Workspace, DNS records, signature and profile photo. Check that the profile photo shows on received emails by about 4 Dec. Optional: upload `2-gmail-logo-320x132.png` in admin → Account settings → Personalisation, and add a hello@ alias.
@@ -224,11 +237,18 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   3. **Owner:** register as self-employed with HMRC.
   4. **Owner:** do the ICO fee self-assessment (ico.org.uk) and get a virtual business address (the E-Commerce Regs need a geographic address on the site). Then Claude adds both to the legal pages.
   5. **Cookies:** when each tool is ready, paste its ID into `CONSENT` in js/main.js, and fill the GHL cookie names in privacy section 10.
-- **GHL and outreach (now):**
+- **Outreach (start here next chat, 14 Dec):**
+  1. **Reply test:** reply to Test 4 from the personal email and check it lands in Outreach → Conversations (as hello@).
+  2. **DKIM:** in the new Workspace's admin.google.com → Apps → Google Workspace → Gmail → Authenticate email, check blueprintworkflows.uk says "Authenticating email" (click Start authentication if not).
+  3. **Warm-up:** owner picks a tool and connects hello@. Day 1 of warm-up = the day it's connected; no cold email for 2 weeks.
+  4. **Outreach signature** in hello@ Gmail: text only, no links or images.
+  5. Optional: Postmaster Tools, mail-tester.com check, delete the test contacts, delete the pending passkey on iwan@.
+  6. **While warming up, build in Outreach (logged in as hello@):** custom field "Website observation" (multi-line), Sales pipeline (New Lead → Call booked → Demo done → Won → Lost), tag `cold-outreach`, then the two workflows (emails 1–3 with Stop on response; "Cold outreach – replies"). Test that a **workflow** email also goes out through Google (check mailed-by), not msgsndrs.
+  7. **Update `notes/outreach/cold-email-option-a.md`:** remove the website from the email 1 signature and change "Send from iwan@" to hello@blueprintworkflows.uk (offered, not done yet).
+  8. Claude gives the first 10 leads as a CSV when the owner asks (ready for week 3).
+- **GHL main sub-account:**
   1. **Demo call calendar:** make a new test booking and check that the confirmation has a Meet (or Zoom) link and that the 24h reminder sends.
   2. Re-add `hello.blueprintworkflows.co.uk` in GHL Email Services for automated emails, and send Claude a screenshot of any unverified record.
-  3. **Owner:** buy the cold domain (getblueprintworkflows.co.uk), set up its Google Workspace with 2 inboxes, and create the "Blueprint Workflows – Outreach" sub-account. Claude then guides the DNS and warm-up.
-  4. Claude gives the first 10 leads as a CSV when the owner asks.
 - **Then GHL (the GHL trial and the Blueprint Workflows sub-account are already set up):**
   3. **Together:** build the job board (pipeline: New lead → Quoted → Booked → Done), with Claude guiding screen by screen in the browser pane. The owner signs in; never handle their password.
   4. Then, one a day: website form → pipeline, missed-call text-back, booking calendar and reminder, quote follow-up, review request, then save as a snapshot.
