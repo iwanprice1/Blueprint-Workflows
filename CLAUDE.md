@@ -228,7 +228,9 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   - **Rule:** outreach = a separate "Outreach" Chrome profile, logged in to GHL as **hello@**. Main business = normal Chrome, logged in as **iwan@**. Never send email from the iwan@ login inside Outreach.
   - **Google sign-in trouble:** passkeys caused a loop (clicking "Approve passkey" switched to the iwan@ account). A pending passkey on the main iwan@ account is waiting 6 days; the owner can delete it in myaccount → Security → Passkeys. For "We couldn't verify it's you" on hello@: admin.google.com (new Workspace) → Directory → Users → hello → Security → Login challenge → Turn off for 10 mins.
   - **No links in cold emails**, including the signature (no website, no hosted logo image). Outreach signature: "Iwan Price / Blueprint Workflows · 07375 796136". Send the website link only after an interested reply.
-  - **Warm-up plan given:** a warm-up tool (Instantly, Mailreach, Lemwarm or Warmup Inbox; owner to pick), always on. Weeks 1–2: no cold email. Week 3: 10 a day, week 4: 20, then 30 per inbox max. Plain text, weekdays, bounces under 2%. Also Google Postmaster Tools (postmaster.google.com, verify with a TXT record) and a mail-tester.com check (aim 9/10+).
+  - **Done by the owner (13 Dec):** reply test (replies land in Outreach → Conversations) and DKIM "Authenticating email".
+  - **Warm-up tool: Mailreach** (owner's choice, 13 Dec; warm-up only, priced per inbox, so no overlap with GHL). Sign up and connect hello@ in the Outreach Chrome profile, then turn warm-up on with default settings. If Google blocks the app: new Workspace admin → Security → Access and data control → API controls → Manage Third-Party App Access → set Mailreach to Trusted. Mailreach's warm-up emails show in the hello@ inbox and GHL Conversations; that's normal, leave them alone. **Not yet confirmed connected.** If it starts 13 Dec, the first cold emails are possible from about 27 Dec, realistically early January after Christmas.
+  - **Warm-up plan given:** a warm-up tool, always on. Weeks 1–2: no cold email. Week 3: 10 a day, week 4: 20, then 30 per inbox max. Plain text, weekdays, bounces under 2%. Also Google Postmaster Tools (postmaster.google.com, verify with a TXT record) and a mail-tester.com check (aim 9/10+).
 
 ## Next up
 - **Next chat (start here):**
@@ -239,7 +241,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   5. **Cookies:** when each tool is ready, paste its ID into `CONSENT` in js/main.js, and fill the GHL cookie names in privacy section 10.
 - **Outreach (start here next chat, 14 Dec):**
   1. ~~Reply test~~ and 2. ~~DKIM "Authenticating email"~~: **both done** (owner, 13 Dec).
-  3. **Warm-up:** owner chose **Mailreach** (13 Dec); connect hello@ and switch it on. Day 1 of warm-up = the day it's connected; no cold email for 2 weeks.
+  3. **Warm-up:** owner chose **Mailreach** (13 Dec). Check that hello@ shows as connected with warm-up ON (ask for a screenshot) and note the start date here. Day 1 of warm-up = the day it's connected; no cold email for 2 weeks. If Mailreach offers a spam/deliverability test, review the score.
   4. **Outreach signature** in hello@ Gmail: text only, no links or images.
   5. Optional: Postmaster Tools, mail-tester.com check, delete the test contacts, delete the pending passkey on iwan@.
   6. **While warming up, build in Outreach (logged in as hello@):** custom field "Website observation" (multi-line), Sales pipeline (New Lead → Call booked → Demo done → Won → Lost), tag `cold-outreach`, then the two workflows (emails 1–3 with Stop on response; "Cold outreach – replies"). Test that a **workflow** email also goes out through Google (check mailed-by), not msgsndrs.
