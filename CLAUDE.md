@@ -238,8 +238,7 @@ Read this first in every new chat. Update the "Log" and "Next up" sections when 
   4. **Owner:** do the ICO fee self-assessment (ico.org.uk) and get a virtual business address (the E-Commerce Regs need a geographic address on the site). Then Claude adds both to the legal pages.
   5. **Cookies:** when each tool is ready, paste its ID into `CONSENT` in js/main.js, and fill the GHL cookie names in privacy section 10.
 - **Outreach (start here next chat, 14 Dec):**
-  1. **Reply test:** reply to Test 4 from the personal email and check it lands in Outreach → Conversations (as hello@).
-  2. **DKIM:** in the new Workspace's admin.google.com → Apps → Google Workspace → Gmail → Authenticate email, check blueprintworkflows.uk says "Authenticating email" (click Start authentication if not).
+  1. ~~Reply test~~ and 2. ~~DKIM "Authenticating email"~~: **both done** (owner, 13 Dec).
   3. **Warm-up:** owner picks a tool and connects hello@. Day 1 of warm-up = the day it's connected; no cold email for 2 weeks.
   4. **Outreach signature** in hello@ Gmail: text only, no links or images.
   5. Optional: Postmaster Tools, mail-tester.com check, delete the test contacts, delete the pending passkey on iwan@.
